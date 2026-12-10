@@ -70,8 +70,10 @@ class CartService
                 $cart = Cart::create(['session_id' => $sessionId]);
             }
 
-            // 2. Resolve products from routine_id
-            if (!empty($routineId)) {
+            $hasExplicitProductIds = !empty($productIds);
+
+            // 2. Resolve products from routine_id only when caller did not specify product_ids
+            if (!$hasExplicitProductIds && !empty($routineId)) {
                 $routineResult = $this->getRoutineProductIds($routineId, $userId);
 
                 if (!$routineResult['status']) {
@@ -94,7 +96,9 @@ class CartService
 
                 // F07: Idempotent routine handling - clicking add routine again does not fail or duplicate
                 $uniqueRoutineProductIds = array_unique($routineProductIds);
-                $productIds = array_unique(array_merge($productIds, $routineProductIds));
+                $productIds = array_values($uniqueRoutineProductIds);
+            } elseif ($hasExplicitProductIds) {
+                $productIds = array_values(array_unique(array_map('intval', $productIds)));
             }
 
             // 3. Validate product IDs exist

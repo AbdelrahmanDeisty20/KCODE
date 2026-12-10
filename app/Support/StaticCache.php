@@ -60,6 +60,7 @@ class StaticCache
         \App\Models\ReturnPolicy::class             => ['policies'],
         \App\Models\TermsOfUse::class               => ['policies'],
         \App\Models\PrivacyPolicy::class            => ['policies'],
+        \App\Models\CookiePolicy::class             => ['policies'],
         \App\Models\CouponPolicy::class             => ['policies'],
         \App\Models\PointsProgramPolicy::class      => ['policies'],
         \App\Models\Country::class                  => ['locations'],

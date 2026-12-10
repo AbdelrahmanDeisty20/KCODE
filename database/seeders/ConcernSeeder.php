@@ -137,6 +137,7 @@ class ConcernSeeder extends Seeder
                     'acne'             => 1, // الحبوب والبثور
                     'oil_control'      => 2, // المسام والرؤوس السوداء
                     'pores'            => 2, // المسام والرؤوس السوداء
+                    'blackheads'       => 2, // المسام والرؤوس السوداء
                     'pigmentation_pih' => 3, // التصبغات وآثار الحبوب
                     'redness_pie'      => 4, // الحساسية والاحمرار
                     'barrier'          => 5, // ضعف حاجز البشرة

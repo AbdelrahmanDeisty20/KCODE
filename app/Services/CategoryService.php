@@ -11,7 +11,8 @@ class CategoryService
     public function index()
     {
         $allCategories = StaticCache::remember('categories', 'all', fn () => Category::all());
-        $categories = StaticCache::paginateCollection($allCategories, 10);
+        $perPage = max(1, min(100, (int) request('per_page', 50)));
+        $categories = StaticCache::paginateCollection($allCategories, $perPage);
 
         if ($categories->isEmpty()) {
             return [

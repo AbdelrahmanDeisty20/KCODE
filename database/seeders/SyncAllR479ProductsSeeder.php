@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\Product;
+use Database\Seeders\Support\R479DataHelper;
 use Database\Seeders\Support\R479EnglishBuilder;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
@@ -68,24 +69,16 @@ class SyncAllR479ProductsSeeder extends Seeder
                 $barcode = trim($p['barcode'] ?? ($product->barcode ?: ($snap['Barcode'] ?? '')));
                 $price = !empty($p['price']) ? (float)$p['price'] : ((float)$product->price ?: (float)($snap['Price'] ?? 0));
 
-                // 2. Specifications from compact_pages.json
-                $specsSection = $this->extractBetween($html, 'class="cq-kr-spec-list">', '</dl>');
-                $specEntries = [];
-                if (preg_match_all('/<dt>([^<]+)<\/dt>\s*<dd><bdi[^>]*>([^<]+)<\/bdi><\/dd>/u', $specsSection, $matches, PREG_SET_ORDER)) {
-                    foreach ($matches as $row) {
-                        $specEntries[trim($row[1])] = trim($row[2]);
-                    }
-                }
+                // 2. Specifications from compact_pages.json (handles nested <bdi> rating tags)
+                $specEntries = R479DataHelper::extractCompactSpecs($html);
 
                 $roleAr = $specEntries['النوع'] ?? ($snap['Category'] ?? $product->role_ar);
                 $textureAr = $specEntries['القوام'] ?? ($snap['Texture'] ?? $product->texture_ar);
                 $textureEn = $snap['Texture'] ?? ($product->texture_en ?: 'Smooth');
                 $fragrance = $specEntries['العطر'] ?? (($snap['Fragrance'] ?? '') === 'None' ? 'دون عطر مضاف أو زيوت عطرية' : ($snap['Fragrance'] ?? 'دون عطر مضاف'));
 
-                // 3. Full INCI Ingredients from compact_pages.json
-                $inciHtml = $this->extractBetween($html, 'class="cq-kr-inci"', '</p>');
-                $inci = $this->cleanHtml($inciHtml);
-                $inci = trim(preg_replace('/^[^>]*>/', '', $inci));
+                // 3. Full INCI Ingredients from compact_pages.json (preserves volume/edition reference notes)
+                $inci = R479DataHelper::extractCompactInci($html);
                 if (empty($inci)) {
                     $inci = $product->ingredients_ar ?: ($product->ingredients_en ?: '');
                 }
@@ -133,12 +126,7 @@ class SyncAllR479ProductsSeeder extends Seeder
                     $sensitiveGuidance = $fitGuidance;
                 }
 
-                $eligible22Skus = [
-                    'KC0001', 'KC0002', 'KC0008', 'KC0010', 'KC0012', 'KC0026', 'KC0043', 'KC0061',
-                    'KC0075', 'KC0078', 'KC0081', 'KC0083', 'KC0085', 'KC0093', 'KC0095', 'KC0097',
-                    'KC0109', 'KC0122', 'KC0126', 'KC0170', 'KC0198', 'KC0259',
-                ];
-                $isSensitiveEligible = ($fitStatus === 'مناسب للبشرة الحساسة' || in_array($sku, $eligible22Skus) || ($snap['Sensitive Classification'] ?? '') === 'مناسب للبشرة الحساسة');
+                $isSensitiveEligible = R479DataHelper::isSensitiveEligible($sku, $snap, $fitStatus);
 
                 // 6. Usage Tiles & Benefits
                 $usageTiles = $p['usage_tiles'] ?? [];

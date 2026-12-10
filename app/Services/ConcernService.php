@@ -10,7 +10,7 @@ class ConcernService
 {
     public function index()
     {
-        $concerns = StaticCache::remember('concerns', 'all', fn () => Concern::orderBy('id', 'asc')->get());
+        $concerns = StaticCache::remember('concerns', 'all', fn () => Concern::where('status', 'active')->orderBy('id', 'asc')->get());
 
         if (request()->has('chosen') || request()->has('is_chosen') || request('filter') === 'chosen') {
             $concerns = $concerns->where('is_chosen', true)->values();
@@ -32,7 +32,7 @@ class ConcernService
 
     public function chosen()
     {
-        $all = StaticCache::remember('concerns', 'all', fn () => Concern::orderBy('id', 'asc')->get());
+        $all = StaticCache::remember('concerns', 'all', fn () => Concern::where('status', 'active')->orderBy('id', 'asc')->get());
         $concerns = $all->where('is_chosen', true)->values();
         if ($concerns->isEmpty()) {
             $concerns = $all->take(9)->values();
@@ -46,7 +46,7 @@ class ConcernService
 
     public function show($id)
     {
-        $all = StaticCache::remember('concerns', 'all', fn () => Concern::orderBy('id', 'asc')->get());
+        $all = StaticCache::remember('concerns', 'all', fn () => Concern::where('status', 'active')->orderBy('id', 'asc')->get());
         $concern = $all->firstWhere('id', $id);
         if (!$concern) {
             return [

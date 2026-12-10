@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Models\Product;
 use App\Services\ActivityLogger;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\Cache;
 
 class ProductService
@@ -53,20 +54,10 @@ class ProductService
                 $this->orderBySkuList($q, self::CURATED_PICK_SKUS);
             })
             ->when(!empty($searchTerm), function ($q) use ($searchTerm) {
-                $terms = [$searchTerm];
-                if (str_contains($searchTerm, 'دكتور') || str_contains($searchTerm, 'د.')) {
-                    $terms[] = 'Dr.';
-                    $terms[] = 'Dr';
-                    $terms[] = 'Doctor';
+                $this->applyProductSearchFilter($q, $searchTerm, includeExtendedFields: false);
+                if (!request()->filled('skus') && !request()->boolean('picks') && !request()->has('picks')) {
+                    $this->applySearchPriorityOrdering($q, $searchTerm);
                 }
-                $q->where(function ($sub) use ($terms) {
-                    foreach ($terms as $term) {
-                        $sub->orWhere('name_en', 'LIKE', "%{$term}%")
-                            ->orWhere('name_ar', 'LIKE', "%{$term}%")
-                            ->orWhere('sku', 'LIKE', "%{$term}%")
-                            ->orWhereHas('brand', fn($b) => $b->where('name_ar', 'LIKE', "%{$term}%")->orWhere('name_en', 'LIKE', "%{$term}%"));
-                    }
-                });
             })
             ->paginate($perPage);
 
@@ -97,14 +88,7 @@ class ProductService
             );
         }
 
-        $terms = [$query];
-        if (str_contains($query, 'دكتور') || str_contains($query, 'د.')) {
-            $terms[] = 'Dr.';
-            $terms[] = 'Dr';
-            $terms[] = 'Doctor';
-        }
-
-        $products = Product::where('stock', '>', 0)
+        $queryBuilder = Product::where('stock', '>', 0)
             ->withCount('reviews')
             ->withAvg('reviews', 'rating')
             ->with([
@@ -118,48 +102,9 @@ class ProductService
                     $q->active();
                 }
             ])
-            ->when(!empty($query), function ($q) use ($terms) {
-                $q->where(function ($topQ) use ($terms) {
-                    foreach ($terms as $term) {
-                        $topQ->orWhere(function ($sub) use ($term) {
-                            $sub->where('name_en', 'LIKE', '%' . $term . '%')
-                              ->orWhere('name_ar', 'LIKE', '%' . $term . '%')
-                              ->orWhere('sku', 'LIKE', '%' . $term . '%')
-                              ->orWhere('description_en', 'LIKE', '%' . $term . '%')
-                              ->orWhere('description_ar', 'LIKE', '%' . $term . '%')
-                              ->orWhere('short_name_en', 'LIKE', '%' . $term . '%')
-                              ->orWhere('short_name_ar', 'LIKE', '%' . $term . '%')
-                              ->orWhereHas('brand', function ($b) use ($term) {
-                                  $b->where('name_en', 'LIKE', '%' . $term . '%')
-                                    ->orWhere('name_ar', 'LIKE', '%' . $term . '%');
-                              })
-                              ->orWhereHas('category', function ($c) use ($term) {
-                                  $c->where('name_en', 'LIKE', '%' . $term . '%')
-                                    ->orWhere('name_ar', 'LIKE', '%' . $term . '%');
-                              })
-                              ->orWhereHas('subCategory', function ($sc) use ($term) {
-                                  $sc->where('name_en', 'LIKE', '%' . $term . '%')
-                                    ->orWhere('name_ar', 'LIKE', '%' . $term . '%');
-                              })
-                              ->orWhereHas('concerns', function ($cn) use ($term) {
-                                  $cn->where('name_en', 'LIKE', '%' . $term . '%')
-                                    ->orWhere('name_ar', 'LIKE', '%' . $term . '%')
-                                    ->orWhere('description_en', 'LIKE', '%' . $term . '%')
-                                    ->orWhere('description_ar', 'LIKE', '%' . $term . '%');
-                              })
-                              ->orWhereHas('skinTypes', function ($st) use ($term) {
-                                  $st->where('name_en', 'LIKE', '%' . $term . '%')
-                                    ->orWhere('name_ar', 'LIKE', '%' . $term . '%')
-                                    ->orWhere('description_en', 'LIKE', '%' . $term . '%')
-                                    ->orWhere('description_ar', 'LIKE', '%' . $term . '%');
-                              })
-                              ->orWhereHas('goals', function ($g) use ($term) {
-                                  $g->where('name_en', 'LIKE', '%' . $term . '%')
-                                    ->orWhere('name_ar', 'LIKE', '%' . $term . '%');
-                              });
-                        });
-                    }
-                });
+            ->when(!empty($query), function ($q) use ($query) {
+                $this->applyProductSearchFilter($q, $query, includeExtendedFields: true);
+                $this->applySearchPriorityOrdering($q, $query);
             })
             ->when(!empty($data['skin_type_id']), function ($q) use ($data) {
                 $skinTypeIds = is_array($data['skin_type_id']) ? $data['skin_type_id'] : [$data['skin_type_id']];
@@ -172,8 +117,9 @@ class ProductService
             ->when(!empty($data['goal_id']), function ($q) use ($data) {
                 $goalIds = is_array($data['goal_id']) ? $data['goal_id'] : [$data['goal_id']];
                 $q->whereHas('goals', fn ($gQ) => $gQ->whereIn('routine_goals.id', $goalIds));
-            })
-            ->paginate($perPage);
+            });
+
+        $products = $queryBuilder->paginate($perPage);
 
         return [
             'status' => true,
@@ -605,6 +551,244 @@ class ProductService
             'message' => "Successfully generated {$count} new alternatives in the database.",
             'data' => $count
         ];
+    }
+
+    /**
+     * Split a raw search string into normalized tokens while separating doctor prefixes like "dr." or "د.".
+     *
+     * @return array<int, string>
+     */
+    private function tokenizeSearchQuery(string $rawQuery): array
+    {
+        $trimmed = trim($rawQuery);
+        if ($trimmed === '') {
+            return [];
+        }
+
+        $spaced = preg_replace('/(^|\s)(dr|د)\.\s*/iu', '$1$2. ', $trimmed) ?? $trimmed;
+        $tokens = preg_split('/\s+/u', trim($spaced), -1, PREG_SPLIT_NO_EMPTY) ?: [];
+
+        return array_values(array_unique(array_filter(array_map('trim', $tokens), fn ($t) => $t !== '')));
+    }
+
+    private function isDoctorHonorific(string $token): bool
+    {
+        $lower = mb_strtolower(trim($token));
+
+        return in_array($lower, ['dr', 'dr.', 'doctor', 'د.', 'د', 'دكتور', 'الدكتور'], true);
+    }
+
+    private function normalizeCompactSearchValue(string $value): string
+    {
+        return mb_strtolower(str_replace(['.', '-', ' '], '', trim($value)));
+    }
+
+    private function normalizeArabicAlef(string $value): string
+    {
+        return str_replace(['أ', 'إ', 'آ'], 'ا', $value);
+    }
+
+    /**
+     * Build a cross-driver (SQLite & MySQL) word-boundary WHERE clause for "Dr." / "دكتور".
+     */
+    private function buildDoctorBoundarySql(string $column): array
+    {
+        $sql = '('
+            . "LOWER({$column}) = ? OR "
+            . "LOWER({$column}) LIKE ? OR "
+            . "LOWER({$column}) LIKE ? OR "
+            . "LOWER({$column}) LIKE ? OR "
+            . "LOWER({$column}) LIKE ? OR "
+            . "LOWER({$column}) LIKE ? OR "
+            . "LOWER({$column}) LIKE ? OR "
+            . "LOWER({$column}) LIKE ? OR "
+            . "LOWER({$column}) LIKE ? OR "
+            . "LOWER({$column}) LIKE ? OR "
+            . "LOWER({$column}) LIKE ? OR "
+            . "LOWER({$column}) LIKE ? OR "
+            . "{$column} LIKE ? OR "
+            . "{$column} LIKE ? OR "
+            . "{$column} LIKE ?"
+            . ')';
+
+        $bindings = [
+            'dr',
+            'dr %',
+            'dr.%',
+            'dr-%',
+            '% dr %',
+            '% dr.%',
+            '% dr-%',
+            '% dr',
+            '%(dr.%',
+            '%(dr %',
+            'doctor%',
+            '% doctor%',
+            '%دكتور%',
+            'د.%',
+            '% د.%',
+        ];
+
+        return [$sql, $bindings];
+    }
+
+    /**
+     * Build a cross-driver SQL predicate matching a normal token against a column (including alef normalization and optional dot/dash/space compaction).
+     */
+    private function buildGeneralTokenColumnSql(string $column, string $token, bool $includeCompact): array
+    {
+        $clauses = ["{$column} LIKE ?"];
+        $bindings = ["%{$token}%"];
+
+        $alefNorm = $this->normalizeArabicAlef($token);
+        if (preg_match('/[اأإآ]/u', $token)) {
+            $clauses[] = "REPLACE(REPLACE(REPLACE({$column}, 'أ', 'ا'), 'إ', 'ا'), 'آ', 'ا') LIKE ?";
+            $bindings[] = "%{$alefNorm}%";
+        }
+
+        $compact = $this->normalizeCompactSearchValue($token);
+        if ($includeCompact && mb_strlen($compact) >= 3 && !$this->isDoctorHonorific($compact)) {
+            $clauses[] = "LOWER(REPLACE(REPLACE(REPLACE({$column}, '.', ''), '-', ''), ' ', '')) LIKE ?";
+            $bindings[] = "%{$compact}%";
+        }
+
+        return ['(' . implode(' OR ', $clauses) . ')', $bindings];
+    }
+
+    /**
+     * Build SQL matching one token (doctor-bounded or general) across a set of columns.
+     */
+    private function buildTokenAcrossColumnsSql(array $columns, string $token, bool $doctorOnly, bool $includeCompact): array
+    {
+        $parts = [];
+        $bindings = [];
+
+        foreach ($columns as $column) {
+            [$colSql, $colBindings] = $doctorOnly
+                ? $this->buildDoctorBoundarySql($column)
+                : $this->buildGeneralTokenColumnSql($column, $token, $includeCompact);
+
+            $parts[] = $colSql;
+            array_push($bindings, ...$colBindings);
+        }
+
+        return ['(' . implode(' OR ', $parts) . ')', $bindings];
+    }
+
+    /**
+     * Filter product query using ANDed tokens, word-bounded doctor aliases on names/brands only, and compact brand matching.
+     */
+    private function applyProductSearchFilter(Builder $queryBuilder, string $rawQuery, bool $includeExtendedFields): void
+    {
+        $tokens = $this->tokenizeSearchQuery($rawQuery);
+        if ($tokens === []) {
+            return;
+        }
+
+        $productNameColumns = ['products.name_en', 'products.name_ar', 'products.short_name_en', 'products.short_name_ar', 'products.sku'];
+        $brandColumns = ['name_en', 'name_ar'];
+        $fullCompact = $this->normalizeCompactSearchValue($rawQuery);
+        $useFullCompactShortcut = count($tokens) > 1
+            && mb_strlen($fullCompact) >= 4
+            && !$this->isDoctorHonorific($fullCompact);
+
+        $queryBuilder->where(function (Builder $outer) use ($tokens, $productNameColumns, $brandColumns, $includeExtendedFields, $fullCompact, $useFullCompactShortcut) {
+            $outer->where(function (Builder $andGroup) use ($tokens, $productNameColumns, $brandColumns, $includeExtendedFields) {
+                foreach ($tokens as $token) {
+                    $isDoctor = $this->isDoctorHonorific($token);
+
+                    $andGroup->where(function (Builder $tokenGroup) use ($token, $isDoctor, $productNameColumns, $brandColumns, $includeExtendedFields) {
+                        [$prodSql, $prodBindings] = $this->buildTokenAcrossColumnsSql($productNameColumns, $token, $isDoctor, !$isDoctor);
+                        $tokenGroup->whereRaw($prodSql, $prodBindings);
+
+                        [$brandSql, $brandBindings] = $this->buildTokenAcrossColumnsSql($brandColumns, $token, $isDoctor, !$isDoctor);
+                        $tokenGroup->orWhereHas('brand', fn (Builder $b) => $b->whereRaw($brandSql, $brandBindings));
+
+                        if ($isDoctor || !$includeExtendedFields) {
+                            return;
+                        }
+
+                        [$descSql, $descBindings] = $this->buildTokenAcrossColumnsSql(['products.description_en', 'products.description_ar'], $token, false, false);
+                        $tokenGroup->orWhereRaw($descSql, $descBindings);
+
+                        [$catSql, $catBindings] = $this->buildTokenAcrossColumnsSql(['name_en', 'name_ar'], $token, false, false);
+                        $tokenGroup->orWhereHas('category', fn (Builder $c) => $c->whereRaw($catSql, $catBindings))
+                            ->orWhereHas('subCategory', fn (Builder $sc) => $sc->whereRaw($catSql, $catBindings))
+                            ->orWhereHas('goals', fn (Builder $g) => $g->whereRaw($catSql, $catBindings));
+
+                        [$richRelSql, $richRelBindings] = $this->buildTokenAcrossColumnsSql(['name_en', 'name_ar', 'description_en', 'description_ar'], $token, false, false);
+                        $tokenGroup->orWhereHas('concerns', fn (Builder $cn) => $cn->whereRaw($richRelSql, $richRelBindings))
+                            ->orWhereHas('skinTypes', fn (Builder $st) => $st->whereRaw($richRelSql, $richRelBindings));
+                    });
+                }
+            });
+
+            if ($useFullCompactShortcut) {
+                $outer->orWhereHas('brand', function (Builder $b) use ($fullCompact) {
+                    $b->whereRaw("LOWER(REPLACE(REPLACE(REPLACE(name_en, '.', ''), '-', ''), ' ', '')) LIKE ?", ["%{$fullCompact}%"])
+                      ->orWhereRaw("LOWER(REPLACE(REPLACE(REPLACE(name_ar, '.', ''), '-', ''), ' ', '')) LIKE ?", ["%{$fullCompact}%"]);
+                })->orWhereRaw("LOWER(REPLACE(REPLACE(REPLACE(products.name_en, '.', ''), '-', ''), ' ', '')) LIKE ?", ["%{$fullCompact}%"])
+                  ->orWhereRaw("LOWER(REPLACE(REPLACE(REPLACE(products.name_ar, '.', ''), '-', ''), ' ', '')) LIKE ?", ["%{$fullCompact}%"]);
+            }
+        });
+    }
+
+    /**
+     * Rank brand and product-name matches ahead of description, category, or concern matches.
+     */
+    private function applySearchPriorityOrdering(Builder $queryBuilder, string $rawQuery): void
+    {
+        $tokens = $this->tokenizeSearchQuery($rawQuery);
+        if ($tokens === []) {
+            return;
+        }
+
+        $nonDoctorTokens = array_values(array_filter($tokens, fn ($t) => !$this->isDoctorHonorific($t)));
+        $brandAllParts = [];
+        $brandAllBindings = [];
+        foreach ($tokens as $token) {
+            $isDoctor = $this->isDoctorHonorific($token);
+            [$sql, $binds] = $this->buildTokenAcrossColumnsSql(['b.name_en', 'b.name_ar'], $token, $isDoctor, !$isDoctor);
+            $brandAllParts[] = $sql;
+            array_push($brandAllBindings, ...$binds);
+        }
+
+        $productTokens = $nonDoctorTokens !== [] ? $nonDoctorTokens : $tokens;
+        $prodCols = ['products.name_en', 'products.name_ar', 'products.short_name_en', 'products.short_name_ar', 'products.sku'];
+
+        $prodAllParts = [];
+        $prodAllBindings = [];
+        $anyNameParts = [];
+        $anyNameBindings = [];
+        foreach ($productTokens as $token) {
+            $isDoctor = $this->isDoctorHonorific($token);
+            [$pSql, $pBinds] = $this->buildTokenAcrossColumnsSql($prodCols, $token, $isDoctor, !$isDoctor);
+            $prodAllParts[] = $pSql;
+            array_push($prodAllBindings, ...$pBinds);
+
+            [$aSql, $aBinds] = $this->buildTokenAcrossColumnsSql($prodCols, $token, $isDoctor, !$isDoctor);
+            $anyNameParts[] = $aSql;
+            array_push($anyNameBindings, ...$aBinds);
+
+            [$bAnySql, $bAnyBinds] = $this->buildTokenAcrossColumnsSql(['b2.name_en', 'b2.name_ar'], $token, $isDoctor, !$isDoctor);
+            $anyNameParts[] = "EXISTS (SELECT 1 FROM brands b2 WHERE b2.id = products.brand_id AND {$bAnySql})";
+            array_push($anyNameBindings, ...$bAnyBinds);
+        }
+
+        $brandExistsSql = 'EXISTS (SELECT 1 FROM brands b WHERE b.id = products.brand_id AND ' . implode(' AND ', $brandAllParts) . ')';
+        $prodAllSql = '(' . implode(' AND ', $prodAllParts) . ')';
+        $anyNameSql = '(' . implode(' OR ', $anyNameParts) . ')';
+
+        $caseSql = "CASE "
+            . "WHEN {$brandExistsSql} THEN 0 "
+            . "WHEN {$prodAllSql} THEN 1 "
+            . "WHEN {$anyNameSql} THEN 2 "
+            . "ELSE 3 END ASC";
+
+        $bindings = array_merge($brandAllBindings, $prodAllBindings, $anyNameBindings);
+
+        $queryBuilder->orderByRaw($caseSql, $bindings)
+            ->orderBy('products.id', 'asc');
     }
 
     /**

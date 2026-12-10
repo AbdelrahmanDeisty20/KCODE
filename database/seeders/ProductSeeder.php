@@ -99,8 +99,8 @@ class ProductSeeder extends Seeder
             'essence'        => 'Essence',
             'Serum'          => 'Serum',
             'serum'          => 'Serum',
-            'Spot Treatment' => 'Serum',
-            'spot'           => 'Serum',
+            'Spot Treatment' => 'Spot Treatment',
+            'spot'           => 'Spot Treatment',
             'Moisturizer'    => 'Moisturizer',
             'moisturizer'    => 'Moisturizer',
             'Sunscreen'      => 'Sunscreen',
@@ -125,8 +125,9 @@ class ProductSeeder extends Seeder
             'Sunscreen'   => 'واقي شمس',
             'Eye Care'    => 'العناية بالعين',
             'Exfoliator'  => 'مقشر',
-            'Mask'        => 'ماسكات',
-            'Body Care'   => 'العناية بالجسم',
+            'Mask'           => 'ماسكات',
+            'Body Care'      => 'العناية بالجسم',
+            'Spot Treatment' => 'لصقات وعناية موضعية',
         ];
 
         $stepMapping = [
@@ -138,8 +139,9 @@ class ProductSeeder extends Seeder
             'Sunscreen'   => ['ar' => 'واقي شمس', 'en' => 'Sunscreen', 'order' => 6],
             'Eye Care'    => ['ar' => 'العناية بالعين', 'en' => 'Eye Care', 'order' => 7],
             'Exfoliator'  => ['ar' => 'مقشر', 'en' => 'Exfoliator', 'order' => 8],
-            'Mask'        => ['ar' => 'ماسكات', 'en' => 'Mask', 'order' => 9],
-            'Body Care'   => ['ar' => 'العناية بالجسم', 'en' => 'Body Care', 'order' => 10],
+            'Mask'           => ['ar' => 'ماسكات', 'en' => 'Mask', 'order' => 9],
+            'Body Care'      => ['ar' => 'العناية بالجسم', 'en' => 'Body Care', 'order' => 10],
+            'Spot Treatment' => ['ar' => 'لصقات وعناية موضعية', 'en' => 'Spot Treatment', 'order' => 11],
         ];
 
         if (SkinType::count() === 0) {

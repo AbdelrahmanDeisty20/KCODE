@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use App\Models\Brand;
 use App\Models\Category;
 use App\Models\Product;
+use Database\Seeders\Support\R479DataHelper;
 use Database\Seeders\Support\R479EnglishBuilder;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
@@ -72,17 +73,20 @@ class SeedMissingR479ProductsSeeder extends Seeder
                     $brand = Brand::first();
                 }
 
-                // Category matching
+                // Category matching (supports canonical categories including Spot Treatment)
                 $catName = trim($snap['Category'] ?? '');
                 $category = null;
                 if (!empty($catName)) {
-                    $category = Category::where('name_en', 'LIKE', "%$catName%")
-                        ->orWhere('name_ar', 'LIKE', "%$catName%")
-                        ->first();
+                    $category = Category::where('name_en', $catName)->first()
+                        ?? Category::where('name_en', 'LIKE', "%{$catName}%")->orWhere('name_ar', 'LIKE', "%{$catName}%")->first();
                 }
                 if (!$category) {
                     $category = Category::first();
                 }
+
+                $specEntries = R479DataHelper::extractCompactSpecs($html);
+                $inci = R479DataHelper::extractCompactInci($html);
+                $isSensitiveEligible = R479DataHelper::isSensitiveEligible($sku, $snap);
 
                 $nameEn = trim($p['name'] ?? ($snap['Product'] ?? "Product {$sku}"));
                 $nameAr = trim($p['brief'] ?? ($p['name'] ?? $nameEn));
@@ -103,13 +107,14 @@ class SeedMissingR479ProductsSeeder extends Seeder
                 $product->size = trim($p['size'] ?? ($snap['Size'] ?? '150ml'));
                 $product->barcode = trim($p['barcode'] ?? ($snap['Barcode'] ?? ''));
                 $product->status = 'active';
-                $product->sensitive_eligible = true;
-                $product->role_ar = $catName ?: 'عناية بالبشرة';
-                $product->texture_ar = $snap['Texture'] ?? 'سائل';
+                $product->sensitive_eligible = $isSensitiveEligible;
+                $product->role_ar = $specEntries['النوع'] ?? ($catName ?: 'عناية بالبشرة');
+                $product->texture_ar = $specEntries['القوام'] ?? ($snap['Texture'] ?? 'سائل');
+                $product->ingredients_ar = $inci ?: ($product->ingredients_ar ?? '');
                 $product->how_to_use_ar = $p['usage'] ?? 'ضع كمية مناسبة على البشرة.';
 
                 // Image handling
-                $imageName = $p['image'] ?? ($snap['Image'] ?? "{$sku}.png");
+                $imageName = $p['image'] ?? ($snap['Image'] ?? "products/{$sku}.webp");
                 $product->image = $imageName;
 
                 $product->setRelation('brand', $brand);
@@ -117,6 +122,7 @@ class SeedMissingR479ProductsSeeder extends Seeder
                 R479EnglishBuilder::fillMissingEnglishOnModel($product, $snapBySku, $kcodeBySku);
 
                 $product->save();
+                R479DataHelper::attachPivotsFromSnapshot($product, $snap, $isSensitiveEligible);
                 $insertedCount++;
             }
         });

@@ -20,9 +20,9 @@ class AddBulkCartRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'routine_id'    => ['required', 'integer'],
-            'product_ids'   => ['nullable', 'array'],
-            'product_ids.*' => ['exists:products,id'],
+            'routine_id'    => ['nullable', 'integer', 'required_without:product_ids'],
+            'product_ids'   => ['nullable', 'array', 'required_without:routine_id'],
+            'product_ids.*' => ['integer', 'exists:products,id'],
             'session_id'    => ['nullable', 'string'],
         ];
     }

@@ -409,7 +409,11 @@ class PresetRoutineEnglishBuilder
                     return $variant;
                 }
                 $id = (string) ($variant['id'] ?? '');
-                $vCopy = $variantTranslations[$id] ?? [];
+                $vCopy = $variantTranslations[$id] ?? ($id === 'mask' ? [
+                    'label_en' => 'Mask Night (Instead of Moisturizer)',
+                    'badge_en' => '2–3 times weekly (instead of night moisturizer)',
+                    'note_en' => 'On mask nights, the overnight mask replaces the night moisturizer as the final evening step after cleansing and serum.',
+                ] : []);
 
                 if (self::needsEnglishText($variant['label_en'] ?? null)) {
                     $variant['label_en'] = $vCopy['label_en'] ?? self::translatePhrase((string) ($variant['label'] ?? '')) ?? 'Special Care Night';
@@ -597,6 +601,7 @@ class PresetRoutineEnglishBuilder
             'المرطب المهدئ' => 'Calming Moisturizer',
             'المرطب الداعم للحاجز' => 'Barrier Cream',
             'المرطب الغني' => 'Rich Cream',
+            'الماسك الليلي' => 'Overnight Mask',
             'كريم شد البشرة' => 'Firming Cream',
             'المرطب الشامل' => 'All-In-One Cream',
             'واقي الشمس' => 'Sunscreen',
@@ -719,12 +724,15 @@ class PresetRoutineEnglishBuilder
             'ضع واقي الشمس بعد امتصاص المرطب.' => 'Apply sunscreen after the moisturizer absorbs.',
             'ضع المرطب.' => 'Apply moisturizer.',
             'ضع كمية خفيفة من المرطب. | ضع المرطب.' => 'Apply a light layer of moisturizer in the morning and regular amount at night.',
+            'صباحًا: ضع كمية خفيفة من المرطب. مساءً: ضع المرطب.' => 'Morning: Apply a light layer of moisturizer. Evening: Apply moisturizer.',
             'ضع 2–3 قطرات من السيروم.' => 'Apply 2–3 drops of serum.',
             'ضع المرطب بعد امتصاص السيروم.' => 'Apply moisturizer after the serum absorbs.',
             'اغسل وجهك، ثم احلق باتجاه نمو الشعر باستخدام كريم أو جل حلاقة، دون شدّ الجلد.'
                 => 'Wash your face, then shave in the direction of hair growth using a shaving cream or gel without pulling the skin.',
             'اغسل وجهك، ثم احلق باتجاه نمو الشعر باستخدام كريم أو جل حلاقة، دون شدّ الجلد. | اغسل وجهك بالغسول.'
                 => 'Morning: wash and shave in the direction of hair growth without pulling the skin. Evening: wash with the cleanser.',
+            'صباحًا: اغسل وجهك، ثم احلق باتجاه نمو الشعر باستخدام كريم أو جل حلاقة، دون شدّ الجلد. مساءً: اغسل وجهك بالغسول.'
+                => 'Morning: wash your face, then shave in the direction of hair growth using a shaving cream or gel without pulling the skin. Evening: wash with the cleanser.',
             'ضع الأمبول بعد الحلاقة.' => 'Apply the ampoule after shaving.',
             'ضع واقي الشمس بعد امتصاص الأمبول.' => 'Apply sunscreen after the ampoule absorbs.',
         ];
@@ -1257,7 +1265,7 @@ class PresetRoutineEnglishBuilder
                     'Regular hydration softens fine dryness lines.',
                     'Sunscreen helps reduce early sun-related dark spots and fine lines.',
                 ],
-                'cover_alt_en' => "Men's Excess Shine Care routine products: ANUA Heartleaf cleanser, Beauty of Joseon Red Bean gel, and COSRX Ultra Light sunscreen",
+                'cover_alt_en' => "Men's Excess Shine Care routine products: COSRX Low pH Good Morning cleanser, Beauty of Joseon Red Bean gel, and COSRX Ultra Light sunscreen",
                 'notes_en' => [
                     'Helps balance the look of excess shine with consistent use.',
                 ],
@@ -1290,7 +1298,7 @@ class PresetRoutineEnglishBuilder
                     'Hydration helps minimize the look of fine dehydration lines.',
                     'Protects against sun damage that worsens dark spots and premature lines.',
                 ],
-                'cover_alt_en' => "Men's Post-Wash Hydration & Comfort routine products: TORRIDEN Dive-In cleanser, ILLIYOON Ceramide Ato cream, and numbuzin No.1 sunscreen",
+                'cover_alt_en' => "Men's Post-Wash Hydration & Comfort routine products: TORRIDEN Dive-In cleanser, ANUA 3 Ceramide Panthenol barrier cream, and numbuzin No.1 sunscreen",
                 'notes_en' => [
                     'Use moisturizer morning and evening; apply sunscreen in the morning.',
                 ],
@@ -1323,7 +1331,7 @@ class PresetRoutineEnglishBuilder
                     'Hydration helps soften fine lines caused by dryness.',
                     'Sun protection preserves even tone and reduces early UV signs.',
                 ],
-                'cover_alt_en' => "Men's Radiance for Dull Skin routine products: SKIN1004 cleanser, Beauty of Joseon Glow serum, PURITO Oat-In cream, and Aqua-Fresh sunscreen",
+                'cover_alt_en' => "Men's Radiance for Dull Skin routine products: SKIN1004 cleanser, Dr.Althea Vitamin C Boosting Serum, PURITO Oat-In cream, and Aqua-Fresh sunscreen",
                 'notes_en' => [
                     'Start using the serum every other night during the first week.',
                 ],
@@ -1356,7 +1364,7 @@ class PresetRoutineEnglishBuilder
                     'Consistent hydration helps soften fine dryness lines.',
                     'Protects skin from UV rays and helps minimize sun-related aging signs.',
                 ],
-                'cover_alt_en' => "Men's Post-Shave Care routine products: SKIN1004 cleanser, SKIN1004 Centella ampoule, PURITO Oat-In moisturizer, and Beauty of Joseon Aqua-Fresh sunscreen",
+                'cover_alt_en' => "Men's Post-Shave Care routine products: SKIN1004 cleanser, EQQUALBERRY Swimming Pool ampoule, PURITO Oat-In moisturizer, and Beauty of Joseon Aqua-Fresh sunscreen",
                 'notes_en' => [
                     'If shaving in the evening, apply the ampoule after shaving and before moisturizer. Do not apply on open cuts.',
                     'If you use retinol or an exfoliant, avoid applying it immediately after shaving.',

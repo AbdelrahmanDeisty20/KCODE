@@ -57,6 +57,7 @@ class DatabaseSeeder extends Seeder
             ReturnPolicySeeder::class,
             TermsOfUseSeeder::class,
             PrivacyPolicySeeder::class,
+            CookiePolicySeeder::class,
             CouponPolicySeeder::class,
             PointsProgramPolicySeeder::class,
             LocationSeeder::class,

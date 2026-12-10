@@ -7,6 +7,7 @@ use App\Http\Resources\API\POLICY\ShippingPolicyResource;
 use App\Http\Resources\API\POLICY\ReturnPolicyResource;
 use App\Http\Resources\API\POLICY\TermsOfUseResource;
 use App\Http\Resources\API\POLICY\PrivacyPolicyResource;
+use App\Http\Resources\API\POLICY\CookiePolicyResource;
 use App\Http\Resources\API\POLICY\CouponPolicyResource;
 use App\Http\Resources\API\POLICY\PointsProgramPolicyResource;
 use App\Services\PolicyService;
@@ -64,6 +65,18 @@ class PolicyController extends Controller
             return $this->error($result['message']);
         }
         return $this->success(new PrivacyPolicyResource($result['data']), $result['message']);
+    }
+
+    /**
+     * Get Cookie Policy
+     */
+    public function getCookiePolicy()
+    {
+        $result = $this->policyService->getCookiePolicy();
+        if (!$result['status']) {
+            return $this->error($result['message']);
+        }
+        return $this->success(new CookiePolicyResource($result['data']), $result['message']);
     }
 
     /**

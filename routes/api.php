@@ -193,6 +193,7 @@ Route::middleware([SetLang::class, 'throttle:api-general'])->group(function () {
         Route::get('/policies/return', 'getReturnPolicy');
         Route::get('/policies/terms', 'getTermsOfUse');
         Route::get('/policies/privacy', 'getPrivacyPolicy');
+        Route::get('/policies/cookies', 'getCookiePolicy');
         Route::get('/policies/coupons', 'getCouponPolicy');
         Route::get('/policies/points-program', 'getPointsProgramPolicy');
     });

@@ -48,6 +48,12 @@ class PolicyService
         return $this->formatResponse($policy);
     }
 
+    public function getCookiePolicy(): array
+    {
+        $policy = StaticCache::remember('policies', 'cookies', fn () => \App\Models\CookiePolicy::where('is_active', true)->first());
+        return $this->formatResponse($policy);
+    }
+
     /**
      * Get Coupon Policy (cached).
      */

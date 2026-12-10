@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 
 class LocationSeeder extends Seeder
 {
@@ -12,12 +13,12 @@ class LocationSeeder extends Seeder
      */
     public function run(): void
     {
-        // Disable foreign key checks for truncation
-        DB::statement('SET FOREIGN_KEY_CHECKS=0;');
+        // Disable foreign key checks for truncation across SQLite and MySQL
+        Schema::disableForeignKeyConstraints();
         DB::table('cities')->truncate();
         DB::table('states')->truncate();
         DB::table('countries')->truncate();
-        DB::statement('SET FOREIGN_KEY_CHECKS=1;');
+        Schema::enableForeignKeyConstraints();
 
         $countriesData = [
             [
@@ -65,6 +66,53 @@ class LocationSeeder extends Seeder
                             ['name_ar' => 'الرستاق', 'name_en' => 'Rustaq'],
                             ['name_ar' => 'بركاء', 'name_en' => 'Barka'],
                             ['name_ar' => 'المصنعة', 'name_en' => 'Al Musannah'],
+                        ]
+                    ],
+                    [
+                        'state' => ['name_ar' => 'مسندم', 'name_en' => 'Musandam'],
+                        'cities' => [
+                            ['name_ar' => 'خصب', 'name_en' => 'Khasab'],
+                            ['name_ar' => 'دبا', 'name_en' => 'Dibba'],
+                            ['name_ar' => 'بخا', 'name_en' => 'Bukha'],
+                        ]
+                    ],
+                    [
+                        'state' => ['name_ar' => 'البريمي', 'name_en' => 'Al Buraimi'],
+                        'cities' => [
+                            ['name_ar' => 'البريمي', 'name_en' => 'Al Buraimi'],
+                            ['name_ar' => 'محضة', 'name_en' => 'Mahdah'],
+                        ]
+                    ],
+                    [
+                        'state' => ['name_ar' => 'الظاهرة', 'name_en' => 'Ad Dhahirah'],
+                        'cities' => [
+                            ['name_ar' => 'عبري', 'name_en' => 'Ibri'],
+                            ['name_ar' => 'ينقل', 'name_en' => 'Yanqul'],
+                            ['name_ar' => 'ضنك', 'name_en' => 'Dhank'],
+                        ]
+                    ],
+                    [
+                        'state' => ['name_ar' => 'شمال الشرقية', 'name_en' => 'Ash Sharqiyah North'],
+                        'cities' => [
+                            ['name_ar' => 'إبراء', 'name_en' => 'Ibra'],
+                            ['name_ar' => 'المضيبي', 'name_en' => 'Al Mudhaibi'],
+                            ['name_ar' => 'بدية', 'name_en' => 'Bidiyah'],
+                        ]
+                    ],
+                    [
+                        'state' => ['name_ar' => 'جنوب الشرقية', 'name_en' => 'Ash Sharqiyah South'],
+                        'cities' => [
+                            ['name_ar' => 'صور', 'name_en' => 'Sur'],
+                            ['name_ar' => 'جعلان بني بو علي', 'name_en' => 'Jaalan Bani Bu Ali'],
+                            ['name_ar' => 'الكامل والوافي', 'name_en' => 'Al Kamil Wal Wafi'],
+                        ]
+                    ],
+                    [
+                        'state' => ['name_ar' => 'الوسطى', 'name_en' => 'Al Wusta'],
+                        'cities' => [
+                            ['name_ar' => 'هيما', 'name_en' => 'Haima'],
+                            ['name_ar' => 'الدقم', 'name_en' => 'Duqm'],
+                            ['name_ar' => 'محوت', 'name_en' => 'Mahout'],
                         ]
                     ],
                 ]

@@ -28,17 +28,18 @@ class CategorySeeder extends Seeder
             'Sunscreen'   => ['ar' => 'الحماية اليومية من أشعة الشمس',                       'en' => 'Daily protection against the sun'],
             'Eye Care'    => ['ar' => 'تركيبات ألطف لمحيط العين الرقيق',                     'en' => 'Gentler formulas for the delicate eye area'],
             'Exfoliator'  => ['ar' => 'يزيل الخلايا الميتة ويحسّن الملمس',                  'en' => 'Removes dead skin cells and refines texture'],
-            'Mask'        => ['ar' => 'عناية مركّزة أسبوعية',                                'en' => 'Concentrated weekly treatment'],
-            'Body Care'   => ['ar' => 'تنظيف الجسم والعناية بالحبوب والملمس',               'en' => 'Body cleansing and care for texture and blemishes'],
+            'Mask'           => ['ar' => 'عناية مركّزة أسبوعية',                                'en' => 'Concentrated weekly treatment'],
+            'Body Care'      => ['ar' => 'تنظيف الجسم والعناية بالحبوب والملمس',               'en' => 'Body cleansing and care for texture and blemishes'],
+            'Spot Treatment' => ['ar' => 'لصقات وعناية موضعية مركّزة للحبوب والبثور',           'en' => 'Targeted patches and spot treatments for blemishes'],
         ];
     }
 
     /**
-     * Seed the official 10 KCODE Product Types from V24 Developer Pack.
+     * Seed the official KCODE Product Types.
      */
     public function run(): void
     {
-        // Truncate existing categories to guarantee strictly 10 categories
+        // Truncate existing categories to guarantee clean canonical categories
         Schema::disableForeignKeyConstraints();
         SubCategory::truncate();
         Category::truncate();
@@ -55,6 +56,7 @@ class CategorySeeder extends Seeder
             ['name_en' => 'Exfoliator', 'name_ar' => 'مقشر', 'image' => 'exfoliator.webp'],
             ['name_en' => 'Mask', 'name_ar' => 'ماسكات', 'image' => 'mask.webp'],
             ['name_en' => 'Body Care', 'name_ar' => 'العناية بالجسم', 'image' => 'body-care.webp'],
+            ['name_en' => 'Spot Treatment', 'name_ar' => 'لصقات وعناية موضعية', 'image' => 'spot-treatment.webp'],
         ];
 
         // Images copied from KCODE_Homepage_Developer_V24_FINAL/assets/product-types
