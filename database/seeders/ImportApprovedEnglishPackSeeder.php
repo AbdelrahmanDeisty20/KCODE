@@ -2,6 +2,9 @@
 
 namespace Database\Seeders;
 
+use App\Models\Category;
+use App\Models\ChatbotSuggestion;
+use App\Models\Concern;
 use App\Models\Faq;
 use App\Models\PresetRoutine;
 use App\Models\Product;
@@ -11,6 +14,7 @@ use App\Models\ShippingPolicy;
 use App\Models\SkinType;
 use App\Models\SubCategory;
 use App\Support\StaticCache;
+use Database\Seeders\Support\PresetRoutineEnglishBuilder;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
@@ -91,9 +95,9 @@ class ImportApprovedEnglishPackSeeder extends Seeder
         DB::transaction(function () use ($enPack, $rtPack, &$productsCount, &$routinesCount): void {
             $productsCount = $this->importProducts($enPack);
             $routinesCount = $this->importRoutines($rtPack);
-            $this->importSubCategoriesAndSkinTypes($enPack);
+            $this->importTaxonomyAndSkinTypes($enPack);
             $this->importQuizTranslations($enPack);
-            $this->importShippingTimeline($enPack);
+            $this->importFaqsChatbotAndShipping($enPack);
         });
 
         StaticCache::flushAll();
@@ -150,7 +154,7 @@ class ImportApprovedEnglishPackSeeder extends Seeder
         $count = 0;
 
         foreach ($productsMeta as $sku => $meta) {
-            $product = Product::where('sku', $sku)->first();
+            $product = Product::with('brand')->where('sku', $sku)->first();
             if (!$product) {
                 continue;
             }
@@ -212,8 +216,20 @@ class ImportApprovedEnglishPackSeeder extends Seeder
 
         // Explicit display overrides documented in 00_START_HERE.html (KC0029 & KC0076)
         if (in_array($sku, ['KC0029', 'KC0076'], true) && !empty($meta['display_name_en'])) {
-            $product->name_en = trim((string) $meta['display_name_en']);
-            $product->short_name_en = trim((string) $meta['display_name_en']);
+            $displayName = trim((string) $meta['display_name_en']);
+            $brandName = trim((string) ($product->brand?->name_en ?: ($meta['brand'] ?? '')));
+            $sizeDisplay = trim((string) ($meta['size_display_en'] ?? ''));
+
+            $fullTitle = ($brandName !== '' && !str_starts_with(strtolower($displayName), strtolower($brandName)))
+                ? "{$brandName} {$displayName}"
+                : $displayName;
+
+            $product->name_en = $displayName;
+            $product->short_name_en = $displayName;
+            $product->en_product_title_seo = "{$fullTitle} | KCODE";
+            $product->seo_meta_title_en = "{$fullTitle} | KCODE";
+            $product->og_title_en = "{$fullTitle} | KCODE";
+            $product->image_alt_en = $sizeDisplay !== '' ? "{$fullTitle}, {$sizeDisplay}" : $fullTitle;
         }
 
         $this->applyProductBenefitsAndUsageJson($product, $sku, $meta, $binding, $enPack, $description, $caution);
@@ -573,15 +589,31 @@ class ImportApprovedEnglishPackSeeder extends Seeder
             }
         }
 
+        $guideStepsBySku = [];
+        foreach ($guide['am_steps'] ?? [] as $s) {
+            if (is_array($s) && !empty($s['sku'])) {
+                $guideStepsBySku[$s['sku']] = $s;
+            }
+        }
+        foreach ($guide['pm_standard_steps'] ?? [] as $s) {
+            if (is_array($s) && !empty($s['sku'])) {
+                $guideStepsBySku[$s['sku']] = $s;
+            }
+        }
+
         foreach ($guide['pm_variants'] ?? [] as $vIdx => $variant) {
             if (!is_array($variant)) {
                 continue;
             }
             if (($variant['id'] ?? null) === 'mask') {
-                // Keep clean approved EN fallback on supplementary night-mask tab if present
+                // Localize mask variant metadata and every step (including Overnight Mask)
                 $variant['label_en'] = $variant['label_en'] ?? 'Mask Night (Instead of Moisturizer)';
                 $variant['badge_en'] = $variant['badge_en'] ?? '2–3 times weekly (instead of night moisturizer)';
-                $variant['note_en'] = $variant['note_en'] ?? 'On mask nights, use the mask in place of your night moisturizer.';
+                $variant['note_en'] = $variant['note_en'] ?? 'On mask nights, use the overnight mask in place of your night moisturizer.';
+                $variant['steps'] = array_map(
+                    fn ($step) => is_array($step) ? $this->localizeMaskVariantStep($step, $guideStepsBySku) : $step,
+                    $variant['steps'] ?? []
+                );
                 $guide['pm_variants'][$vIdx] = $variant;
                 continue;
             }
@@ -597,6 +629,52 @@ class ImportApprovedEnglishPackSeeder extends Seeder
         }
 
         $routine->usage_guide_json = $guide;
+    }
+
+    private function localizeMaskVariantStep(array $step, array $guideStepsBySku): array
+    {
+        $sku = (string) ($step['sku'] ?? '');
+        $roleAr = (string) ($step['role'] ?? '');
+        $needsEn = static fn (?string $val): bool => $val === null || trim($val) === '' || preg_match('/[\x{0600}-\x{06FF}]/u', $val) === 1;
+
+        if ($sku !== '' && !str_contains($roleAr, 'ماسك') && isset($guideStepsBySku[$sku])) {
+            $ref = $guideStepsBySku[$sku];
+            foreach (['role_en', 'application_en', 'frequency_en', 'starter_guide_en'] as $field) {
+                if (isset($ref[$field]) && !$needsEn($ref[$field])) {
+                    $step[$field] = $ref[$field];
+                }
+            }
+        }
+
+        if ($needsEn($step['role_en'] ?? null)) {
+            $step['role_en'] = PresetRoutineEnglishBuilder::translateRole($roleAr)
+                ?? ('Step ' . ($step['step_number'] ?? 1));
+        }
+
+        if ($needsEn($step['application_en'] ?? null) && !empty($step['application'])) {
+            $appEn = PresetRoutineEnglishBuilder::translateApplication((string) $step['application']);
+            if ($appEn !== null) {
+                $step['application_en'] = $appEn;
+            }
+        }
+
+        if ($needsEn($step['frequency_en'] ?? null) && !empty($step['frequency'])) {
+            $freqEn = PresetRoutineEnglishBuilder::translateFrequency((string) $step['frequency']);
+            if ($freqEn !== null) {
+                $step['frequency_en'] = $freqEn;
+            }
+        }
+
+        if (!isset($step['starter_guide_en']) || preg_match('/[\x{0600}-\x{06FF}]/u', (string) $step['starter_guide_en']) === 1) {
+            $starterEn = !empty($step['starter_guide'])
+                ? PresetRoutineEnglishBuilder::translateStarterGuide((string) $step['starter_guide'])
+                : '';
+            if ($starterEn !== null) {
+                $step['starter_guide_en'] = $starterEn;
+            }
+        }
+
+        return $step;
     }
 
     private function applyWomenStepTranslations(array $step, string $prefix, array $ek): array
@@ -646,18 +724,105 @@ class ImportApprovedEnglishPackSeeder extends Seeder
         }
     }
 
-    private function importSubCategoriesAndSkinTypes(array $enPack): void
+    private function importTaxonomyAndSkinTypes(array $enPack): void
     {
-        $pairs = $enPack['actions']['sub_category_label_pairs'] ?? [];
-        foreach ($pairs as $pair) {
+        // 1. Categories (storefront plural EN labels + EN descriptions)
+        $categoryMap = [
+            1  => ['ar' => ['غسول'],             'en' => ['Cleanser', 'Cleansers'],             'desc' => 'home.source.050'],
+            2  => ['ar' => ['تونر'],             'en' => ['Toner', 'Toners'],                   'desc' => 'home.source.053'],
+            3  => ['ar' => ['إسنس'],             'en' => ['Essence', 'Essences'],               'desc' => 'home.source.056'],
+            4  => ['ar' => ['سيروم وأمبول', 'السيروم'], 'en' => ['Serum', 'Serums & ampoules'], 'desc' => 'home.source.059'],
+            5  => ['ar' => ['مرطب'],             'en' => ['Moisturizer', 'Moisturizers'],       'desc' => 'home.source.062'],
+            6  => ['ar' => ['واقي شمس'],         'en' => ['Sunscreen', 'Sunscreens'],           'desc' => 'home.source.065'],
+            7  => ['ar' => ['العناية بالعين'],   'en' => ['Eye Care', 'Eye care'],              'desc' => 'home.source.068'],
+            8  => ['ar' => ['مقشر'],             'en' => ['Exfoliator', 'Exfoliants'],          'desc' => 'home.source.071'],
+            9  => ['ar' => ['ماسكات', 'ماسك'],   'en' => ['Mask', 'Masks'],                     'desc' => 'home.source.074'],
+            10 => ['ar' => ['العناية بالجسم'],   'en' => ['Body Care', 'Body care'],            'desc' => 'home.source.077'],
+        ];
+
+        foreach ($categoryMap as $catId => $meta) {
+            $nameEn = $this->resolvePackString($enPack, "shop.taxonomy.category_id.{$catId}.name");
+            $descEn = $this->resolvePackString($enPack, $meta['desc']);
+            if ($nameEn === null) {
+                continue;
+            }
+
+            $category = Category::whereIn('name_ar', $meta['ar'])->first()
+                ?? Category::whereIn('name_en', $meta['en'])->first();
+
+            if ($category) {
+                $category->name_en = $nameEn;
+                if ($descEn !== null) {
+                    $category->description_en = $descEn;
+                }
+                $category->save();
+            }
+        }
+
+        // 2. SubCategories (8, 9, 29, 33, 46): fix both dirty AR labels and EN names
+        $subLegacyMap = [
+            8  => ['ar' => ['أقراص تونر جل'],              'en' => ['Toner Pad']],
+            9  => ['ar' => ['تونر خفيف للعناية بالمسام'],  'en' => []],
+            29 => ['ar' => ['إسنس مرطّب بالمكوّنات المخمّرة'], 'en' => []],
+            33 => ['ar' => ['فيها 18 لصقة بقطر 10 مم'],    'en' => ['Hydrocolloid Patch']],
+            46 => ['ar' => ['بالهارتليف'],                 'en' => ['Micellar Water']],
+        ];
+
+        foreach ($enPack['actions']['sub_category_label_pairs'] ?? [] as $pair) {
+            $subId = (int) ($pair['sub_category_id'] ?? 0);
             $arLabel = trim((string) ($pair['ar_label'] ?? ''));
             $enName = $this->resolvePackString($enPack, $pair['en_key'] ?? null);
             if ($arLabel === '' || $enName === null) {
                 continue;
             }
-            SubCategory::where('name_ar', $arLabel)->update(['name_en' => $enName]);
+
+            $arCandidates = array_values(array_unique(array_merge([$arLabel], $subLegacyMap[$subId]['ar'] ?? [])));
+            $enCandidates = array_values(array_unique(array_merge([$enName], $subLegacyMap[$subId]['en'] ?? [])));
+
+            $subCategory = SubCategory::whereIn('name_ar', $arCandidates)->first()
+                ?? SubCategory::whereIn('name_en', $enCandidates)->first()
+                ?? ($subId > 0 ? SubCategory::find($subId) : null);
+
+            if ($subCategory) {
+                $subCategory->name_ar = $arLabel;
+                $subCategory->name_en = $enName;
+                $subCategory->save();
+            }
         }
 
+        // 3. Concerns (IDs 1..9 + optional 10..11)
+        $concernMap = [
+            1  => ['ar' => ['الحبوب والبثور'],              'en' => ['Acne & Blemishes', 'Breakouts']],
+            2  => ['ar' => ['المسام والرؤوس السوداء'],       'en' => ['Pores & Blackheads', 'Pores & blackheads']],
+            3  => ['ar' => ['التصبغات وآثار الحبوب'],       'en' => ['Pigmentation & Dark Spots', 'Dark spots & post-acne marks']],
+            4  => ['ar' => ['الحساسية والاحمرار'],           'en' => ['Redness & Irritation', 'Sensitivity & redness']],
+            5  => ['ar' => ['ضعف حاجز البشرة'],              'en' => ['Skin Barrier', 'Skin barrier support']],
+            6  => ['ar' => ['الجفاف والترطيب'],             'en' => ['Dryness & Hydration', 'Dryness & hydration']],
+            7  => ['ar' => ['البهتان والإشراقة'],            'en' => ['Dullness & Lack of Glow', 'Dull skin']],
+            8  => ['ar' => ['الخطوط الدقيقة والتجاعيد'],     'en' => ['Wrinkles & Fine Lines', 'Fine lines & wrinkles']],
+            9  => ['ar' => ['العناية بمحيط العين'],          'en' => ['Eye Contour Concerns', 'Eye care']],
+            10 => ['ar' => ['العناية بالشوائب والمسام'],     'en' => ['Blemish & Pore Care', 'Blackheads & clogged pores']],
+            11 => ['ar' => ['تقليل الإفرازات الدهنية'],      'en' => ['Oil Reduction', 'Excess oil & shine']],
+        ];
+
+        $totalConcerns = Concern::count();
+        foreach ($concernMap as $concernId => $meta) {
+            $nameEn = $this->resolvePackString($enPack, "shop.taxonomy.concern_id.{$concernId}.name");
+            if ($nameEn === null) {
+                continue;
+            }
+
+            $concern = Concern::whereIn('name_ar', $meta['ar'])->first()
+                ?? Concern::whereIn('name_en', $meta['en'])->first()
+                ?? ($totalConcerns >= 9 ? Concern::find($concernId) : null);
+
+            if ($concern) {
+                $concern->name_en = $nameEn;
+                $concern->save();
+            }
+        }
+
+        // 4. Skin Types: keep name_en ('Oily', etc.) intact for catalog queries; update description_en only
         $skinTypeDescKeys = [
             'Oily'        => 'quiz.skin_type.option.21.description',
             'Combination' => 'quiz.skin_type.option.22.description',
@@ -718,24 +883,64 @@ class ImportApprovedEnglishPackSeeder extends Seeder
         }
     }
 
-    private function importShippingTimeline(array $enPack): void
+    private function importFaqsChatbotAndShipping(array $enPack): void
     {
         $shipping = $enPack['actions']['shipping'] ?? [];
         $deliveryAr = trim((string) ($shipping['delivery_ar'] ?? ''));
         $deliveryEn = $this->resolvePackString($enPack, $shipping['delivery_en_key'] ?? 'home.source.023');
-        $faqAnswerEn = $this->resolvePackString($enPack, $shipping['faq_en_key'] ?? 'home.faq.6.answer');
 
-        $faq6 = Faq::where('sort_order', 6)->orWhere('question_ar', 'LIKE', '%متى يصل طلبي%')->first();
-        if ($faq6) {
-            if ($deliveryAr !== '') {
-                $faq6->answer_ar = "نوصّل {$deliveryAr}";
+        // 1. FAQs 1..6 (non-destructive in-place update preserving IDs and sort order)
+        $faqMap = [
+            1 => ['ar' => 'هل منتجات KCODE أصلية؟', 'q_key' => 'home.source.155', 'a_key' => 'home.faq.1.answer'],
+            2 => ['ar' => 'ما الذي يميّز اختيار المنتجات في KCODE؟', 'q_key' => 'home.source.156', 'a_key' => 'home.faq.2.answer'],
+            3 => ['ar' => 'كيف يساعدني تحليل البشرة؟', 'q_key' => 'home.source.157', 'a_key' => 'home.faq.3.answer'],
+            4 => ['ar' => 'ماذا لو كانت بشرتي حساسة؟', 'q_key' => 'home.source.158', 'a_key' => 'home.faq.4.answer'],
+            5 => ['ar' => 'هل يجب أن أشتري الروتين كاملًا؟', 'q_key' => 'home.source.159', 'a_key' => 'home.faq.5.answer'],
+            6 => ['ar' => 'متى يصل طلبي؟', 'q_key' => 'home.source.160', 'a_key' => $shipping['faq_en_key'] ?? 'home.faq.6.answer'],
+        ];
+
+        foreach ($faqMap as $sortOrder => $meta) {
+            $faq = Faq::where('sort_order', $sortOrder)->orWhere('question_ar', $meta['ar'])->first();
+            if (!$faq) {
+                continue;
             }
-            if ($faqAnswerEn !== null) {
-                $faq6->answer_en = $faqAnswerEn;
+
+            if ($qEn = $this->resolvePackString($enPack, $meta['q_key'])) {
+                $faq->question_en = $qEn;
             }
-            $faq6->save();
+            if ($aEn = $this->resolvePackString($enPack, $meta['a_key'])) {
+                $faq->answer_en = $aEn;
+            }
+            if ($sortOrder === 6 && $deliveryAr !== '') {
+                $faq->answer_ar = "نوصّل {$deliveryAr}";
+            }
+            $faq->save();
         }
 
+        // 2. Chatbot suggestions 1..5
+        $chatbotMap = [
+            1 => ['ar' => 'ما هو الروتين المناسب للبشرة الجافة في الشتاء؟', 'key' => 'chatbot.suggestion_winter_dry_skin'],
+            2 => ['ar' => 'أفضل سيروم لتفتيح التصبغات والبقع الداكنة؟',      'key' => 'chatbot.suggestion_pigmentation_serum'],
+            3 => ['ar' => 'طريقة استخدام واقي الشمس بالشكل الصحيح؟',         'key' => 'chatbot.suggestion_sunscreen_application'],
+            4 => ['ar' => 'علاج حب الشباب والحد من إفرازات الدهون؟',        'key' => 'chatbot.suggestion_acne_excess_oil'],
+            5 => ['ar' => 'ترتيب خطوات الروتين المسائي قبل النوم؟',          'key' => 'chatbot.suggestion_bedtime_order'],
+        ];
+
+        foreach ($chatbotMap as $sortOrder => $meta) {
+            $suggestion = ChatbotSuggestion::where('sort_order', $sortOrder)
+                ->orWhere('question_ar', $meta['ar'])
+                ->first();
+            if (!$suggestion) {
+                continue;
+            }
+
+            if ($qEn = $this->resolvePackString($enPack, $meta['key'])) {
+                $suggestion->question_en = $qEn;
+                $suggestion->save();
+            }
+        }
+
+        // 3. Shipping Policy Oman card
         $policy = ShippingPolicy::where('is_active', true)->first();
         if ($policy && is_array($policy->content_ar) && is_array($policy->content_en)) {
             $ar = $policy->content_ar;

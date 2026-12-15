@@ -1003,6 +1003,7 @@ class RoutineService
             'علاج خفيف' => 'Light Treatment',
             'بعد الحلاقة' => 'Post-Shave Care',
             'سيروم العين' => 'Eye Serum',
+            'الماسك الليلي' => 'Overnight Mask',
             'مرطب' => 'Moisturizer',
             'المرطب' => 'Moisturizer',
             'واقي شمس' => 'Sunscreen',
@@ -1034,6 +1035,10 @@ class RoutineService
             'صباحاً ومساءً.' => 'Morning & evening.',
             'مساءً.' => 'Evening.',
             'بعد الحلاقة فقط.' => 'After shaving only.',
+            'مرتين إلى ثلاث مرات أسبوعياً، بدلاً من المرطب الليلي.' => '2–3 times weekly, instead of your night moisturizer.',
+            'مرتين إلى ثلاث مرات أسبوعيًا، بدلاً من المرطب الليلي.' => '2–3 times weekly, instead of your night moisturizer.',
+            'مرتين إلى ثلاث مرات أسبوعياً، بدلًا من المرطب الليلي.' => '2–3 times weekly, instead of your night moisturizer.',
+            'مرتين إلى ثلاث مرات أسبوعيًا، بدلًا من المرطب الليلي.' => '2–3 times weekly, instead of your night moisturizer.',
         ];
 
         return $map[$normalized] ?? null;

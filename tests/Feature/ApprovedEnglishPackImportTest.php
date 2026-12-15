@@ -4,6 +4,8 @@ namespace Tests\Feature;
 
 use App\Models\Brand;
 use App\Models\Category;
+use App\Models\ChatbotSuggestion;
+use App\Models\Concern;
 use App\Models\Faq;
 use App\Models\PresetRoutine;
 use App\Models\Product;
@@ -12,12 +14,15 @@ use App\Models\ShippingPolicy;
 use App\Models\SkinType;
 use App\Models\SubCategory;
 use App\Support\StaticCache;
+use Database\Seeders\CategorySeeder;
+use Database\Seeders\ChatbotSuggestionSeeder;
 use Database\Seeders\FaqSeeder;
 use Database\Seeders\ImportApprovedEnglishPackSeeder;
 use Database\Seeders\MenPresetRoutineSeeder;
 use Database\Seeders\PresetRoutineSeeder;
 use Database\Seeders\QuizQuestionSeeder;
 use Database\Seeders\ShippingPolicySeeder;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 use ReflectionMethod;
 use RuntimeException;
@@ -60,13 +65,17 @@ class ApprovedEnglishPackImportTest extends TestCase
             'name_ar' => 'كود',
             'name_en' => 'KCODE LAB',
         ]);
-
-        $category = Category::create([
-            'name_ar' => 'العناية بالبشرة',
-            'name_en' => 'Skincare',
-            'description_ar' => 'منتجات العناية بالبشرة',
-            'description_en' => 'Skincare essentials',
+        $brandMedicube = Brand::create([
+            'name_ar' => 'ميديكيوب',
+            'name_en' => 'Medicube',
         ]);
+        $brandBoj = Brand::create([
+            'name_ar' => 'بيوتي أوف جوسون',
+            'name_en' => 'Beauty of Joseon',
+        ]);
+
+        $this->seed(CategorySeeder::class);
+        $category = Category::where('name_en', 'Serum')->firstOrFail();
 
         $subDefault = SubCategory::create([
             'name_ar' => 'سيروم وأمبول',
@@ -74,11 +83,42 @@ class ApprovedEnglishPackImportTest extends TestCase
             'category_id' => $category->id,
         ]);
 
-        SubCategory::create([
-            'name_ar' => 'تونر',
-            'name_en' => 'Toner Placeholder',
-            'category_id' => $category->id,
-        ]);
+        foreach ([
+            ['id' => 8,  'name_ar' => 'أقراص تونر جل',                'name_en' => 'Toner Pad'],
+            ['id' => 9,  'name_ar' => 'تونر خفيف للعناية بالمسام',     'name_en' => 'Pore Toner'],
+            ['id' => 29, 'name_ar' => 'إسنس مرطّب بالمكوّنات المخمّرة', 'name_en' => 'Fermented Essence'],
+            ['id' => 33, 'name_ar' => 'فيها 18 لصقة بقطر 10 مم',       'name_en' => 'Hydrocolloid Patch'],
+            ['id' => 46, 'name_ar' => 'بالهارتليف',                    'name_en' => 'Micellar Water'],
+        ] as $sub) {
+            DB::table('sub_categories')->insert([
+                'id' => $sub['id'],
+                'name_ar' => $sub['name_ar'],
+                'name_en' => $sub['name_en'],
+                'category_id' => $category->id,
+                'created_at' => now(),
+                'updated_at' => now(),
+            ]);
+        }
+
+        foreach ([
+            1 => ['الحبوب والبثور',           'Acne & Blemishes'],
+            2 => ['المسام والرؤوس السوداء',    'Pores & Blackheads'],
+            3 => ['التصبغات وآثار الحبوب',    'Pigmentation & Dark Spots'],
+            4 => ['الحساسية والاحمرار',        'Redness & Irritation'],
+            5 => ['ضعف حاجز البشرة',           'Skin Barrier'],
+            6 => ['الجفاف والترطيب',          'Dryness & Hydration'],
+            7 => ['البهتان والإشراقة',         'Dullness & Lack of Glow'],
+            8 => ['الخطوط الدقيقة والتجاعيد',  'Wrinkles & Fine Lines'],
+            9 => ['العناية بمحيط العين',       'Eye Contour Concerns'],
+        ] as $cid => [$ar, $en]) {
+            Concern::create([
+                'id' => $cid,
+                'name_ar' => $ar,
+                'name_en' => $en,
+                'status' => 'active',
+                'is_chosen' => true,
+            ]);
+        }
 
         foreach ([
             ['name_en' => 'Oily',        'name_ar' => 'دهنية',    'description_en' => 'Old oily desc', 'description_ar' => 'بشرة دهنية'],
@@ -198,6 +238,24 @@ class ApprovedEnglishPackImportTest extends TestCase
         }
 
         foreach ($skuMeta as $sku => $meta) {
+            $productBrand = match ($sku) {
+                'KC0029' => $brandMedicube,
+                'KC0076' => $brandBoj,
+                default  => $brand,
+            };
+
+            $legacySeoTitle = match ($sku) {
+                'KC0029' => 'Medicube PDRN Pink Collagen Gel Mask (4EA) | KCODE',
+                'KC0076' => 'Beauty of Joseon Relief Sun Aqua-Fresh: Rice + Panthenol SPF50+ PA++++ | KCODE',
+                default  => 'Legacy SEO ' . $sku,
+            };
+
+            $legacyImageAlt = match ($sku) {
+                'KC0029' => 'Medicube PDRN Pink Collagen Gel Mask (4EA), 34g (4EA)',
+                'KC0076' => 'Beauty of Joseon Relief Sun Aqua-Fresh: Rice + Panthenol SPF50+ PA++++, 50ml',
+                default  => 'Legacy Alt ' . $sku,
+            };
+
             Product::create([
                 'sku' => $sku,
                 'name_en' => $meta['name_en'],
@@ -209,13 +267,17 @@ class ApprovedEnglishPackImportTest extends TestCase
                 'brief_insight_ar' => 'ملخص عربي محفوظ ' . $sku,
                 'country_of_origin_ar' => 'كوريا الجنوبية',
                 'country_of_origin_en' => 'South Korea',
+                'en_product_title_seo' => $legacySeoTitle,
+                'seo_meta_title_en' => $legacySeoTitle,
+                'og_title_en' => $legacySeoTitle,
+                'image_alt_en' => $legacyImageAlt,
                 'ingredients_en' => 'Water, Glycerin',
                 'ingredients_ar' => 'Water, Glycerin',
                 'how_to_use_en' => 'Apply gently.',
                 'how_to_use_ar' => 'يوضع بلطف.',
                 'category_id' => $category->id,
                 'sub_category_id' => $subDefault->id,
-                'brand_id' => $brand->id,
+                'brand_id' => $productBrand->id,
                 'price' => $meta['price'],
                 'stock' => $meta['stock'],
                 'size' => $meta['size'],
@@ -243,6 +305,14 @@ class ApprovedEnglishPackImportTest extends TestCase
 
         $this->seed(QuizQuestionSeeder::class);
         $this->seed(FaqSeeder::class);
+        Faq::where('sort_order', 2)->update([
+            'question_en' => 'What makes KCODE product selection unique?',
+            'answer_en' => 'Old FAQ 2 copy',
+        ]);
+        $this->seed(ChatbotSuggestionSeeder::class);
+        ChatbotSuggestion::where('sort_order', 1)->update([
+            'question_en' => 'What is the best routine for dry skin in winter?',
+        ]);
         $this->seed(ShippingPolicySeeder::class);
         $this->seed(PresetRoutineSeeder::class);
         $this->seed(MenPresetRoutineSeeder::class);
@@ -274,10 +344,15 @@ class ApprovedEnglishPackImportTest extends TestCase
 
         $enPack = json_decode(file_get_contents(database_path('seeders/data/en_pack/01_EN.json')), true);
 
-        // 1. KC0029 & KC0076 display name + EN-only size override (leaving AR size intact)
+        // 1. KC0029 & KC0076 display name + EN-only size + updated SEO / image_alt overrides
         $kc0029EnRes = $this->getJson("/api/products/{$kc0029->id}?lang=en")->assertOk();
         $this->assertSame('PDRN Pink Collagen Gel Mask', $kc0029EnRes->json('data.name'));
         $this->assertSame('4 masks', $kc0029EnRes->json('data.size'));
+        $this->assertSame('Medicube PDRN Pink Collagen Gel Mask | KCODE', $kc0029EnRes->json('data.seo.product_title_seo'));
+        $this->assertSame('Medicube PDRN Pink Collagen Gel Mask | KCODE', $kc0029EnRes->json('data.seo.seo_meta_title_en'));
+        $this->assertSame('Medicube PDRN Pink Collagen Gel Mask | KCODE', $kc0029EnRes->json('data.seo.og_title_en'));
+        $this->assertSame('Medicube PDRN Pink Collagen Gel Mask, 4 masks', $kc0029EnRes->json('data.seo.image_alt'));
+        $this->assertStringNotContainsString('(4EA)', json_encode($kc0029EnRes->json('data.seo')));
 
         $kc0029ArRes = $this->getJson("/api/products/{$kc0029->id}?lang=ar")->assertOk();
         $this->assertSame('وصف عربي محفوظ KC0029', $kc0029ArRes->json('data.description'));
@@ -294,6 +369,30 @@ class ApprovedEnglishPackImportTest extends TestCase
         $kc0076EnRes = $this->getJson("/api/products/{$kc0076->id}?lang=en")->assertOk();
         $this->assertSame('Relief Sun Aqua-Fresh: Rice + B5 SPF50+ PA++++', $kc0076EnRes->json('data.name'));
         $this->assertSame('50 mL', $kc0076EnRes->json('data.size'));
+        $this->assertSame(
+            'Beauty of Joseon Relief Sun Aqua-Fresh: Rice + B5 SPF50+ PA++++ | KCODE',
+            $kc0076EnRes->json('data.seo.product_title_seo')
+        );
+        $this->assertSame(
+            'Beauty of Joseon Relief Sun Aqua-Fresh: Rice + B5 SPF50+ PA++++ | KCODE',
+            $kc0076EnRes->json('data.seo.seo_meta_title_en')
+        );
+        $this->assertSame(
+            'Beauty of Joseon Relief Sun Aqua-Fresh: Rice + B5 SPF50+ PA++++ | KCODE',
+            $kc0076EnRes->json('data.seo.og_title_en')
+        );
+        $this->assertSame(
+            'Beauty of Joseon Relief Sun Aqua-Fresh: Rice + B5 SPF50+ PA++++, 50 mL',
+            $kc0076EnRes->json('data.seo.image_alt')
+        );
+        $seo76Title = implode(' ', [
+            $kc0076EnRes->json('data.seo.product_title_seo'),
+            $kc0076EnRes->json('data.seo.seo_meta_title_en'),
+            $kc0076EnRes->json('data.seo.og_title_en'),
+            $kc0076EnRes->json('data.seo.image_alt'),
+        ]);
+        $this->assertStringNotContainsString('Panthenol', $seo76Title);
+        $this->assertStringNotContainsString('50ml', $seo76Title);
 
         $kc0076ArRes = $this->getJson("/api/products/{$kc0076->id}?lang=ar")->assertOk();
         $this->assertSame('50ml', $kc0076ArRes->json('data.size'));
@@ -366,26 +465,97 @@ class ApprovedEnglishPackImportTest extends TestCase
             $menEnRes->json('data.title')
         );
 
-        // 8. SubCategory EN storefront label updated, while SkinType lookup key stays intact ('Oily') with updated description_en
-        $tonerSub = SubCategory::where('name_ar', 'تونر')->firstOrFail();
-        $this->assertSame($enPack['strings']['catalog.sub_category_id.9.name'], $tonerSub->name_en);
+        // 7b. Mask variant on routines 230..235 has clean EN application and 2–3 times weekly frequency (never null / Daily.)
+        foreach (['oily-hydration', 'pigmentation', 'barrier', 'dry-hydration', 'lines', 'daily'] as $slug) {
+            $routine = PresetRoutine::where('is_for_men', false)->where('slug', $slug)->firstOrFail();
+            $detail = $this->withHeaders(['Accept-Language' => 'en'])
+                ->getJson("/api/preset-routines/{$routine->id}")
+                ->assertOk()
+                ->json('data');
+
+            $maskVariant = collect($detail['usage_guide']['pm_variants'] ?? [])->firstWhere('id', 'mask');
+            $this->assertNotNull($maskVariant, "Missing mask variant on {$slug}");
+            $maskSteps = $maskVariant['steps'] ?? [];
+            $this->assertNotEmpty($maskSteps);
+
+            foreach ($maskSteps as $idx => $mStep) {
+                $this->assertNotEmpty($mStep['role'] ?? null, "{$slug} mask step {$idx} role empty");
+                $this->assertNotEmpty($mStep['application'] ?? null, "{$slug} mask step {$idx} application null/empty");
+                $this->assertNotEmpty($mStep['frequency'] ?? null, "{$slug} mask step {$idx} frequency empty");
+            }
+
+            $overnightStep = end($maskSteps);
+            $this->assertSame('Overnight Mask', $overnightStep['role']);
+            $this->assertNotSame('Daily.', $overnightStep['frequency']);
+            $this->assertStringContainsString('2–3 times weekly', $overnightStep['frequency']);
+        }
+
+        // 8. Categories, Concerns, SubCategory AR/EN pairs, and SkinType lookup integrity
+        $categoriesEn = collect($this->withHeaders(['Accept-Language' => 'en'])->getJson('/api/categories?per_page=50')->assertOk()->json('data'))
+            ->pluck('name')
+            ->all();
+        foreach ([
+            'Cleansers', 'Toners', 'Essences', 'Serums & ampoules', 'Moisturizers',
+            'Sunscreens', 'Eye care', 'Exfoliants', 'Masks', 'Body care',
+        ] as $expectedCat) {
+            $this->assertContains($expectedCat, $categoriesEn);
+        }
+
+        $concernsEn = collect($this->withHeaders(['Accept-Language' => 'en'])->getJson('/api/concerns')->assertOk()->json('data'))
+            ->keyBy('id');
+        for ($cid = 1; $cid <= 9; $cid++) {
+            $this->assertSame(
+                $enPack['strings']["shop.taxonomy.concern_id.{$cid}.name"],
+                $concernsEn[$cid]['name'] ?? null
+            );
+        }
+
+        foreach ([
+            8  => ['ar' => 'وسادات تونر',                 'en' => 'Toner pads'],
+            9  => ['ar' => 'تونر',                        'en' => 'Toner'],
+            29 => ['ar' => 'إسنس',                        'en' => 'Essence'],
+            33 => ['ar' => 'لصقات هيدروكولويد للحبوب',    'en' => 'Hydrocolloid pimple patches'],
+            46 => ['ar' => 'ماء تنظيف ميسيلار',           'en' => 'Micellar cleansing water'],
+        ] as $subId => $expectedSub) {
+            $row = SubCategory::findOrFail($subId);
+            $this->assertSame($expectedSub['ar'], $row->name_ar);
+            $this->assertSame($expectedSub['en'], $row->name_en);
+        }
 
         $oilySkin = SkinType::where('name_en', 'Oily')->first();
         $this->assertNotNull($oilySkin);
         $this->assertSame($enPack['strings']['quiz.skin_type.option.21.description'], $oilySkin->description_en);
 
-        // 9. Quiz order (q1 -> q4 -> skin_type -> sensitivity) + FAQ #6 & Shipping Policy 24-48h timeline
+        // 9. Quiz order + FAQs 1..6 + Chatbot suggestions + Shipping Policy
         $quizRes = $this->getJson('/api/quiz/questions?lang=en')->assertOk();
         $keysInOrder = collect($quizRes->json('data'))->pluck('key')->values()->all();
         $this->assertSame(['q1', 'q4', 'skin_type', 'sensitivity'], $keysInOrder);
 
-        $faqsEn = $this->getJson('/api/faqs?lang=en')->assertOk()->json('data');
-        $faq6En = collect($faqsEn)->firstWhere('sort_order', 6);
-        $this->assertStringContainsString('24–48 hours', $faq6En['answer'] ?? '');
+        $faqsEn = collect($this->getJson('/api/faqs?lang=en')->assertOk()->json('data'))->keyBy('sort_order');
+        $expectedFaqQs = [
+            1 => 'home.source.155', 2 => 'home.source.156', 3 => 'home.source.157',
+            4 => 'home.source.158', 5 => 'home.source.159', 6 => 'home.source.160',
+        ];
+        foreach ($expectedFaqQs as $ord => $qKey) {
+            $this->assertSame($enPack['strings'][$qKey], $faqsEn[$ord]['question'] ?? null);
+            $this->assertSame($enPack['strings']["home.faq.{$ord}.answer"], $faqsEn[$ord]['answer'] ?? null);
+        }
 
         $faqsAr = $this->getJson('/api/faqs?lang=ar')->assertOk()->json('data');
         $faq6Ar = collect($faqsAr)->firstWhere('sort_order', 6);
         $this->assertStringContainsString('24 إلى 48 ساعة', $faq6Ar['answer'] ?? '');
+
+        $chatSuggestionsEn = $this->withHeaders(['Accept-Language' => 'en'])
+            ->getJson('/api/chatbot/suggestions')
+            ->assertOk()
+            ->json('data');
+        $this->assertSame([
+            $enPack['strings']['chatbot.suggestion_winter_dry_skin'],
+            $enPack['strings']['chatbot.suggestion_pigmentation_serum'],
+            $enPack['strings']['chatbot.suggestion_sunscreen_application'],
+            $enPack['strings']['chatbot.suggestion_acne_excess_oil'],
+            $enPack['strings']['chatbot.suggestion_bedtime_order'],
+        ], $chatSuggestionsEn);
 
         $shipEn = $this->getJson('/api/policies/shipping?lang=en')->assertOk()->json('data');
         $this->assertStringContainsString('24–48 hours', $shipEn['content']['cards'][0]['subtitle'] ?? '');

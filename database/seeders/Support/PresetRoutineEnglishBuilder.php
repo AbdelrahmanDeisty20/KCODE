@@ -666,6 +666,10 @@ class PresetRoutineEnglishBuilder
             'مساءً؛ ويمكن استخدامه صباحًا عند الحاجة قبل واقي الشمس.' => 'Evenings; may also be used in the morning if needed before sunscreen.',
             'مساءً: ابدأ بالسيروم كل يومين خلال الأسبوع الأول، ثم استخدمه يوميًا إذا بقيت البشرة مرتاحة.' => 'Evenings: start every other day during the first week, then daily if skin remains comfortable.',
             'بعد الحلاقة فقط.' => 'After shaving only.',
+            'مرتين إلى ثلاث مرات أسبوعياً، بدلاً من المرطب الليلي.' => '2–3 times weekly, instead of your night moisturizer.',
+            'مرتين إلى ثلاث مرات أسبوعيًا، بدلاً من المرطب الليلي.' => '2–3 times weekly, instead of your night moisturizer.',
+            'مرتين إلى ثلاث مرات أسبوعياً، بدلًا من المرطب الليلي.' => '2–3 times weekly, instead of your night moisturizer.',
+            'مرتين إلى ثلاث مرات أسبوعيًا، بدلًا من المرطب الليلي.' => '2–3 times weekly, instead of your night moisturizer.',
         ];
 
         return $map[$k] ?? null;
@@ -716,6 +720,10 @@ class PresetRoutineEnglishBuilder
                 => 'In the evening, use 1–2 pumps (less for sensitive skin). Gently tap under and around the eyes after cleansing and toning, then follow with moisturizer. For dry or sensitive skin, buffer with a gentle moisturizer first. Avoid direct eye contact.',
             'مساءً فقط، بعد التنظيف والتونر إن استخدمته، ضع بضع قطرات على يدين نظيفتين ووزّعها على الوجه وربّت بلطف، ثم اتبع بالمرطب.'
                 => 'Preferably at night after cleansing (and toner if used), dispense a few drops onto clean hands, spread across the face, pat gently, and follow with moisturizer.',
+            'بعد الخطوات المائية مساءً، ضع طبقة مناسبة بدل المرطب الليلي، واتركها طوال الليل ثم اغسل الوجه صباحًا.'
+                => 'After your water-based evening steps, apply an even layer in place of your night moisturizer, leave on overnight, and wash your face in the morning.',
+            'بعد التنظيف والتونر أو السيروم، ثبّت جزأي الماسك على الوجه. يمكنك تركه طوال الليل؛ وللاستخدام نهارًا اتركه من 3 إلى 4 ساعات أو حتى يصبح شفافًا. أزله وأضف مرطبًا إذا بقي الجفاف، واستخدم واقي الشمس صباحًا. أزله فورًا إذا سبّب حكة أو لسعًا.'
+                => 'After cleansing and toner or serum, position both mask pieces on your face. Leave on overnight, or for daytime use leave on for 3–4 hours until transparent. Remove and add moisturizer if skin still feels dry, and wear sunscreen the next morning. Remove immediately if itching or stinging occurs.',
             // Men guide instructions & steps:
             'اغسل وجهك بالغسول.' => 'Wash your face with the cleanser.',
             'ضع طبقة متساوية من واقي الشمس.' => 'Apply an even layer of sunscreen.',

@@ -67,11 +67,11 @@ class ChatbotService
                     "علاج حب الشباب والحد من إفرازات الدهون؟",
                     "ترتيب خطوات الروتين المسائي قبل النوم؟",
                 ] : [
-                    "What is the best routine for dry skin in winter?",
-                    "Top recommended serum for hyperpigmentation and dark spots?",
-                    "How to apply sunscreen correctly?",
-                    "How to control acne and excess oil?",
-                    "What is the correct order for a night skincare routine?",
+                    "What’s a good winter routine for dry skin?",
+                    "Which serum works best for fading dark spots and uneven pigmentation?",
+                    "How do I apply sunscreen correctly?",
+                    "What helps reduce acne and excess oil?",
+                    "In what order should I use my skincare products at night?",
                 ];
             }
 
