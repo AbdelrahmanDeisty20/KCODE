@@ -2,13 +2,18 @@
 
 namespace App\Observers;
 
+use App\Mail\OrderConfirmationMail;
+use App\Mail\OrderStatusUpdatedMail;
 use App\Models\Order;
 use App\Models\User;
 use App\Models\AppNotification;
 use App\Services\ActivityLogger;
 use App\Services\FirebaseNotificationService;
+use App\Support\OrderMailHelper;
 use Filament\Notifications\Notification as FilamentNotification;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
 
 class OrderObserver
 {
@@ -40,6 +45,11 @@ class OrderObserver
         }
 
         $this->notifyAdminsNewOrder($order);
+        $this->dispatchOrderEmailAfterCommit(
+            $order->id,
+            fn (Order $freshOrder) => new OrderConfirmationMail($freshOrder),
+            'confirmation'
+        );
     }
 
     /**
@@ -49,18 +59,23 @@ class OrderObserver
     {
         if ($order->wasChanged('order_status')) {
             $orderNumber = $order->order_number ?? $order->id;
+            $previousStatus = $order->getOriginal('order_status');
+            $newStatus = $order->order_status;
+
             ActivityLogger::log(
                 event: 'updated',
-                description: "تم تحديث حالة الطلب رقم #{$orderNumber} إلى ({$order->order_status})",
+                description: "تم تحديث حالة الطلب رقم #{$orderNumber} إلى ({$newStatus})",
                 subjectType: 'Order',
                 subjectId: $order->id,
-                oldValues: ['order_status' => $order->getOriginal('order_status')],
-                newValues: ['order_status' => $order->order_status]
+                oldValues: ['order_status' => $previousStatus],
+                newValues: ['order_status' => $newStatus]
             );
 
-            if ($order->user_id) {
-                $this->notifyUserOrderStatusChange($order);
-            }
+            $this->notifyUserOrderStatusChange(
+                $order,
+                $previousStatus !== null ? (string) $previousStatus : null,
+                (string) $newStatus
+            );
         }
     }
 
@@ -180,68 +195,37 @@ class OrderObserver
     }
 
     /**
-     * Notify customer about order status change.
+     * Notify customer via email about order status change (browser push disabled per client decision #28).
      */
-    protected function notifyUserOrderStatusChange(Order $order): void
+    protected function notifyUserOrderStatusChange(Order $order, ?string $previousStatus = null, ?string $newStatus = null): void
     {
-        try {
-            $orderNumber = $order->order_number ?? $order->id;
-            $status = $order->order_status;
+        $resolvedNewStatus = $newStatus ?? (string) $order->order_status;
 
-            $statusTextAr = match ($status) {
-                'pending'   => 'قيد الانتظار',
-                'accepted'  => 'مقبول',
-                'delivered' => 'تم التسليم',
-                'cancelled' => 'ملغي',
-                default     => $status,
-            };
+        $this->dispatchOrderEmailAfterCommit(
+            $order->id,
+            fn (Order $freshOrder) => new OrderStatusUpdatedMail($freshOrder, $previousStatus, $resolvedNewStatus),
+            'status-update'
+        );
+    }
 
-            $statusTextEn = match ($status) {
-                'pending'   => 'Pending',
-                'accepted'  => 'Accepted',
-                'delivered' => 'Delivered',
-                'cancelled' => 'Cancelled',
-                default     => $status,
-            };
+    /**
+     * Send an order-related email after database commit so items and relations are fully persisted.
+     */
+    private function dispatchOrderEmailAfterCommit(int $orderId, \Closure $mailableFactory, string $logContext): void
+    {
+        DB::afterCommit(function () use ($orderId, $mailableFactory, $logContext): void {
+            try {
+                $freshOrder = Order::with(['items.product', 'user', 'address'])->find($orderId);
+                $email = $freshOrder?->email;
+                if (empty($email) || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+                    return;
+                }
 
-            $titleAr   = "تحديث حالة الطلب #{$orderNumber} 📦";
-            $titleEn   = "Order Status Updated #{$orderNumber} 📦";
-            $messageAr = "تم تغيير حالة طلبك رقم #{$orderNumber} إلى ({$statusTextAr}).";
-            $messageEn = "Your order #{$orderNumber} status has been updated to ({$statusTextEn}).";
-
-            // 1. Create AppNotification in database for customer
-            AppNotification::create([
-                'user_id'    => $order->user_id,
-                'title_ar'   => $titleAr,
-                'title_en'   => $titleEn,
-                'message_ar' => $messageAr,
-                'message_en' => $messageEn,
-                'type'       => 'order_status',
-                'data'       => [
-                    'order_id'     => (string) $order->id,
-                    'order_number' => (string) $orderNumber,
-                    'order_status' => (string) $status,
-                ],
-                'is_read'    => false,
-            ]);
-
-            // 2. Send Real-Time Firebase FCM Push Notification to Customer
-            $firebaseService = app(FirebaseNotificationService::class);
-            $firebaseService->sendToUser(
-                $order->user_id,
-                $titleAr,
-                $messageAr,
-                [
-                    'type'         => 'order_status',
-                    'order_id'     => (string) $order->id,
-                    'order_number' => (string) $orderNumber,
-                    'order_status' => (string) $status,
-                ]
-            );
-
-            Log::info("OrderObserver notified customer User ID {$order->user_id} of status change for Order #{$orderNumber}");
-        } catch (\Exception $e) {
-            Log::error("OrderObserver Error notifying status change: " . $e->getMessage());
-        }
+                $locale = OrderMailHelper::resolveLocale();
+                Mail::to($email)->locale($locale)->send($mailableFactory($freshOrder));
+            } catch (\Throwable $e) {
+                Log::error("OrderObserver {$logContext} email error for Order {$orderId}: " . $e->getMessage());
+            }
+        });
     }
 }
