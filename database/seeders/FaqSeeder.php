@@ -58,8 +58,8 @@ class FaqSeeder extends Seeder
             [
                 'question_ar' => 'متى يصل طلبي؟',
                 'question_en' => 'When will my order arrive?',
-                'answer_ar'   => 'نوصّل إلى جميع محافظات سلطنة عُمان. يستغرق التوصيل عادةً من 1 إلى 3 أيام عمل حسب موقعك.',
-                'answer_en'   => 'We deliver across all governorates of the Sultanate of Oman. Delivery typically takes 1 to 3 business days depending on your location.',
+                'answer_ar'   => 'نوصّل إلى جميع محافظات سلطنة عُمان خلال 24 إلى 48 ساعة من تأكيد الطلب.',
+                'answer_en'   => 'We deliver across Oman in 24–48 hours after order confirmation.',
                 'sort_order'  => 6,
                 'is_active'   => true,
             ],

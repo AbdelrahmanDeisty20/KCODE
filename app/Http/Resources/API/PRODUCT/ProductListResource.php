@@ -45,7 +45,7 @@ class ProductListResource extends JsonResource
             'review_rating' => $this->average_rating,
             'num_reviews' => $this->num_reviews,
             'category' => CategoryResource::make($this->whenLoaded('category')),
-            'size' => $this->size,
+            'size' => $this->localizedSize(),
             'barcode' => $this->barcode,
             'texture' => $this->texture,
             'texture_en' => $this->english_texture,

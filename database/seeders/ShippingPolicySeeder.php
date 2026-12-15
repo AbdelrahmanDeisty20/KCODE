@@ -19,7 +19,7 @@ class ShippingPolicySeeder extends Seeder
                 [
                     'icon'     => 'location',
                     'title'    => 'سلطنة عُمان',
-                    'subtitle' => 'توصيل سريع خلال 1-3 أيام عمل لكافة الولايات والمدن.'
+                    'subtitle' => 'توصيل سريع إلى جميع محافظات سلطنة عُمان خلال 24 إلى 48 ساعة من تأكيد الطلب.'
                 ],
                 [
                     'icon'     => 'clock',
@@ -53,7 +53,7 @@ class ShippingPolicySeeder extends Seeder
                 [
                     'icon'     => 'location',
                     'title'    => 'Sultanate of Oman',
-                    'subtitle' => 'Fast delivery within 1-3 business days to all states and cities.'
+                    'subtitle' => 'Delivered across Oman in 24–48 hours after order confirmation.'
                 ],
                 [
                     'icon'     => 'clock',

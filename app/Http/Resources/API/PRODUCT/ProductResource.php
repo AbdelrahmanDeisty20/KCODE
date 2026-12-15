@@ -75,7 +75,7 @@ class ProductResource extends JsonResource
             'brand' => BrandResource::make($this->whenLoaded('brand')),
             'sub_category' => SubCategoryResource::make($this->whenLoaded('subCategory')),
             // Product Details
-            'size' => $this->size,
+            'size' => $this->localizedSize(),
             'barcode' => $this->barcode,
             'sensitive_eligible' => (bool) $this->sensitive_eligible,
             'sensitive_status' => $this->sensitive_status,

@@ -1185,7 +1185,7 @@ class PresetRoutineEnglishBuilder
                 'audience_en' => 'Skin without acute concerns looking for a complete, reliable daily glow and protection ritual.',
                 'how_to_use_en' => 'Follow the step order for each time of day. In the morning: follow the sequence and always finish with sunscreen. In the evening: follow your regular evening routine. Important note: The mask replaces your night moisturizer on evenings you use it. Complementary products are optional and not auto-added.',
                 'timing_en' => [
-                    'am' => 'Cleanser, milky toner, glow serum, cream, then sunscreen',
+                    'am' => 'Cleanser, milky toner, cream, then sunscreen',
                     'pm' => 'Cleanser, milky toner, glow serum, then All-In-One cream',
                 ],
                 'benefits_en' => [

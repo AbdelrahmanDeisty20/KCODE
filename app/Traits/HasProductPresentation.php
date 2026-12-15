@@ -88,6 +88,22 @@ trait HasProductPresentation
     }
 
     /**
+     * Return locale-aware product size display while preserving Arabic size untouched.
+     */
+    public function localizedSize(): ?string
+    {
+        if ($this->isArabicLocale()) {
+            return $this->size;
+        }
+
+        $enSize = $this->firstNonArabic([
+            $this->usage_instructions_json['size_display_en'] ?? null,
+        ]);
+
+        return $enSize ?: $this->size;
+    }
+
+    /**
      * Build unified specifications table (Brand, Type, Size, Texture, Fragrance, INCI).
      */
     public function getSpecificationsAttribute(): array
@@ -127,16 +143,28 @@ trait HasProductPresentation
             $texture = $isAr ? 'خفيف وسريع الامتصاص' : 'Lightweight and fast-absorbing';
         }
 
-        return [
+        $specs = [
             'brand' => $this->brand?->name ?? '',
             'full_name' => $this->fixedFullName(),
             'barcode' => $this->barcode,
             'type' => $type,
-            'size' => $this->size,
+            'size' => $this->localizedSize(),
             'texture' => $texture,
             'fragrance' => $fragrance,
             'ingredients' => $this->ingredients,
         ];
+
+        $extraSpecs = !$isAr && is_array($this->usage_instructions_json['extra_specs_en'] ?? null)
+            ? $this->usage_instructions_json['extra_specs_en']
+            : [];
+
+        foreach ($extraSpecs as $specKey => $specVal) {
+            if (is_string($specKey) && $specKey !== '' && is_string($specVal) && trim($specVal) !== '') {
+                $specs[$specKey] = $specVal;
+            }
+        }
+
+        return $specs;
     }
 
     /**
@@ -415,14 +443,31 @@ trait HasProductPresentation
             $output[$textField] = $text;
             $output[$noteField] = $note;
 
-            $localizedTiles[] = [
+            $tileEntry = [
                 'label' => $label,
                 'text' => $text,
                 'note' => $note,
             ];
+            $override = $raw['timing_icon_override'] ?? null;
+            if (is_array($override) && (int) ($override['tile'] ?? 0) === ($idx + 1) && !empty($override['icon'])) {
+                $tileEntry['icon'] = $override['icon'];
+            }
+
+            $localizedTiles[] = $tileEntry;
         }
 
-        $output['localized_tiles'] = $isAr && !empty($tiles) ? $tiles : $localizedTiles;
+        if ($isAr && !empty($tiles)) {
+            $override = $raw['timing_icon_override'] ?? null;
+            if (is_array($override) && !empty($override['icon'])) {
+                $tileIdx = max(0, ((int) ($override['tile'] ?? 1)) - 1);
+                if (isset($tiles[$tileIdx]) && is_array($tiles[$tileIdx])) {
+                    $tiles[$tileIdx]['icon'] = $override['icon'];
+                }
+            }
+            $output['localized_tiles'] = $tiles;
+        } else {
+            $output['localized_tiles'] = $localizedTiles;
+        }
 
         return $output;
     }
@@ -549,13 +594,26 @@ trait HasProductPresentation
             ? ($raw['caution'] ?? $this->limitations_notes)
             : ($this->firstNonArabic([$raw['caution_en'] ?? null, $raw['caution'] ?? null]) ?: $this->english_limitations_notes);
 
-        return array_merge($fields, [
+        $extraUsage = [
             'caution' => $caution,
             'tiles' => $localizedTiles,
             'benefits' => $this->key_benefits,
             'verdict' => $this->localizeVerdict($raw['verdict'] ?? null, $isAr),
             'raw_how_to_use' => $this->how_to_use,
-        ]);
+        ];
+
+        if (!empty($raw['timing_icon_override']['icon'])) {
+            $extraUsage['timing_icon'] = $raw['timing_icon_override']['icon'];
+        }
+
+        $beforeUsage = $isAr
+            ? ($raw['before_usage'] ?? null)
+            : ($this->firstNonArabic([$raw['before_usage_en'] ?? null, $raw['before_usage'] ?? null]));
+        if (!empty($beforeUsage)) {
+            $extraUsage['before_usage'] = $beforeUsage;
+        }
+
+        return array_merge($fields, $extraUsage);
     }
 
     /**

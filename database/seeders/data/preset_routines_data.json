@@ -1951,10 +1951,10 @@
         "support_copy": "",
         "optional": false,
         "application_ar": "مساءً فقط، بعد التنظيف والتونر إن استخدمته، ضع بضع قطرات على يدين نظيفتين ووزّعها على الوجه وربّت بلطف، ثم اتبع بالمرطب.",
-        "morning": true,
+        "morning": false,
         "night": true,
-        "use_time_ar": "صباحاً ومساءً",
-        "use_time_en": "Morning & Evening",
+        "use_time_ar": "مساءً فقط",
+        "use_time_en": "Evening only",
         "frequency_ar": "يوميًا.",
         "starter_guide_ar": "",
         "step_name_ar": "سيروم النضارة",
@@ -2032,15 +2032,6 @@
         },
         {
           "step_number": 3,
-          "sku": "KC0080",
-          "name_ar": "Beauty of Joseon Glow Deep Serum Rice + Alpha-Arbutin",
-          "role": "السيروم",
-          "application": "مساءً فقط، بعد التنظيف والتونر إن استخدمته، ضع بضع قطرات على يدين نظيفتين ووزّعها على الوجه وربّت بلطف، ثم اتبع بالمرطب.",
-          "frequency": "يوميًا.",
-          "starter_guide": ""
-        },
-        {
-          "step_number": 4,
           "sku": "KC0155",
           "name_ar": "COSRX Advanced Snail 92 All In One Cream",
           "role": "المرطب",
@@ -2049,7 +2040,7 @@
           "starter_guide": ""
         },
         {
-          "step_number": 5,
+          "step_number": 4,
           "sku": "KC0121",
           "name_ar": "NUMBUZIN No.1 Clear Filter Sun Essence SPF50+ PA++++",
           "role": "واقي الشمس",
