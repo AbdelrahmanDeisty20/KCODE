@@ -331,10 +331,50 @@ class SkincareGuideTest extends TestCase
         $article = SkincareGuideArticle::firstOrFail();
         $setting = SkincareGuideSetting::firstOrFail();
 
+        $this->assertNull($article->user_id);
+
+        $this->withHeaders(['Accept-Language' => 'en'])
+            ->getJson('/api/skincare-guide/' . $article->slug)
+            ->assertOk()
+            ->assertJsonPath('data.user_id', null)
+            ->assertJsonPath('data.author', null);
+
         $this->actingAs($admin)
             ->get('/admin/skincare-guide-articles')
             ->assertOk()
-            ->assertSee($article->slug);
+            ->assertSee($article->slug)
+            ->assertSee('From Dashboard');
+
+        // Optional user attribution renders user name + type in Dashboard & API cleanly
+        $author = User::create([
+            'name'     => 'KCODE Writer',
+            'email'    => 'writer-guide@kcode.test',
+            'password' => bcrypt('secret123'),
+            'type'     => 'blog_author',
+            'status'   => 'active',
+        ]);
+        $article->update(['user_id' => $author->id]);
+
+        $this->actingAs($admin)
+            ->get('/admin/skincare-guide-articles')
+            ->assertOk()
+            ->assertSee('KCODE Writer (Blog Author)');
+
+        $this->actingAs($admin)
+            ->withSession(['locale' => 'ar'])
+            ->get('/admin/skincare-guide-articles')
+            ->assertOk()
+            ->assertSee('من الداشبورد')
+            ->assertSee('KCODE Writer (كاتب مقالات)');
+
+        $this->withSession(['locale' => 'en']);
+
+        $this->withHeaders(['Accept-Language' => 'en'])
+            ->getJson('/api/skincare-guide/' . $article->slug)
+            ->assertOk()
+            ->assertJsonPath('data.user_id', $author->id)
+            ->assertJsonPath('data.author.name', 'KCODE Writer')
+            ->assertJsonPath('data.author.type', 'blog_author');
 
         $this->actingAs($admin)
             ->get('/admin/skincare-guide-articles/create')

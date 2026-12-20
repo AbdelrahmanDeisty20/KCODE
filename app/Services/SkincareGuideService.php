@@ -232,11 +232,14 @@ class SkincareGuideService
     {
         return StaticCache::remember('skincare_guide', 'articles_active', function () {
             return SkincareGuideArticle::active()
-                ->with(['articleProducts' => function ($q) {
-                    $q->where('is_active', true)
-                        ->orderBy('sort_order', 'asc')
-                        ->orderBy('id', 'asc');
-                }])
+                ->with([
+                    'user:id,name,type,email,image',
+                    'articleProducts' => function ($q) {
+                        $q->where('is_active', true)
+                            ->orderBy('sort_order', 'asc')
+                            ->orderBy('id', 'asc');
+                    },
+                ])
                 ->orderBy('sort_order', 'asc')
                 ->orderBy('id', 'asc')
                 ->get();

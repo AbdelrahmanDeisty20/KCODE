@@ -13,6 +13,7 @@ class SkincareGuideArticle extends Model
     protected $table = 'skincare_guide_articles';
 
     protected $fillable = [
+        'user_id',
         'guide_id',
         'slug',
         'topic_key',
@@ -97,6 +98,11 @@ class SkincareGuideArticle extends Model
     public function scopeActive(Builder $query): Builder
     {
         return $query->where('is_active', true);
+    }
+
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'user_id');
     }
 
     public function articleProducts(): HasMany

@@ -5,6 +5,7 @@ namespace App\Filament\Resources;
 use App\Filament\Resources\SkincareGuideArticleResource\Pages;
 use App\Models\Product;
 use App\Models\SkincareGuideArticle;
+use App\Models\User;
 use BackedEnum;
 use Filament\Actions;
 use Filament\Forms;
@@ -13,6 +14,7 @@ use Filament\Schemas\Components;
 use Filament\Schemas\Schema;
 use Filament\Tables;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Builder;
 
 class SkincareGuideArticleResource extends Resource
 {
@@ -50,6 +52,11 @@ class SkincareGuideArticleResource extends Resource
     public static function getNavigationBadgeColor(): ?string
     {
         return 'primary';
+    }
+
+    public static function getEloquentQuery(): Builder
+    {
+        return parent::getEloquentQuery()->with('user:id,name,type');
     }
 
     public static function form(Schema $schema): Schema
@@ -165,6 +172,21 @@ class SkincareGuideArticleResource extends Resource
                                 ->label('Byline (English)')
                                 ->default('By KCODE')
                                 ->maxLength(255),
+
+                            Forms\Components\Select::make('user_id')
+                                ->label('المستخدم المرتبط / الكاتب (اختياري)')
+                                ->placeholder('من الداشبورد (بدون مستخدم - الافتراضي)')
+                                ->helperText('اتركه فارغًا ليُعرض "من الداشبورد" دون ربط أي مستخدم، أو اختر مستخدمًا عند الحاجة.')
+                                ->options(fn (): array => User::query()
+                                    ->orderBy('id')
+                                    ->get()
+                                    ->mapWithKeys(fn (User $u): array => [
+                                        $u->id => "{$u->name} ({$u->type}) — {$u->email}",
+                                    ])
+                                    ->all())
+                                ->searchable()
+                                ->nullable()
+                                ->default(null),
 
                             Forms\Components\Select::make('read_next_slug')
                                 ->label('المقال المقترح التالي (Read Next)')
@@ -708,6 +730,26 @@ class SkincareGuideArticleResource extends Resource
                     ->badge()
                     ->color('info'),
 
+                Tables\Columns\TextColumn::make('source_attribution')
+                    ->label($isEn ? 'Source / Author' : 'المصدر / الكاتب')
+                    ->getStateUsing(function (SkincareGuideArticle $record) use ($isEn): string {
+                        if (!$record->user_id || !$record->user) {
+                            return $isEn ? 'From Dashboard' : 'من الداشبورد';
+                        }
+
+                        $type = $record->user->type ?: 'user';
+                        $typeLabel = match ($type) {
+                            'blog_author' => $isEn ? 'Blog Author' : 'كاتب مقالات',
+                            'admin'       => $isEn ? 'Admin' : 'أدمن الداشبورد',
+                            'user'        => $isEn ? 'User' : 'مستخدم',
+                            default       => $type,
+                        };
+
+                        return "{$record->user->name} ({$typeLabel})";
+                    })
+                    ->badge()
+                    ->color(fn (SkincareGuideArticle $record): string => $record->user_id ? 'success' : 'info'),
+
                 Tables\Columns\ToggleColumn::make('is_featured')
                     ->label($isEn ? 'Featured' : 'مميز'),
 
@@ -738,6 +780,12 @@ class SkincareGuideArticleResource extends Resource
                     ]),
                 Tables\Filters\TernaryFilter::make('is_active')
                     ->label($isEn ? 'Active' : 'مُفعل'),
+                Tables\Filters\TernaryFilter::make('user_id')
+                    ->label($isEn ? 'Created By' : 'المصدر / الكاتب')
+                    ->placeholder($isEn ? 'All' : 'الكل')
+                    ->trueLabel($isEn ? 'Assigned User' : 'مربوط بمستخدم')
+                    ->falseLabel($isEn ? 'From Dashboard' : 'من الداشبورد')
+                    ->nullable(),
             ])
             ->actions([
                 Actions\EditAction::make(),

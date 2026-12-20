@@ -98,6 +98,12 @@ class SkincareGuideArticleDetailsResource extends JsonResource
 
         return [
             'id'                   => $this->id,
+            'user_id'              => $this->user_id,
+            'author'               => $this->user_id && $this->relationLoaded('user') && $this->user ? [
+                'id'   => $this->user->id,
+                'name' => $this->user->name,
+                'type' => $this->user->type,
+            ] : null,
             'guide_id'             => $this->guide_id,
             'slug'                 => $this->slug,
             'topic_key'            => $this->topic_key,
