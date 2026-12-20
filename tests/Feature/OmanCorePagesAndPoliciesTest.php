@@ -160,6 +160,18 @@ class OmanCorePagesAndPoliciesTest extends TestCase
             ->assertJsonPath('data.history', false)
             ->assertJsonPath('data.speed', false);
         $this->assertNotEmpty($withdrawRes->json('data.withdrawnAt'));
+
+        // Frontend may also omit speed completely now that only history is active
+        $omitSpeedRes = $this->postJson('/api/cookie-consent', [
+            'revision' => '1',
+            'history'  => true,
+            'locale'   => 'ar',
+        ]);
+
+        $omitSpeedRes->assertOk()
+            ->assertJsonPath('ok', true)
+            ->assertJsonPath('data.history', true)
+            ->assertJsonPath('data.speed', false);
     }
 
     public function test_oman_core_seeder_checkout_shipping_stockout_protection_and_disabled_coupons(): void
@@ -218,9 +230,26 @@ class OmanCorePagesAndPoliciesTest extends TestCase
         $this->assertStringNotContainsString('48 hours', $retJson);
 
         foreach (['/api/policies/privacy', '/api/policies/terms', '/api/policies/cookies'] as $policyUrl) {
-            $res = $this->withHeaders(['Accept-Language' => 'en'])->getJson($policyUrl)->assertOk()->json('data');
-            $this->assertFalse((bool) ($res['content']['publish_approved'] ?? true), $policyUrl);
-            $this->assertNotEmpty($res['content']['sections'] ?? [], $policyUrl);
+            foreach (['en', 'ar'] as $locale) {
+                $res = $this->withHeaders(['Accept-Language' => $locale])->getJson($policyUrl)->assertOk()->json('data');
+                $this->assertFalse((bool) ($res['content']['publish_approved'] ?? true), "{$policyUrl} [{$locale}]");
+                $this->assertNotEmpty($res['content']['sections'] ?? [], "{$policyUrl} [{$locale}]");
+
+                $serialized = json_encode($res, JSON_UNESCAPED_UNICODE);
+                $this->assertStringNotContainsStringIgnoringCase('page speed', $serialized, "{$policyUrl} [{$locale}]");
+                $this->assertStringNotContainsString('سرعة تحميل', $serialized, "{$policyUrl} [{$locale}]");
+                $this->assertStringNotContainsString('سرعة الصفحات', $serialized, "{$policyUrl} [{$locale}]");
+            }
+        }
+
+        $cookiesEn = $this->withHeaders(['Accept-Language' => 'en'])->getJson('/api/policies/cookies')->assertOk()->json('data');
+        $this->assertCount(1, $cookiesEn['content']['optional_purposes'] ?? []);
+        $this->assertSame('history', $cookiesEn['content']['optional_purposes'][0]['id'] ?? null);
+
+        foreach (['en', 'ar'] as $locale) {
+            $termsData = $this->withHeaders(['Accept-Language' => $locale])->getJson('/api/policies/terms')->assertOk()->json('data');
+            $this->assertSame('2026-12-18', $termsData['content']['version'] ?? null);
+            $this->assertSame('2026-12-18', $termsData['content']['effective_version'] ?? null);
         }
 
         $aboutEn = $this->withHeaders(['Accept-Language' => 'en'])->getJson('/api/pages/about')->assertOk()->json('data');

@@ -60,6 +60,28 @@ class CookiePolicyResource extends Resource
 
                 Components\Section::make('محتوى سياسة ملفات الارتباط (بالعربية)')
                     ->schema([
+                        Forms\Components\Toggle::make('content_ar.publish_approved')
+                            ->label('معتمد للنشر (Publish Approved)')
+                            ->default(false),
+
+                        Forms\Components\Textarea::make('content_ar.intro')
+                            ->label('المقدمة (عربي)')
+                            ->rows(2)
+                            ->columnSpanFull(),
+
+                        Forms\Components\Repeater::make('content_ar.optional_purposes')
+                            ->label('الأغراض الاختيارية (Optional Purposes)')
+                            ->schema([
+                                Forms\Components\TextInput::make('id')->label('المعرّف (id)')->required(),
+                                Forms\Components\TextInput::make('input')->label('Input Key')->required(),
+                                Forms\Components\TextInput::make('ar')->label('الاسم (عربي)')->required(),
+                                Forms\Components\TextInput::make('en')->label('Name (EN)')->required(),
+                                Forms\Components\Toggle::make('default')->label('مفعّل افتراضيًا')->default(false),
+                            ])
+                            ->columns(3)
+                            ->defaultItems(0)
+                            ->collapsible(),
+
                         Forms\Components\Repeater::make('content_ar.sections')
                             ->label('بنود سياسة ملفات الارتباط')
                             ->schema([
@@ -78,6 +100,28 @@ class CookiePolicyResource extends Resource
 
                 Components\Section::make('Cookie Policy Content (English)')
                     ->schema([
+                        Forms\Components\Toggle::make('content_en.publish_approved')
+                            ->label('Publish Approved (EN)')
+                            ->default(false),
+
+                        Forms\Components\Textarea::make('content_en.intro')
+                            ->label('Intro (English)')
+                            ->rows(2)
+                            ->columnSpanFull(),
+
+                        Forms\Components\Repeater::make('content_en.optional_purposes')
+                            ->label('Optional Purposes')
+                            ->schema([
+                                Forms\Components\TextInput::make('id')->label('ID')->required(),
+                                Forms\Components\TextInput::make('input')->label('Input Key')->required(),
+                                Forms\Components\TextInput::make('en')->label('Name (EN)')->required(),
+                                Forms\Components\TextInput::make('ar')->label('Name (AR)')->required(),
+                                Forms\Components\Toggle::make('default')->label('Default On')->default(false),
+                            ])
+                            ->columns(3)
+                            ->defaultItems(0)
+                            ->collapsible(),
+
                         Forms\Components\Repeater::make('content_en.sections')
                             ->label('Cookie Policy Sections')
                             ->schema([

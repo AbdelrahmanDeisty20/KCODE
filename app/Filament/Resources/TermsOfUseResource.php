@@ -60,6 +60,25 @@ class TermsOfUseResource extends Resource
 
                 Components\Section::make('بنود شروط الاستخدام (بالعربية)')
                     ->schema([
+                        Forms\Components\TextInput::make('content_ar.version')
+                            ->label('إصدار الشروط (Version)')
+                            ->default('2026-12-18')
+                            ->maxLength(64),
+
+                        Forms\Components\TextInput::make('content_ar.effective_version')
+                            ->label('الإصدار الفعلي (Effective Version)')
+                            ->default('2026-12-18')
+                            ->maxLength(64),
+
+                        Forms\Components\Toggle::make('content_ar.publish_approved')
+                            ->label('معتمد للنشر (Publish Approved)')
+                            ->default(false),
+
+                        Forms\Components\Textarea::make('content_ar.intro')
+                            ->label('المقدمة (عربي)')
+                            ->rows(2)
+                            ->columnSpanFull(),
+
                         Forms\Components\Repeater::make('content_ar.sections')
                             ->label('البنود والشروط')
                             ->schema([
@@ -78,6 +97,25 @@ class TermsOfUseResource extends Resource
 
                 Components\Section::make('Terms of Use Sections (English)')
                     ->schema([
+                        Forms\Components\TextInput::make('content_en.version')
+                            ->label('Terms Version (EN)')
+                            ->default('2026-12-18')
+                            ->maxLength(64),
+
+                        Forms\Components\TextInput::make('content_en.effective_version')
+                            ->label('Effective Version (EN)')
+                            ->default('2026-12-18')
+                            ->maxLength(64),
+
+                        Forms\Components\Toggle::make('content_en.publish_approved')
+                            ->label('Publish Approved (EN)')
+                            ->default(false),
+
+                        Forms\Components\Textarea::make('content_en.intro')
+                            ->label('Intro (English)')
+                            ->rows(2)
+                            ->columnSpanFull(),
+
                         Forms\Components\Repeater::make('content_en.sections')
                             ->label('Terms & Conditions Sections')
                             ->schema([

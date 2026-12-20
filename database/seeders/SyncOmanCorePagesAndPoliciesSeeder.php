@@ -478,18 +478,24 @@ class SyncOmanCorePagesAndPoliciesSeeder extends Seeder
         $en = $this->loadJson("{$base}/07_terms/en.json");
         $settings = $this->loadJson("{$base}/07_terms/terms-settings.json");
 
+        $version = (string) ($settings['legalVersion'] ?: $settings['reviewDate'] ?: '2026-12-18');
+
         $contentAr = [
-            'intro'            => $ar['copy']['page.intro'] ?? '',
-            'sections'         => $this->buildSectionsFromQuestionBlocks($ar),
-            'meta'             => $ar['meta'] ?? [],
-            'publish_approved' => (bool) ($settings['publicationApproved'] ?? false),
+            'version'           => $version,
+            'effective_version' => $version,
+            'intro'             => $ar['copy']['page.intro'] ?? '',
+            'sections'          => $this->buildSectionsFromQuestionBlocks($ar),
+            'meta'              => $ar['meta'] ?? [],
+            'publish_approved'  => (bool) ($settings['publicationApproved'] ?? false),
         ];
 
         $contentEn = [
-            'intro'            => $en['copy']['page.intro'] ?? '',
-            'sections'         => $this->buildSectionsFromQuestionBlocks($en),
-            'meta'             => $en['meta'] ?? [],
-            'publish_approved' => (bool) ($settings['publicationApproved'] ?? false),
+            'version'           => $version,
+            'effective_version' => $version,
+            'intro'             => $en['copy']['page.intro'] ?? '',
+            'sections'          => $this->buildSectionsFromQuestionBlocks($en),
+            'meta'              => $en['meta'] ?? [],
+            'publish_approved'  => (bool) ($settings['publicationApproved'] ?? false),
         ];
 
         $this->upsertActivePolicy(
@@ -593,6 +599,12 @@ class SyncOmanCorePagesAndPoliciesSeeder extends Seeder
                 'key_ar'   => 'إصدار موافقة ملفات الارتباط',
                 'value_en' => '1',
                 'value_ar' => '1',
+            ],
+            [
+                'key_en'   => 'terms_version',
+                'key_ar'   => 'إصدار الشروط والأحكام',
+                'value_en' => (string) ($terms['legalVersion'] ?: $terms['reviewDate'] ?: '2026-12-18'),
+                'value_ar' => (string) ($terms['legalVersion'] ?: $terms['reviewDate'] ?: '2026-12-18'),
             ],
             [
                 'key_en'   => 'privacy_publish_approved',

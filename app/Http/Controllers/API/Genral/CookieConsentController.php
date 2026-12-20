@@ -35,7 +35,7 @@ class CookieConsentController extends Controller
         $validated = $request->validate([
             'revision'      => ['required', 'string', 'max:64'],
             'history'       => ['required', 'boolean'],
-            'speed'         => ['required', 'boolean'],
+            'speed'         => ['nullable', 'boolean'],
             'locale'        => ['nullable', 'string', 'in:ar,en'],
             'consent_token' => ['nullable', 'string', 'max:120'],
         ]);

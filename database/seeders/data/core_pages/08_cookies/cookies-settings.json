@@ -65,19 +65,6 @@
       "providers": null,
       "dataAndDestination": null,
       "disableAndClear": null
-    },
-    {
-      "id": "speed",
-      "input": "speedOpt",
-      "en": "Measure page speed",
-      "ar": "قياس سرعة تحميل الصفحات",
-      "default": false,
-      "confirmedInStore": null,
-      "storageKeys": null,
-      "duration": null,
-      "providers": null,
-      "dataAndDestination": null,
-      "disableAndClear": null
     }
   ],
   "independentPermissions": [

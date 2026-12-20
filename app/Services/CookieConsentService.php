@@ -42,7 +42,7 @@ class CookieConsentService
         }
 
         $history = (bool) $data['history'];
-        $speed = (bool) $data['speed'];
+        $speed = (bool) ($data['speed'] ?? false);
         $revision = (string) $data['revision'];
         $locale = (string) ($data['locale'] ?? app()->getLocale() ?? 'ar');
         $expiresAt = now()->addDays(self::CONSENT_TTL_DAYS);
