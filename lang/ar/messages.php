@@ -264,4 +264,7 @@ return [
     'noReviewsFound' => 'لا توجد تقييمات',
     'care_guide_retrieved_successfully' => 'تم استرجاع دليل العناية بنجاح',
     'care_guide_not_found' => 'دليل العناية غير موجود',
+    'cookie_consent_saved' => 'تم حفظ اختيارات ملفات الارتباط بنجاح.',
+    'coupons_disabled' => 'أكواد الخصم معطّلة حاليًا.',
+    'order_stockout_adjusted' => 'تم تحديث الطلب بعد تعديل توفر المنتجات مع حفظ أهلية الشحن المجاني.',
 ];

@@ -1,0 +1,90 @@
+{
+  "locale": "en",
+  "dir": "ltr",
+  "copy": {
+    "title": "Returns & Exchanges",
+    "eyebrow": "Help Center",
+    "mind.title": "Changed your mind?",
+    "mind.body": "You have 7 days from delivery to request an exchange or a full refund for the item. Keep it unopened, unused and in its original packaging.",
+    "mind.note": "You pay for return shipping. We’ll confirm the cost with you before arranging the return.",
+    "issue.title": "Faulty, damaged or not what you ordered?",
+    "issue.body": "You have 15 days from delivery to request a return. Choose a replacement or a refund at no extra cost. This also applies if the item doesn’t match its description or specifications, or isn’t fit for the agreed purpose.",
+    "issue.note": "You’ll need proof of purchase from KCODE. Faults caused by misuse aren’t covered.",
+    "start": "Request a return or exchange",
+    "follow": "Check on a refund",
+    "how.title": "How to Make a Request",
+    "how.text": "Select “Request a return or exchange”. Tell us which item you’d like to send back and why. Let us know if you’d prefer an exchange or a refund.",
+    "how.after": "Include your order number if you have it. Wait for our email with instructions before sending the item back.",
+    "change.q": "Can I exchange my item for a different one?",
+    "change.a": "Yes. If your item qualifies for a change-of-mind return, you can choose another product in stock. If it costs more, you pay the difference. If it costs less, we refund the difference. We’ll confirm return shipping costs separately before arranging the return.",
+    "change.btn": "Request an exchange",
+    "box.q": "Can I still return an item if I opened the shipping box?",
+    "box.a": "Yes. If you’ve changed your mind, the product itself must still be unopened, unused and in its original packaging. Make your request within 7 days of delivery.",
+    "opened.q": "What if I find a fault after opening the product?",
+    "opened.a": "You can still report a fault after opening the product. Tell us the product name and what you noticed. Keep your proof of purchase from KCODE. If you discover a fault more than 15 days after delivery, contact us. We’ll review your case in line with your consumer rights.",
+    "opened.btn": "Report a faulty item",
+    "skin.q": "Can I return a product I tried if it doesn’t suit my skin?",
+    "skin.a": "Our change-of-mind policy only covers unopened, unused products. If you think the product may be faulty, tell us what you noticed so we can look into it.",
+    "skin.btn": "Ask about this product",
+    "refund.q": "When will I get my refund and how can I check on it?",
+    "refund.a": "The 7-day and 15-day limits apply to making a request. Refund timing is separate. Tell us how you paid and include your order number if you have it. We’ll check the status and let you know how and when to expect your refund.",
+    "refund.btn": "Ask about my refund",
+    "cancel.q": "Can I cancel my order before it arrives?",
+    "cancel.a": "It depends on your order status. Contact us as soon as possible to request cancellation. Include your order number if you have it. If your order has shipped, you can request a return under this policy.",
+    "cancel.btn": "Ask to cancel my order",
+    "rights": "This policy does not limit your rights under Oman’s Consumer Protection Law or other applicable Omani laws.",
+    "common": "Common Questions",
+    "refund.safety": "Never share your card details or verification code."
+  },
+  "highlight": {
+    "mind.body": "7 days from delivery",
+    "issue.body": "15 days from delivery"
+  },
+  "paths": {
+    "page": "/return-policy?lang=en",
+    "faq": "/faq?lang=en",
+    "return": "/contact?lang=en&topic=return&context=return#kcc-box",
+    "order": "/contact?lang=en&topic=order#kcc-box",
+    "change": "/contact?lang=en&topic=return&context=change#kcc-box",
+    "opened": "/contact?lang=en&topic=return&context=opened#kcc-box",
+    "skin": "/contact?lang=en&topic=return&context=skin#kcc-box",
+    "refund": "/contact?lang=en&topic=return&context=refund#kcc-box",
+    "cancel": "/contact?lang=en&topic=order&context=cancel#kcc-box"
+  },
+  "contact": {
+    "return": {
+      "topic": "return",
+      "label": "Return or exchange details",
+      "hint": "Which item would you like to send back and why? Do you prefer an exchange or a refund?"
+    },
+    "change": {
+      "topic": "return",
+      "label": "Exchange details",
+      "hint": "Which item would you like to exchange and why? Include the replacement you’d like, if you’ve chosen one."
+    },
+    "opened": {
+      "topic": "return",
+      "label": "Product issue",
+      "hint": "Which product did you open and what fault did you notice?"
+    },
+    "skin": {
+      "topic": "return",
+      "label": "Your question about the product",
+      "hint": "Which product did you try and what did you notice?"
+    },
+    "refund": {
+      "topic": "return",
+      "label": "Refund status",
+      "hint": "How did you pay? Never share your card details or verification code."
+    },
+    "cancel": {
+      "topic": "order",
+      "label": "Order cancellation",
+      "hint": "Tell us you’d like to cancel your order. Add your order number in the next field if you have it."
+    }
+  },
+  "meta": {
+    "title": "Returns & Exchanges in Oman | KCODE",
+    "description": "Request a return or exchange within 7 days of delivery if you change your mind, or 15 days for faulty or incorrect items. Check the terms and follow up on a refund."
+  }
+}

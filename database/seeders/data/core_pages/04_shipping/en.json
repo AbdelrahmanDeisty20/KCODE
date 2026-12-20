@@ -1,0 +1,48 @@
+{
+  "locale": "en",
+  "dir": "ltr",
+  "copy": {
+    "title": "Shipping & Delivery",
+    "eyebrow": "Help Center",
+    "delivery": "We deliver across Oman 24–48 hours after we confirm your order.",
+    "duration": "24–48 hours",
+    "table.label": "Shipping Fees in Oman",
+    "table.valueHeading": "Value of Items",
+    "table.feeHeading": "Shipping Fee",
+    "table.below": "Under OMR 25",
+    "table.fee": "OMR 1.850",
+    "table.qualifies": "OMR 25 or more",
+    "table.free": "Free",
+    "track": "Track your order",
+    "guest": "Ordered as a guest?",
+    "contact": "Contact us",
+    "after.title": "Help with Your Order",
+    "after.text": "To track your order, sign in to the account you used at checkout. If you ordered as a guest or can’t see your order, contact us and include your order number if you have it.",
+    "common": "Common Questions",
+    "address.title": "Can I change my delivery address?",
+    "address.body": "Send us the correct address as soon as possible, along with your order number if you have it. We can update the address before your order ships. If it’s already on the way, we’ll check what we can still change.",
+    "address.action": "Request an address change",
+    "delay.title": "What if my order hasn’t arrived after 48 hours?",
+    "delay.body": "You may see an order number before we confirm your order. If it’s been 48 hours since confirmation, send us the confirmation date and your order number if you have it. We’ll check on your delivery.",
+    "delay.action": "Get help with a late order",
+    "damaged.title": "What if I received a damaged or incorrect item?",
+    "damaged.body": "Tell us which item arrived and describe the damage or how it differs from what you ordered. Include your order number if you have it and keep your proof of purchase from KCODE.",
+    "damaged.action": "Report an issue",
+    "damaged.policy": "Returns and Exchanges",
+    "stockout.note": "If your order qualified for free shipping and an item sells out before dispatch, we’ll still ship the available items for free, even if their total falls below OMR 25."
+  },
+  "paths": {
+    "page": "/shipping-policy?lang=en",
+    "tracking": "/order-tracking?lang=en",
+    "faq": "/faq?lang=en",
+    "guest": "/contact?lang=en&topic=order#kcc-box",
+    "address": "/contact?lang=en&topic=order#kcc-box",
+    "delay": "/contact?lang=en&topic=order#kcc-box",
+    "damaged": "/contact?lang=en&topic=return#kcc-box",
+    "returns": "/return-policy?lang=en"
+  },
+  "meta": {
+    "title": "Shipping Fees & Delivery Times in Oman | KCODE",
+    "description": "KCODE delivers across Oman 24–48 hours after order confirmation. Shipping is free when your items total OMR 25 or more. Track your order or get help with a delay."
+  }
+}

@@ -58,15 +58,37 @@ class FaqResource extends Resource
             ->components([
                 Components\Section::make('تفاصيل السؤال والجواب')
                     ->schema([
+                        Forms\Components\TextInput::make('slug')
+                            ->label('المعرف النصي (Slug)')
+                            ->maxLength(100),
+
+                        Forms\Components\Select::make('topic_key')
+                            ->label('الموضوع (Topic)')
+                            ->options([
+                                'orders'   => 'الطلبات والتوصيل (Orders & Delivery)',
+                                'payment'  => 'الدفع (Payment)',
+                                'returns'  => 'الاستبدال والإرجاع (Returns & Exchanges)',
+                                'products' => 'المنتجات (Products)',
+                                'routine'  => 'روتينات العناية (Skincare Routines)',
+                            ]),
+
+                        Forms\Components\TextInput::make('topic_ar')
+                            ->label('اسم الموضوع (عربي)')
+                            ->maxLength(255),
+
+                        Forms\Components\TextInput::make('topic_en')
+                            ->label('اسم الموضوع (إنجليزي)')
+                            ->maxLength(255),
+
                         Forms\Components\TextInput::make('question_ar')
                             ->label('السؤال (عربي)')
                             ->required()
-                            ->maxLength(255),
+                            ->maxLength(500),
 
                         Forms\Components\TextInput::make('question_en')
                             ->label('السؤال (إنجليزي)')
                             ->required()
-                            ->maxLength(255),
+                            ->maxLength(500),
 
                         Forms\Components\Textarea::make('answer_ar')
                             ->label('الإجابة (عربي)')
@@ -81,6 +103,10 @@ class FaqResource extends Resource
                         Forms\Components\Toggle::make('is_active')
                             ->label('مُفعل')
                             ->default(true),
+
+                        Forms\Components\Toggle::make('is_featured')
+                            ->label('مميز (Quick Answers)')
+                            ->default(false),
 
                         Forms\Components\TextInput::make('sort_order')
                             ->label('ترتيب العرض')

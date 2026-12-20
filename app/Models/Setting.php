@@ -75,8 +75,10 @@ class Setting extends Model
         $setting = $map[$key];
         $isEn = str_starts_with(strtolower(trim($lang)), 'en');
 
-        return $isEn
-            ? ($setting['value_en'] ?: $default)
-            : ($setting['value_ar'] ?: ($setting['value_en'] ?: $default));
+        $val = $isEn
+            ? $setting['value_en']
+            : (($setting['value_ar'] !== null && $setting['value_ar'] !== '') ? $setting['value_ar'] : $setting['value_en']);
+
+        return ($val !== null && $val !== '') ? $val : $default;
     }
 }

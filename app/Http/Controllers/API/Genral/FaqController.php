@@ -18,7 +18,13 @@ class FaqController extends Controller
      */
     public function getFaqs()
     {
-        $result = $this->faqService->getActiveFaqs();
+        $topic = request()->query('topic');
+        $featured = request()->has('featured') ? filter_var(request()->query('featured'), FILTER_VALIDATE_BOOLEAN) : null;
+
+        $result = $this->faqService->getActiveFaqs(
+            is_string($topic) ? $topic : null,
+            $featured
+        );
 
         if (!$result['status']) {
             return $this->error($result['message']);

@@ -1,0 +1,93 @@
+{
+  "market": "OM",
+  "pagePath": "/privacy-policy",
+  "locales": {
+    "ar": "rtl",
+    "en": "ltr"
+  },
+  "scope": "Oman bilingual content review. Hold publication until legal, identity, privacy and technical checks pass.",
+  "publishApproved": false,
+  "operator": "KOR CODE COSMETICS TRADING L.L.C",
+  "previewEmail": "hello@kcodeskin.com",
+  "emailStatus": "Preview only. Confirm the professional contact channel and test routing before publishing.",
+  "initiallyOpen": [
+    "answers",
+    "options"
+  ],
+  "requestMode": "copy_only",
+  "autoSend": false,
+  "requestTypes": [
+    "copy",
+    "correct",
+    "remove",
+    "transfer",
+    "block",
+    "consent",
+    "person",
+    "marketing",
+    "ask"
+  ],
+  "contextBindings": {
+    "analysis": "saved",
+    "place": "abroad"
+  },
+  "requestDecision": {
+    "daysMaxFromReceipt": 45,
+    "types": [
+      "copy",
+      "correct",
+      "remove",
+      "transfer",
+      "block",
+      "consent"
+    ]
+  },
+  "ministryComplaint": {
+    "daysMaxAfterCertainKnowledge": 30,
+    "canFileWithoutWaitingForStore": true,
+    "serviceLinks": {
+      "ar": "https://www.mtcit.gov.om/ar/sectors/governance/personal",
+      "en": "https://www.mtcit.gov.om/sectors/governance/personal"
+    }
+  },
+  "stopMarketing": "immediately_on_receipt",
+  "confirmBeforeRelease": {
+    "controllerAndLocalEntity": null,
+    "privacyOfficerName": null,
+    "officerProfessionalContact": null,
+    "productionEmail": null,
+    "effectiveDate": null,
+    "actualVendorsAndCountries": null,
+    "retentionByPurpose": null,
+    "verifiedSecurityMeasures": null,
+    "skinAnalysisClassificationAndPermits": null,
+    "transfersAndConsent": null,
+    "verificationAndHumanReview": null,
+    "cookiesPolicyURL": null,
+    "counselApproval": null
+  },
+  "note": "Integration checklist only. Empty values are internal pending decisions. Never render these nulls to customers.",
+  "controller": null,
+  "processorList": null,
+  "privacyOfficer": {
+    "name": null,
+    "contact": null
+  },
+  "effectiveDate": null,
+  "consentVerified": false,
+  "protectionVerified": false,
+  "externalTransfersVerified": false,
+  "healthDataAssessment": null,
+  "retentionSchedule": null,
+  "metas": {
+    "ar": [
+      "سياسة الخصوصية في عُمان | تحليل البشرة وحقوقك لدى KCODE",
+      "كيف تستخدم KCODE إجابات تحليل البشرة وبيانات الطلب في عُمان؟ تعرّف على من يتلقّى بياناتك وكيف تطلب نسخة منها أو حذفها أو مراجعة قرار آلي."
+    ],
+    "en": [
+      "KCODE Privacy Policy in Oman | Skin Analysis & Your Rights",
+      "Learn how KCODE uses your skin analysis answers and order details in Oman, who receives your data and how to request a copy, deletion or a human review."
+    ]
+  },
+  "objection": "All decisions resulting from automated processing. Human involvement in review is required."
+}

@@ -126,4 +126,41 @@ class OrderService
             ];
         }
     }
+
+    /**
+     * Adjust an order after a pre-dispatch store stockout while preserving free shipping
+     * if the original order qualified before dispatch.
+     *
+     * @param  array<int, int>  $newQuantitiesByItemId  [order_item_id => new_quantity (0 removes item)]
+     */
+    public function applyStoreStockoutAdjustment(
+        Order $order,
+        array $newQuantitiesByItemId,
+        string $resolution = 'ship_available_refund_missing'
+    ): Order {
+        return DB::transaction(function () use ($order, $newQuantitiesByItemId, $resolution): Order {
+            foreach ($newQuantitiesByItemId as $orderItemId => $newQty) {
+                $item = OrderItem::where('order_id', $order->id)->find($orderItemId);
+                if (!$item) {
+                    continue;
+                }
+
+                $newQty = max(0, (int) $newQty);
+                if ($newQty === 0) {
+                    $item->delete();
+                    continue;
+                }
+
+                $item->quantity = $newQty;
+                $item->total_price = round((float) $item->unit_price * $newQty, 3);
+                $item->save();
+            }
+
+            $order->stockout_resolution = $resolution;
+            $order->recalculateTotalsPreservingShippingProtection();
+            $order->save();
+
+            return $order->fresh(['items.product.brand', 'address']);
+        });
+    }
 }

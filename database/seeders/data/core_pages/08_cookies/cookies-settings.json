@@ -1,0 +1,95 @@
+{
+  "package": "KCODE • Cookie policy",
+  "market": "OM",
+  "packageDate": "2026-12-18",
+  "publishApproved": false,
+  "purpose": "Integration checklist only. Demo and store do not load this file. No secrets or customer records here.",
+  "proposedRoutes": {
+    "cookiePolicy": {
+      "ar": "/cookie-policy?lang=ar",
+      "en": "/cookie-policy?lang=en"
+    },
+    "privacyPolicy": {
+      "ar": "/privacy-policy?lang=ar",
+      "en": "/privacy-policy?lang=en"
+    },
+    "openSettingsHash": "#cookie-settings"
+  },
+  "previewOnly": {
+    "inbox": "hello@kcodeskin.com",
+    "choiceStorage": "in memory for the open preview",
+    "externalTracking": false
+  },
+  "release": {
+    "omanController": null,
+    "privacyTeamEmail": null,
+    "dataProtectionOfficerProfessionalContact": null,
+    "effectiveDate": null,
+    "consentRevision": null,
+    "receiptService": null,
+    "recordValidity": null,
+    "receiptRetention": null,
+    "essentialInventory": null,
+    "quizSessionScopeAndServerRetention": null,
+    "providerAndTransferReview": null,
+    "policyOwnerApproval": {
+      "date": "2026-12-18",
+      "approved": [
+        "ar copy",
+        "en copy",
+        "responsive design"
+      ],
+      "publishApproved": false
+    },
+    "processorNamesAndPurposes": null,
+    "noticeAndConsentLegalBasisPerUse": null,
+    "dataProtectionOfficerName": null,
+    "preconsentNetworkAndStorageProof": null,
+    "rightsAndComplaintsCheck": null,
+    "transferDestinationsAndAssessment": null,
+    "consentExpiryAndCrossTabTests": null,
+    "withdrawalOnFailureOrOffline": null,
+    "purposeVersionAndNoticeProof": null,
+    "sensitiveDataReviewAndPermits": null
+  },
+  "optionalPurposes": [
+    {
+      "id": "history",
+      "input": "historyOpt",
+      "en": "Save recent searches",
+      "ar": "حفظ عمليات البحث الأخيرة",
+      "default": false,
+      "confirmedInStore": null,
+      "storageKeys": null,
+      "duration": null,
+      "providers": null,
+      "dataAndDestination": null,
+      "disableAndClear": null
+    },
+    {
+      "id": "speed",
+      "input": "speedOpt",
+      "en": "Measure page speed",
+      "ar": "قياس سرعة تحميل الصفحات",
+      "default": false,
+      "confirmedInStore": null,
+      "storageKeys": null,
+      "duration": null,
+      "providers": null,
+      "dataAndDestination": null,
+      "disableAndClear": null
+    }
+  ],
+  "independentPermissions": [
+    "skin analysis",
+    "email offers",
+    "any future advertising"
+  ],
+  "instructions": "Complete release fields in the project configuration. Reconcile visible copy across both languages before enabling the store integration. Remove any unavailable purpose from the UI, policy and adapter together.",
+  "technicalNotes": [
+    "Proposed routes only. Set origin from the approved store config and match page 06. Exclude demos and URL fragments from indexing and sitemaps.",
+    "Pass the two reviewed purposes explicitly via available. Reject any unverified initial record before mounting. Never restore after pending withdrawal. Separate purpose versions, timestamps, locale and evidence are required in the store adapter.",
+    "Default deny on load, errors, expiry or revision change. Guard all optional scripts and outgoing calls before hydration. Do not include account, cart, skin answers, search terms or query strings in analytics. Apply revocations synchronously. Abort stale writes and reconcile queued changes, tabs and reloads.",
+    "Wire the settings control on every page including keyboard and non-modal fallback. Review any third-party checkout, provider and storage details in both languages before publication."
+  ]
+}

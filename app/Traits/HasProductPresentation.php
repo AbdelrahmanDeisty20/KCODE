@@ -32,6 +32,10 @@ trait HasProductPresentation
      */
     public function getPromoCouponAttribute(): ?array
     {
+        if (!\App\Services\CouponService::isCouponCodesEnabled() || Setting::get('promo_coupon_enabled', '1') === '0') {
+            return null;
+        }
+
         $isAr = $this->isArabicLocale();
 
         // 1. Check if an active general coupon is configured in Dashboard > Coupons (cached)

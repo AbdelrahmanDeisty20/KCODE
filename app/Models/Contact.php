@@ -11,12 +11,21 @@ class Contact extends Model
     use HasFactory;
 
     protected $fillable = [
+        'topic',
         'title',
         'message',
         'phone',
         'email',
+        'products_json',
+        'routine_json',
+        'order_reference',
         'user_id',
         'status',
+    ];
+
+    protected $casts = [
+        'products_json' => 'array',
+        'routine_json'  => 'array',
     ];
 
     public function user(): BelongsTo

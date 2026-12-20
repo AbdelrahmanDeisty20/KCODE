@@ -1,0 +1,188 @@
+{
+  "market": "OM",
+  "currency": "OMR",
+  "minorUnit": "baisa",
+  "minorUnitsPerOMR": 1000,
+  "productionPath": "/terms",
+  "locales": {
+    "ar": "rtl",
+    "en": "ltr"
+  },
+  "publicationApproved": false,
+  "effectiveDate": null,
+  "legalVersion": null,
+  "operatorForPreview": "KOR CODE COSMETICS TRADING L.L.C",
+  "omanSeller": {
+    "legalNameAr": null,
+    "legalNameEn": null,
+    "commercialRegistration": null,
+    "ecommerceLicense": null,
+    "address": null,
+    "taxNumberIfApplicable": null
+  },
+  "consumerComplaintLinks": {
+    "ar": "https://gov.om/ar/w/submit-a-complaint-related-to-services-and-products",
+    "en": "https://gov.om/en/w/submit-a-complaint-related-to-services-and-products"
+  },
+  "contact": {
+    "previewAddress": "hello@kcodeskin.com",
+    "verifiedProductionAddress": null,
+    "requestMode": "copy_only",
+    "autoSend": false,
+    "requestTypes": [
+      "correct",
+      "cancel",
+      "payment",
+      "delay",
+      "return",
+      "issue",
+      "refund",
+      "review",
+      "stop",
+      "notifications",
+      "complaint",
+      "question"
+    ],
+    "orderTopic": "order",
+    "returnsTopic": "return",
+    "whatsappNumber": null
+  },
+  "checkout": {
+    "paymentChoices": [
+      "online_card",
+      "cash_on_delivery"
+    ],
+    "invoiceIncludesArabic": true,
+    "marketingConsentSeparate": true,
+    "cardCaptureAndSettlementConfirmed": false,
+    "storeTermsVersionPerOrder": true
+  },
+  "delivery": {
+    "territory": "all_governorates",
+    "hours": {
+      "min": 24,
+      "max": 48,
+      "start": "order_confirmed"
+    },
+    "freeFromBaisa": 25000,
+    "thresholdInclusive": true,
+    "includeShippingInThreshold": false,
+    "feeBelowThresholdBaisa": 1850,
+    "promotionThresholdBasis": null,
+    "codSurchargeBaisa": null,
+    "feeStatus": "provisional",
+    "shippingRateSource": "shared shipping settings",
+    "estimatedDateVisibleBeforeOrder": true
+  },
+  "orderCorrections": {
+    "beforeDispatchOrHandover": true,
+    "afterDispatch": "check_feasibility",
+    "additionalCostRequiresConsent": true
+  },
+  "paidRoutineStockout": {
+    "trigger": "before_dispatch",
+    "options": [
+      "ship_available_and_refund_unavailable",
+      "customer_approved_replacement_and_price_difference",
+      "cancel_entire_order_and_refund_full_amount"
+    ],
+    "automaticSubstitution": false,
+    "partialShipmentFeeTreatment": "preserve_original_free_shipping_on_merchant_shortage",
+    "bundleDiscountAllocation": null
+  },
+  "returns": {
+    "windowStartsAt": "delivery",
+    "windowAppliesTo": "request",
+    "changeOfMind": {
+      "days": 7,
+      "originalPackaging": true,
+      "unopened": true,
+      "unused": true,
+      "returnShippingPaidBy": "customer",
+      "confirmCostBeforeArranging": true,
+      "refundBasis": "full_amount_paid_for_product",
+      "replacement": "in_stock",
+      "difference": "collect_if_higher_refund_if_lower"
+    },
+    "faultOrNonconformity": {
+      "days": 15,
+      "proofOfPurchase": true,
+      "excludeFaultCausedByMisuse": true,
+      "customerExtraCostBaisa": 0,
+      "allowReportingAfterOpening": true,
+      "remedies": [
+        "replacement",
+        "return_for_refund"
+      ]
+    },
+    "pendingConfirmation": {
+      "changeOfMindReturnShippingBaisa": null,
+      "changeOfMindOriginalDeliveryRefund": null,
+      "changeOfMindReplacementShipping": null,
+      "codRefundMethod": null,
+      "refundProcessingTime": null,
+      "bankPostingTime": null
+    }
+  },
+  "skinAnalysis": {
+    "automaticRecommendation": true,
+    "humanReviewOnObjection": true
+  },
+  "optOut": {
+    "marketingEmail": "immediate_free_on_receipt",
+    "unsubscribingDoesNotCancelOrderUpdates": true,
+    "otherNotificationRequest": "notifications"
+  },
+  "cookiePolicyPath": "/cookie-policy",
+  "legalReviewCompleted": false,
+  "notes": "Internal integration settings. Null means pending or to be checked for applicability. Never render null values or treat an unresolved charge as zero. Align the selling entity, terms version, checkout, invoices and operational workflows before release.",
+  "reviewDate": "2026-12-18",
+  "metas": {
+    "ar": [
+      "شروط الشراء والدفع والتوصيل في عُمان | KCODE",
+      "راجع شروط الشراء من KCODE في عُمان. تعرّف على طرق الدفع، وكيفية تصحيح طلبك أو إلغائه، وخياراتك إذا نفد منتج من روتينك، وحقوقك عند الإرجاع."
+    ],
+    "en": [
+      "KCODE Oman | Terms & Conditions for Orders and Delivery",
+      "Read KCODE’s terms for orders in Oman. Find out how to pay, correct an order, request a cancellation or get a refund if an item in your routine sells out."
+    ]
+  },
+  "couponCodesEnabledAtLaunch": false,
+  "objectionScope": "All automated decisions. A person must participate in the review. Route routine questions separately.",
+  "versionBindingVerified": false,
+  "stockoutShipping": {
+    "freeShippingProtectedOnStoreStockout": true,
+    "reason": "store_stockout_before_dispatch",
+    "condition": "order_qualified_when_placed_and_remaining_items_ship",
+    "appliesTo": [
+      "single_items",
+      "routines"
+    ],
+    "affectedCharge": "outbound_shipping_only",
+    "repriceRemainingDelivery": false,
+    "qualificationSource": "original_order_eligibility_snapshot",
+    "customerEdits": "separate_policy",
+    "fullCancellation": "no_shipment",
+    "tests": [
+      {
+        "beforeBaisa": 27000,
+        "afterBaisa": 23000,
+        "reason": "store_stockout_before_dispatch",
+        "shippingBaisa": 0
+      },
+      {
+        "beforeBaisa": 25000,
+        "afterBaisa": 24999,
+        "reason": "store_stockout_before_dispatch",
+        "shippingBaisa": 0
+      },
+      {
+        "beforeBaisa": 24999,
+        "afterBaisa": 23000,
+        "reason": "store_stockout_before_dispatch",
+        "shippingBaisa": 1850
+      }
+    ]
+  },
+  "copyAndDesignApproved": true
+}

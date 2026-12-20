@@ -1,0 +1,571 @@
+{
+  "locale": "en",
+  "dir": "ltr",
+  "ui": {
+    "kicker": "Help Center",
+    "title": "Common Questions",
+    "searchLabel": "Search questions and answers",
+    "placeholder": "Search FAQs, e.g. “shipping fees”",
+    "clear": "Clear search",
+    "submit": "Show search results",
+    "shortcuts": [
+      {
+        "text": "Track your order",
+        "href": "/order-tracking?lang=en"
+      },
+      {
+        "text": "Contact us",
+        "href": "/contact?lang=en"
+      }
+    ],
+    "topicsHeading": "Topics",
+    "allQuestions": "All Questions",
+    "noResult": "No Matching Questions",
+    "tryAgain": "Search for “shipping” or “payment”, or send us your question.",
+    "reset": "Back to questions",
+    "contactHeading": "Still need help?",
+    "contactPrompt": "Send us a message or email us at",
+    "email": "hello@kcodeskin.com",
+    "write": {
+      "text": "Write to us",
+      "href": "/contact?lang=en#kcc-box"
+    },
+    "feeHint": "For orders under OMR 25, shipping costs OMR 1.850 anywhere in Oman.",
+    "feeAction": {
+      "text": "Shipping and Delivery",
+      "href": "/shipping-policy?lang=en"
+    }
+  },
+  "topics": {
+    "focus": "Quick Answers",
+    "orders": "Orders & Delivery",
+    "payment": "Payment",
+    "returns": "Returns & Exchanges",
+    "products": "Products",
+    "routine": "Skincare Routines"
+  },
+  "featured": [
+    "arrival",
+    "methods",
+    "authentic",
+    "analysis",
+    "eligible"
+  ],
+  "questions": [
+    {
+      "id": "arrival",
+      "topic": "orders",
+      "question": "When will my order arrive in Oman?",
+      "answer": "We deliver across Oman 24–48 hours after we confirm your order. You may see an order number before confirmation. Keep it for tracking.",
+      "actions": [
+        {
+          "text": "Shipping and Delivery",
+          "href": "/shipping-policy?lang=en"
+        },
+        {
+          "text": "Track your order",
+          "href": "/order-tracking?lang=en"
+        }
+      ],
+      "terms": [
+        "delivery time",
+        "shipping time",
+        "delivery areas",
+        "deliver to Muscat",
+        "same day delivery",
+        "how long does shipping take",
+        "oman",
+        "delivery estimate",
+        "where do you deliver",
+        "when can I expect my order",
+        "24 hours",
+        "48 hours",
+        "when will my order arrive",
+        "delivery time in Oman",
+        "delivery to Muscat",
+        "When will my order arrive in Oman"
+      ]
+    },
+    {
+      "id": "tracking",
+      "topic": "orders",
+      "question": "How do I track my order?",
+      "answer": "If you ordered through your account, select “Track your order” and sign in. If you checked out as a guest or can’t see your order, contact us and include your order number if you have it.",
+      "actions": [
+        {
+          "text": "Track your order",
+          "href": "/order-tracking?lang=en"
+        },
+        {
+          "text": "Get help with your order",
+          "href": "/contact?lang=en&topic=order#kcc-box"
+        }
+      ],
+      "terms": [
+        "where is my order",
+        "track my package",
+        "shipment tracking",
+        "tracking link",
+        "guest checkout",
+        "order status",
+        "track without an account",
+        "can’t see my order",
+        "where is my parcel",
+        "tracking number",
+        "guest order",
+        "track my order as a guest",
+        "guest tracking",
+        "How do I track my order"
+      ]
+    },
+    {
+      "id": "free",
+      "topic": "orders",
+      "question": "How much is shipping and when is it free?",
+      "answer": "Shipping is free across Oman when the items in your order total OMR 25 or more.\nFor orders under OMR 25, shipping costs OMR 1.850 anywhere in Oman.\nIf your order qualified for free shipping and an item sells out before dispatch, we’ll still ship the available items for free, even if their total falls below OMR 25.",
+      "actions": [
+        {
+          "text": "Shipping and Delivery",
+          "href": "/shipping-policy?lang=en"
+        }
+      ],
+      "terms": [
+        "free delivery",
+        "shipping cost",
+        "delivery fees",
+        "shipping charges",
+        "minimum order for free shipping",
+        "how much is shipping",
+        "free shipping threshold",
+        "25 omr",
+        "cost of delivery",
+        "when is shipping free",
+        "shipping fee",
+        "shipping under 25 OMR",
+        "shipping rates",
+        "delivery charges",
+        "1.850",
+        "will I be charged for delivery",
+        "How much is shipping and when is it free"
+      ]
+    },
+    {
+      "id": "address",
+      "topic": "orders",
+      "question": "Can I change my delivery address after my order is confirmed?",
+      "answer": "Send us the correct address as soon as possible, along with your order number if you have it. We can update the address before shipping. If your order is already on the way, we’ll check what we can still change.",
+      "actions": [
+        {
+          "text": "Get help with your order",
+          "href": "/contact?lang=en&topic=order#kcc-box"
+        }
+      ],
+      "terms": [
+        "wrong address",
+        "edit shipping address",
+        "change address",
+        "address correction",
+        "update my delivery address",
+        "change delivery location",
+        "update address",
+        "wrong shipping address",
+        "Can I change my delivery address after my order is confirmed"
+      ]
+    },
+    {
+      "id": "cancel",
+      "topic": "orders",
+      "question": "Can I cancel a confirmed order?",
+      "answer": "It depends on your order status. Contact us as soon as possible to request cancellation. Include your order number if you have it. If your order has already shipped, you can request a return under our return policy.",
+      "actions": [
+        {
+          "text": "Get help with your order",
+          "href": "/contact?lang=en&topic=order#kcc-box"
+        },
+        {
+          "text": "Returns and Exchanges",
+          "href": "/return-policy?lang=en"
+        }
+      ],
+      "terms": [
+        "order cancellation",
+        "cancel my order",
+        "cancel after payment",
+        "stop the order",
+        "cancel purchase",
+        "cancel after confirmation",
+        "cancel after shipping",
+        "Can I cancel a confirmed order"
+      ]
+    },
+    {
+      "id": "delay",
+      "topic": "orders",
+      "question": "What if my order hasn’t arrived after 48 hours?",
+      "answer": "If it’s been 48 hours since we confirmed your order, contact us so we can check the shipment. Include the confirmation date and your order number if you have it, even if you checked out as a guest. If you ordered through your account, you can also track your order there.",
+      "actions": [
+        {
+          "text": "Get help with your order",
+          "href": "/contact?lang=en&topic=order#kcc-box"
+        },
+        {
+          "text": "Track your order",
+          "href": "/order-tracking?lang=en"
+        }
+      ],
+      "terms": [
+        "late delivery",
+        "delivery delay",
+        "overdue order",
+        "still waiting",
+        "my parcel hasn’t arrived",
+        "order not delivered",
+        "delayed shipment",
+        "order never arrived",
+        "where is my delayed order",
+        "my order is late",
+        "overdue delivery",
+        "my order has not arrived",
+        "What if my order hasn’t arrived after 48 hours"
+      ]
+    },
+    {
+      "id": "methods",
+      "topic": "payment",
+      "question": "How can I pay for my order in Oman?",
+      "answer": "You can pay by card at checkout or in cash on delivery anywhere we deliver in Oman.",
+      "actions": [],
+      "terms": [
+        "payment methods",
+        "payment options",
+        "pay by card",
+        "cash on delivery",
+        "cod",
+        "pay online",
+        "pay on delivery",
+        "how to pay",
+        "do you accept cash",
+        "how can I pay",
+        "cash on delivery in Oman",
+        "do you take cash",
+        "How can I pay for my order in Oman"
+      ]
+    },
+    {
+      "id": "confirmation",
+      "topic": "payment",
+      "question": "My card was charged, but I didn’t get an order confirmation. What should I do?",
+      "answer": "Contact us before paying again. Tell us the amount, date and time of payment. Include your order number or payment reference if you have one. Never share your card details or verification code.",
+      "actions": [
+        {
+          "text": "Get help with your order",
+          "href": "/contact?lang=en&topic=order#kcc-box"
+        }
+      ],
+      "terms": [
+        "paid but no confirmation",
+        "no confirmation email",
+        "payment taken",
+        "missing order confirmation",
+        "charged but no order",
+        "card charged",
+        "no order after payment",
+        "no order email",
+        "card charged without confirmation",
+        "no order confirmation after payment",
+        "My card was charged, but I didn’t get an order confirmation. What should I do"
+      ]
+    },
+    {
+      "id": "eligible",
+      "topic": "returns",
+      "question": "When can I return or exchange a product?",
+      "answer": "If you’ve changed your mind, you have 7 days from delivery to request a return or exchange. You can open the shipping box, but the product must be unopened, unused and in its original packaging. You cover return shipping. We’ll confirm the cost with you in advance.\nIf the product is faulty or doesn’t match your order or its description, you have 15 days from delivery to request a replacement or a return for a refund. There’s no extra charge. You’ll need proof of purchase from KCODE. Faults caused by misuse aren’t covered.",
+      "actions": [
+        {
+          "text": "Returns and Exchanges",
+          "href": "/return-policy?lang=en"
+        }
+      ],
+      "terms": [
+        "returns policy",
+        "return policy",
+        "exchange policy",
+        "opened product",
+        "used product",
+        "return window",
+        "unopened",
+        "eligibility",
+        "return conditions",
+        "how many days",
+        "7 days",
+        "original packaging",
+        "changed my mind",
+        "return shipping fee",
+        "opened shipping box",
+        "15 days",
+        "returns window",
+        "who pays for returns",
+        "When can I return or exchange a product",
+        "change of mind",
+        "proof of purchase"
+      ]
+    },
+    {
+      "id": "request",
+      "topic": "returns",
+      "question": "How do I request a return or exchange?",
+      "answer": "Tell us which product you’d like to return and why. Let us know whether you prefer an exchange or a refund, and include your order number if you have it. Wait for our email with instructions before sending the product back.",
+      "actions": [
+        {
+          "text": "Request a return or exchange",
+          "href": "/contact?lang=en&topic=return#kcc-box"
+        },
+        {
+          "text": "Returns and Exchanges",
+          "href": "/return-policy?lang=en"
+        }
+      ],
+      "terms": [
+        "start a return",
+        "how do I return an item",
+        "return my order",
+        "arrange an exchange",
+        "send a product back",
+        "exchange a product",
+        "request a return",
+        "request an exchange",
+        "How do I request a return or exchange"
+      ]
+    },
+    {
+      "id": "damaged",
+      "topic": "returns",
+      "question": "What if my product is faulty or I received the wrong item?",
+      "answer": "Tell us which item you received and what went wrong. Keep your proof of purchase from KCODE. You can report a fault even if you only noticed it after opening the product.\nIf the item is faulty or doesn’t match your order or its description, you have 15 days from delivery to request a replacement or a return for a refund. There’s no extra charge. Faults caused by misuse aren’t covered.",
+      "actions": [
+        {
+          "text": "Request a return or exchange",
+          "href": "/contact?lang=en&topic=return#kcc-box"
+        },
+        {
+          "text": "Returns and Exchanges",
+          "href": "/return-policy?lang=en"
+        }
+      ],
+      "terms": [
+        "broken bottle",
+        "wrong product",
+        "damaged order",
+        "faulty",
+        "incorrect item",
+        "leaking bottle",
+        "arrived broken",
+        "received a different product",
+        "damaged packaging",
+        "wrong item refund",
+        "faulty product",
+        "damaged on arrival",
+        "defective item",
+        "damaged product",
+        "What if my product is faulty or I received the wrong item",
+        "wrong item",
+        "faulty item"
+      ]
+    },
+    {
+      "id": "authentic",
+      "topic": "products",
+      "question": "Are KCODE products authentic?",
+      "answer": "Yes. We buy directly from Korean brands or their authorized suppliers in Korea.",
+      "actions": [
+        {
+          "text": "Where Our Products Come From",
+          "href": "/about?lang=en#kca-originPart"
+        }
+      ],
+      "terms": [
+        "original products",
+        "authentic products",
+        "genuine",
+        "real",
+        "fake",
+        "counterfeit",
+        "where are your products from",
+        "source",
+        "korea",
+        "suppliers",
+        "authenticity",
+        "are your products authentic",
+        "where do you source your products",
+        "Are KCODE products authentic"
+      ]
+    },
+    {
+      "id": "selection",
+      "topic": "products",
+      "question": "How does KCODE choose its skincare products?",
+      "answer": "We review each formula and check what the percentages on the label refer to. We then explain who the product may suit, how to use it and what it could add to your routine.",
+      "actions": [
+        {
+          "text": "See examples of our reviews",
+          "href": "/about?lang=en#kca-reviews"
+        }
+      ],
+      "terms": [
+        "how you select products",
+        "kcode review",
+        "how do you review formulas",
+        "ingredients",
+        "selection criteria",
+        "formulations",
+        "how are products chosen",
+        "how does KCODE choose its products",
+        "how do you review products",
+        "How does KCODE choose its skincare products"
+      ]
+    },
+    {
+      "id": "compare",
+      "topic": "products",
+      "question": "How do I choose between two products for my skin?",
+      "answer": "Add the first product to the contact form, then select “Add a second product to compare”. Tell us your skin type and what you’d like to improve. We’ll explain the differences and help you choose.",
+      "actions": [
+        {
+          "text": "Ask us about both products",
+          "href": "/contact?lang=en&topic=product#kcc-box"
+        }
+      ],
+      "terms": [
+        "compare two products",
+        "which product is better",
+        "product comparison",
+        "help me choose between two products",
+        "difference between products",
+        "choosing between two serums",
+        "How do I choose between two products for my skin"
+      ]
+    },
+    {
+      "id": "analysis",
+      "topic": "routine",
+      "question": "How does KCODE’s skin analysis help me choose a routine?",
+      "answer": "Answer four questions about your skin and your goals. The quiz automatically suggests a routine using products reviewed by KCODE. It shows you how to use each product and in what order. You can ask our team to review the recommendation.\nThe quiz helps you choose skincare. It doesn’t provide a medical diagnosis.",
+      "actions": [
+        {
+          "text": "Start skin analysis",
+          "href": "/routine?lang=en"
+        },
+        {
+          "text": "Ask our team to review your routine",
+          "href": "/contact?lang=en&topic=routine#kcc-box"
+        }
+      ],
+      "terms": [
+        "skin quiz",
+        "skin analysis",
+        "skincare routine",
+        "skin test",
+        "skin type",
+        "recommended routine",
+        "personalized routine",
+        "start skin analysis",
+        "how does it work",
+        "help me choose a routine",
+        "how does skin analysis help me",
+        "find my routine",
+        "how do I choose a routine",
+        "How does KCODE’s skin analysis help me choose a routine"
+      ]
+    },
+    {
+      "id": "account",
+      "topic": "routine",
+      "question": "Do I need an account for skin analysis?",
+      "answer": "No. You can answer all four questions and see your suggested routine without creating an account.",
+      "actions": [
+        {
+          "text": "Start skin analysis",
+          "href": "/routine?lang=en"
+        }
+      ],
+      "terms": [
+        "skin quiz without an account",
+        "do I need to sign in for skin analysis",
+        "register for the skin test",
+        "skin analysis login",
+        "skin analysis with no account",
+        "sign up for skin analysis",
+        "do I need an account for skin analysis",
+        "Do I need an account for skin analysis"
+      ]
+    },
+    {
+      "id": "sensitive",
+      "topic": "routine",
+      "question": "How does skin analysis account for sensitive skin?",
+      "answer": "When you select your skin type, tell us if your skin is sensitive. The quiz considers this along with your skincare goals when suggesting products. You can also ask our team to review the routine.",
+      "actions": [
+        {
+          "text": "Start skin analysis",
+          "href": "/routine?lang=en"
+        },
+        {
+          "text": "Ask our team to review your routine",
+          "href": "/contact?lang=en&topic=routine#kcc-box"
+        }
+      ],
+      "terms": [
+        "skin sensitivity",
+        "sensitive skin",
+        "easily irritated",
+        "my skin is sensitive",
+        "sensitive skin routine",
+        "skin reacts easily",
+        "what if I have sensitive skin",
+        "sensitive skin quiz",
+        "How does skin analysis account for sensitive skin"
+      ]
+    },
+    {
+      "id": "full",
+      "topic": "routine",
+      "question": "Do I need to buy the whole routine?",
+      "answer": "No. You can buy each product separately. Check what each step does, then choose the products you need.",
+      "actions": [],
+      "terms": [
+        "full routine",
+        "entire routine",
+        "one product",
+        "buy separately",
+        "buy individual products",
+        "just one item",
+        "every step",
+        "all products in my routine",
+        "do I have to buy everything",
+        "whole routine",
+        "buy just one product",
+        "do I have to buy it all",
+        "Do I need to buy the whole routine"
+      ]
+    }
+  ],
+  "assistedSearch": {
+    "number": "You’ll find your order number in your order confirmation. If you can’t find it, you can still use our contact form or email us at",
+    "order": "Choose “Orders & delivery” on the contact form and include your order number if you have it. You can also email us at",
+    "returns": "Choose “Returns & exchanges” on the contact form and include your order number if you have it. You can also email us at",
+    "fee": "Shipping is free across Oman when the items in your order total OMR 25 or more. For orders under OMR 25, shipping costs OMR 1.850 anywhere in Oman.",
+    "refund": "Tell us how you paid and include your order number if you have it so we can check your refund. Never share card details or verification codes. Use the form or email us at",
+    "payment": "Include the amount, date and time of payment and your order number or payment reference if available. Never share card details or verification codes. Use the form or email us at",
+    "product": "Choose “Products” on the contact form and add the product you’re asking about, or email us at",
+    "routine": "Choose “Skincare routines” on the contact form and tell us about your routine, or email us at",
+    "contact": "Send us a message or email us at",
+    "complaint": "Tell us what happened, include your order number if you have it and explain how you’d like us to resolve it. Use the form or email us at",
+    "cod": "To check for a cash on delivery fee, review your order summary or email us at",
+    "review": "Our team can review your suggested routine. Include the recommended products and your question in the form or email us at"
+  },
+  "meta": {
+    "title": "KCODE FAQs | Orders, Delivery & Skincare in Oman",
+    "description": "Check delivery times and shipping fees in Oman, payment options and return policies. Learn how KCODE reviews Korean skincare and helps you choose a routine."
+  }
+}

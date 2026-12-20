@@ -14,6 +14,7 @@ use App\Http\Controllers\API\Genral\CheckoutController;
 use App\Http\Controllers\API\Genral\ConcernController;
 use App\Http\Controllers\API\Genral\CareGuideController;
 use App\Http\Controllers\API\Genral\ContactController;
+use App\Http\Controllers\API\Genral\CookieConsentController;
 use App\Http\Controllers\API\Genral\CouponController;
 use App\Http\Controllers\API\Genral\FaqController;
 use App\Http\Controllers\API\Genral\FavouriteController;
@@ -196,6 +197,13 @@ Route::middleware([SetLang::class, 'throttle:api-general'])->group(function () {
         Route::get('/policies/cookies', 'getCookiePolicy');
         Route::get('/policies/coupons', 'getCouponPolicy');
         Route::get('/policies/points-program', 'getPointsProgramPolicy');
+    });
+
+    // Cookie Consent Routes
+    Route::controller(CookieConsentController::class)->group(function () {
+        Route::get('/cookie-consent', 'show');
+        Route::post('/cookie-consent', 'store')->middleware('throttle:api-sensitive');
+        Route::delete('/cookie-consent', 'destroy');
     });
 
     // Location Routes

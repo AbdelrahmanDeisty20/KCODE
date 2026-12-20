@@ -144,9 +144,17 @@ class CheckoutService
                 }
 
                 // 5. Calculate coupon discount if provided
-                $discountAmount = 0.00;
+                $discountAmount = 0.000;
                 $coupon = null;
                 if (!empty($couponCode)) {
+                    if (!CouponService::isCouponCodesEnabled()) {
+                        return [
+                            'status'  => false,
+                            'message' => __('messages.coupons_disabled'),
+                            'code'    => 422,
+                        ];
+                    }
+
                     $couponService = new CouponService();
                     $couponResult = $couponService->applyCoupon($couponCode, $subtotal, $userId);
 
@@ -162,18 +170,31 @@ class CheckoutService
                     $coupon = $couponResult['data']['coupon'] ?? null;
                 }
 
-                // 6. Calculate shipping fee based on city's shipping_fee
-                $shippingFee = 0.00;
-                if ($address && $address->city) {
-                    $shippingFee = (float) ($address->city->shipping_fee ?? 0.00);
+                // 6. Calculate shipping fee: free from threshold (25.000 OMR inclusive, items subtotal before shipping)
+                $minSetting = Setting::where('key_en', 'free_shipping_min_amount')->first();
+                $freeShippingThreshold = $minSetting
+                    ? (float) ($minSetting->value_en ?? $minSetting->value_ar ?? 25.000)
+                    : 25.000;
+
+                $freeShippingLocked = false;
+                if ($subtotal >= $freeShippingThreshold) {
+                    $shippingFee = 0.000;
+                    $freeShippingLocked = true;
                 } else {
-                    $cityId = $data['city_id'] ?? null;
-                    if ($cityId) {
-                        $cityObj = City::find($cityId);
-                        $shippingFee = $cityObj ? (float) ($cityObj->shipping_fee ?? 0.00) : 0.00;
+                    $shippingFee = (float) Setting::get('default_shipping_fee_omr', 0.000);
+                    if ($address && $address->city && $address->city->shipping_fee !== null) {
+                        $shippingFee = (float) $address->city->shipping_fee;
+                    } else {
+                        $cityId = $data['city_id'] ?? null;
+                        if ($cityId) {
+                            $cityObj = City::find($cityId);
+                            if ($cityObj && $cityObj->shipping_fee !== null) {
+                                $shippingFee = (float) $cityObj->shipping_fee;
+                            }
+                        }
                     }
                 }
-                $finalTotal = max(0.00, round($subtotal - $discountAmount + $shippingFee, 2));
+                $finalTotal = max(0.000, round($subtotal - $discountAmount + $shippingFee, 3));
 
                 // 7. Order Number & Shipping Address Snapshot
                 $orderNumber = 'KCODE-' . date('Ymd') . '-' . strtoupper(Str::random(5));
@@ -212,24 +233,30 @@ class CheckoutService
                     ];
                 }
 
-                // 8. Create Order Record
+                // 8. Resolve Terms version and create Order Record
+                $termsVersion = trim((string) ($data['terms_version'] ?? Setting::get('terms_legal_version', '') ?? ''));
+                $termsAcceptedAt = ($termsVersion !== '' || !empty($data['terms_accepted'])) ? now() : null;
+
                 $order = Order::create([
-                    'order_number'     => $orderNumber,
-                    'user_id'          => $userId,
-                    'user_name'        => $userName,
-                    'user_phone'       => $phone,
-                    'user_email'       => $userEmail,
-                    'address_id'       => $address ? $address->id : null,
-                    'shipping_address' => $shippingAddressSnapshot,
-                    'payment_method'   => $data['payment_method'] ?? 'cash',
-                    'payment_status'   => 'pending',
-                    'order_status'     => 'pending',
-                    'subtotal'         => round($subtotal, 2),
-                    'discount_amount'  => round($discountAmount, 2),
-                    'shipping_fee'     => round($shippingFee, 2),
-                    'total'            => $finalTotal,
-                    'coupon_code'      => $couponCode,
-                    'notes'            => $notes,
+                    'order_number'         => $orderNumber,
+                    'user_id'              => $userId,
+                    'user_name'            => $userName,
+                    'user_phone'           => $phone,
+                    'user_email'           => $userEmail,
+                    'address_id'           => $address ? $address->id : null,
+                    'shipping_address'     => $shippingAddressSnapshot,
+                    'payment_method'       => $data['payment_method'] ?? 'cash',
+                    'payment_status'       => 'pending',
+                    'order_status'         => 'pending',
+                    'subtotal'             => round($subtotal, 3),
+                    'discount_amount'      => round($discountAmount, 3),
+                    'shipping_fee'         => round($shippingFee, 3),
+                    'free_shipping_locked' => $freeShippingLocked,
+                    'total'                => $finalTotal,
+                    'coupon_code'          => $couponCode,
+                    'notes'                => $notes,
+                    'terms_version'        => $termsVersion !== '' ? $termsVersion : null,
+                    'terms_accepted_at'    => $termsAcceptedAt,
                 ]);
 
                 // 9. Create Order Items & Decrement Stock

@@ -266,6 +266,23 @@ class OrderResource extends Resource
                                     ->numeric()
                                     ->prefix('OMR'),
 
+                                Forms\Components\Toggle::make('free_shipping_locked')
+                                    ->label('حماية الشحن المجاني (عند تأهّل الطلب >= 25 ر.ع)')
+                                    ->helperText('يُبقي الشحن مجانيًا حتى لو انخفضت قيمة الطلب بعد نفاد منتج قبل الشحن.'),
+
+                                Forms\Components\Select::make('stockout_resolution')
+                                    ->label('معالجة نفاد منتج قبل الشحن')
+                                    ->options([
+                                        'ship_available_refund_missing'            => 'شحن المتاح ورد قيمة الناقص',
+                                        'customer_approved_replacement'            => 'بديل بموافقة العميل',
+                                        'cancel_entire_order_and_refund_full_amount' => 'إلغاء كامل الطلب ورد المبلغ',
+                                    ])
+                                    ->nullable(),
+
+                                Forms\Components\TextInput::make('terms_version')
+                                    ->label('إصدار الشروط الموافق عليه')
+                                    ->disabled(),
+
                                 Forms\Components\TextInput::make('coupon_code')
                                     ->label('كود الكوبون المستخدم')
                                     ->disabled(),

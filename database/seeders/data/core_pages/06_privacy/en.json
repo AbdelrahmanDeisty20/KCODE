@@ -1,0 +1,190 @@
+{
+  "locale": "en",
+  "dir": "ltr",
+  "copy": {
+    "page.title": "Privacy Policy",
+    "page.eyebrow": "KCODE in Oman",
+    "page.heading": "Privacy Policy",
+    "page.accent": "Policy",
+    "page.intro": "You can use our skin analysis tool without an account or a photo. See how we use your answers and order details, who receives them and how to get a copy or ask us to delete them.",
+    "company.label": "KCODE store operator",
+    "company.name": "KOR CODE COSMETICS TRADING L.L.C",
+    "page.request": "Draft a request",
+    "page.rights": "Your Rights",
+    "index.heading": "On This Page",
+    "index.jump": "Jump to a section",
+    "index.label": "Privacy Policy Sections",
+    "index.contact": "Privacy Questions",
+    "index.copy": "Copy email address",
+    "contact.email": "hello@kcodeskin.com",
+    "section.skin": "Skin Analysis",
+    "question.answers": "How does KCODE use my skin analysis answers?",
+    "answer.answers": "Our tool uses your answers to suggest a routine with products the KCODE team has reviewed. If your skin is easily irritated, for example, the tool takes that into account when selecting products.\n\nWe ask about your main goal, your skin type and sensitivity, up to two other concerns and whether you remove makeup or sunscreen. The results guide your skincare choices and don’t provide a medical diagnosis.",
+    "question.saved": "Does clearing my browser data delete my results?",
+    "answer.saved": "Clearing KCODE site data removes the copy in this browser only. During your shopping session, your browser keeps your answers, suggested routine and any changes so you can come back to them.\n\nClearing that copy doesn’t automatically erase any records held by KCODE or the analysis provider. You can ask what’s on file, how long it’s kept and how to have it deleted.",
+    "action.saved": "Ask about my skin analysis data",
+    "question.automated": "Can I challenge an automated recommendation?",
+    "answer.automated": "Yes. Our tool suggests your routine automatically. You can object to that suggestion or any other decision made by processing your personal data automatically. If you object, a member of our team will take part in reviewing the decision.\n\nFor advice on which product goes first or how to use it, you can ask our team directly.",
+    "action.automated": "Object to an automated decision",
+    "section.orders": "Shopping & Support",
+    "question.account": "What do I need to create an account?",
+    "answer.account": "To sign up by email, enter your full name, email address and a password. We use your email to verify your account and help you regain access if needed.\n\nYour phone number and skin type are optional when you sign up. Knowing your skin type helps us tailor our suggestions to you.\n\nWith “Remember me” turned on, your browser saves what it needs to keep you signed in on this device.",
+    "question.delivery": "What details does the courier get?",
+    "answer.delivery": "We share the recipient’s name, phone number, address and relevant delivery instructions with the courier. For cash on delivery, we also share the amount to collect.\n\nWe use your order details to pack and track your delivery. Please include only the directions the courier needs in your delivery notes.",
+    "question.payment": "What information do you use for payments and refunds?",
+    "answer.payment": "Our payment provider processes card payments. To confirm a payment or track a refund, we check the order, payment method, transaction status and reference number, if available.\n\nFor a return or exchange, we review the product details, the reason for your request and proof of purchase if needed. Never send our team your card details or a verification code.",
+    "question.support": "What information does customer support use?",
+    "answer.support": "We use your email address, the topic you choose and your message to reply. Depending on the topic, you can select one or two products, choose a routine or add your order number.\n\nIf you contact us on WhatsApp, its privacy policy also applies to the chat. Please keep medical reports and copies of identity documents out of your message.",
+    "question.news": "Does placing an order sign me up for offers?",
+    "answer.news": "No. We only email you offers if you give us explicit written consent when you sign up.\n\nTo unsubscribe, email us from the address you used to sign up. We stop marketing emails as soon as we receive your request, free of charge. Unsubscribing won’t turn off order confirmations or delivery updates. To ask us to stop other electronic notifications, email us and tell us which ones.",
+    "action.news": "Stop marketing emails",
+    "section.handling": "How We Use & Protect Data",
+    "question.providers": "Who does KCODE share my data with?",
+    "answer.providers": "It depends on the service you use. Providers that host the store, run the skin analysis tool, process payments, deliver orders or help with email and support may receive the details needed for their work.\n\nFor instance, our newsletter provider needs your email address to send you the newsletter. We may also have to share specific information with a public authority when required by law.",
+    "question.abroad": "Can my data be transferred outside Oman?",
+    "answer.abroad": "Some services may involve processing your data outside Oman. Before a transfer, we assess the risks and check that the recipient provides at least the level of protection required in Oman.\n\nWe ask for your explicit consent before a transfer unless it fulfills an obligation under an international agreement Oman is party to, or the data has been anonymized so it can no longer be linked to you. You can ask which providers and countries are involved.",
+    "action.abroad": "Ask where my data is processed",
+    "question.cookies": "Does my browser save my recent searches?",
+    "answer.cookies": "We save recent searches on your device only if you turn this on. Measuring page speed is a separate choice. Both options are off by default. You can shop and use skin analysis with both off.\n\nEssential cookies and browser storage help you sign in, keep your cart, check out and remember your choices. You can change your preferences in this browser at any time.",
+    "question.retention": "When do you delete my data?",
+    "answer.retention": "We delete your data as soon as its purpose ends. We keep the records needed to meet a legal or court requirement or resolve an ongoing dispute between you and us or a provider processing your data.\n\nFor example, we may need to keep a purchase record after you close your account. You can ask what remains, why we’ve kept it and how to request deletion.",
+    "action.retention": "Request deletion of my data",
+    "question.children": "How do you handle children’s data?",
+    "answer.children": "We ask for a parent’s or legal guardian’s explicit consent before processing a child’s data, subject to the legal exception for the child’s best interests. We use only what’s necessary. Sharing a child’s data with anyone else requires explicit consent from the parent or legal guardian.\n\nParents and legal guardians can ask to access, update, correct or delete their child’s data. Please leave identity documents out of your first message.",
+    "section.rights": "Your Rights & Requests",
+    "question.options": "What are my data rights in Oman?",
+    "answer.options": "You can ask for a readable copy of your data, on paper or electronically, with information identifying other people removed. You can ask us to correct, update or delete your data, restrict access to it or transfer it to another organization. We carry out transfers when legally required.\n\nYou can withdraw consent, challenge any automated decision and have a person take part in the review. You also have the right to be told about a breach of your data and the steps taken, as required by law.",
+    "action.options": "Request a copy of my data",
+    "question.contact": "How do I make a privacy request and when will I get a decision?",
+    "answer.contact": "Email your request to hello@kcodeskin.com and tell us what you need. We may ask for limited information to verify your identity securely. Please leave personal documents out of your first message.\n\nThere’s no fee to withdraw consent or to ask us to correct, update, restrict access to, copy, transfer or delete your data. We decide on these requests within 45 days of receiving them. You can ask us to pause processing while we consider your request.\n\nIf we turn down all or part of a request, we’ll explain why within the same period. We stop marketing emails as soon as we receive your request.",
+    "action.contact": "Choose a request",
+    "question.complaint": "How do I file a data protection complaint in Oman?",
+    "answer.complaint": "You can complain directly to Oman’s Ministry of Transport, Communications and Information Technology within 30 days of knowing for certain that a violation occurred. You don’t need to wait for our reply. Our time to decide a request does not extend your deadline to complain.\n\nOn the Ministry’s website, choose the service for reporting violations of the Personal Data Protection Law and complete the complaint form.",
+    "action.complaint": "Ministry data protection services",
+    "footer.heading": "Have a question about your data?",
+    "footer.email": "Email hello@kcodeskin.com or choose a request and we’ll help you write it.",
+    "footer.action": "Draft a message",
+    "footer.top": "Back to top",
+    "dialog.label": "Privacy Requests",
+    "dialog.close": "Close",
+    "dialog.heading": "Draft Your Message",
+    "dialog.instructions": "Choose a request and copy the message into your email app. Fill in any text in brackets before you send it. This page doesn’t send emails.",
+    "dialog.choice": "What would you like to do?",
+    "dialog.address": "Copy address",
+    "dialog.message": "Copy message",
+    "dialog.caution": "Please don’t include photos of your ID, medical reports, payment details or verification codes.",
+    "dialog.back": "Back to policy",
+    "request.copy.title": "Get a copy of my data",
+    "request.copy.body": "Please send me a readable copy of my personal data [electronic or paper]. How can I verify my identity and receive the copy securely?",
+    "request.correct.title": "Correct or update my data",
+    "request.correct.body": "I’d like to correct or update my personal data. How can I tell you which details need changing and send you the correct information securely?",
+    "request.remove.title": "Delete my data",
+    "request.remove.body": "Please delete my personal data. If you need to keep any of it, please tell me why.",
+    "request.transfer.title": "Transfer my data",
+    "request.transfer.body": "I’d like to transfer my personal data to another organization. How can I share the recipient’s details with you securely and arrange the transfer?",
+    "request.block.title": "Restrict access to my data",
+    "request.block.body": "Please restrict access to my data and pause its use while you consider my request. Please let me know what I need to do next.",
+    "request.consent.title": "Withdraw my consent",
+    "request.consent.body": "I withdraw my consent for you to use my data for [describe the purpose here]. Please confirm when you’ve acted on my request.",
+    "request.person.title": "Challenge an automated decision",
+    "request.person.body": "I object to the automated decision concerning [briefly describe the decision]. Please involve a person in reviewing it and let me know the outcome.",
+    "request.marketing.title": "Stop marketing emails",
+    "request.marketing.body": "Please stop all marketing emails to this email address immediately.",
+    "request.ask.title": "Ask a privacy question",
+    "request.ask.body": "I have a question about how you use my personal data [add your question here]. Please forward my message to the data protection officer.",
+    "ui.collapse": "Collapse all",
+    "ui.expand": "Expand all",
+    "ui.caseSkin": "A question about my skin analysis data",
+    "ui.askSkin": "Which of my skin analysis answers and results do you keep? How long do you keep them, and how can I ask you to delete them?",
+    "ui.caseCountry": "Where is my data processed?",
+    "ui.askCountry": "Which providers receive my data and in which countries do they process it? If you transfer it outside Oman, please explain why and what safeguards apply.",
+    "ui.subject": "Privacy request · ",
+    "ui.hi": "Hello KCODE team,",
+    "ui.copy": "Copy",
+    "ui.copied": "Message copied. You can edit it in your email app.",
+    "ui.copiedEmail": "Email address copied.",
+    "ui.manual": "Select the message and copy it manually.",
+    "ui.manualEmail": "Select the email address and copy it manually.",
+    "action.routine": "Get help with my routine",
+    "question.consent": "When do you ask for my consent?",
+    "answer.consent": "Reading this policy does not give us your consent. Before we use your data, we explain in writing what we collect, where it comes from, how and why we use it, who processes or receives it, your rights and how to reach the data protection officer.\n\nWe ask for your explicit consent first and again if the purpose changes, unless a legal exception applies. Examples include meeting a legal obligation or carrying out a contract with you that states your data will be processed under Oman’s Personal Data Protection Law.\n\nYou can withdraw consent for a specific purpose at any time. This does not affect earlier processing.",
+    "action.consent": "Withdraw consent",
+    "action.cookiePolicy": "Cookie Policy",
+    "action.cookieSettings": "Manage cookies",
+    "question.security": "How do you protect my data and when will you tell me about a breach?",
+    "answer.security": "We limit access to people who need your information for their work. We check your identity before giving you access to personal records or changing them. Keep passwords and verification codes private.\n\nIf a breach of your data could cause serious harm or put you at high risk, we’ll notify you within 72 hours of becoming aware of it. We’ll explain what happened, which data was affected, what we’ve done and how you can protect yourself. We’ll also notify you if the Ministry directs us to."
+  },
+  "routes": {
+    "page": "/privacy-policy?lang=en",
+    "skin": "/privacy-policy?lang=en#skin",
+    "answers": "/privacy-policy?lang=en#answers",
+    "saved": "/privacy-policy?lang=en#saved",
+    "automated": "/privacy-policy?lang=en#automated",
+    "orders": "/privacy-policy?lang=en#orders",
+    "account": "/privacy-policy?lang=en#account",
+    "delivery": "/privacy-policy?lang=en#delivery",
+    "payment": "/privacy-policy?lang=en#payment",
+    "support": "/privacy-policy?lang=en#support",
+    "news": "/privacy-policy?lang=en#news",
+    "handling": "/privacy-policy?lang=en#handling",
+    "providers": "/privacy-policy?lang=en#providers",
+    "abroad": "/privacy-policy?lang=en#abroad",
+    "cookies": "/privacy-policy?lang=en#cookies",
+    "retention": "/privacy-policy?lang=en#retention",
+    "children": "/privacy-policy?lang=en#children",
+    "rights": "/privacy-policy?lang=en#rights",
+    "options": "/privacy-policy?lang=en#options",
+    "contact": "/privacy-policy?lang=en#contact",
+    "complaint": "/privacy-policy?lang=en#complaint",
+    "consent": "/privacy-policy?lang=en#consent",
+    "security": "/privacy-policy?lang=en#security"
+  },
+  "answerLinks": {
+    "saved": {
+      "data-choice": "ask",
+      "data-context": "analysis"
+    },
+    "automated": {
+      "data-choice": "person"
+    },
+    "news": {
+      "data-choice": "marketing"
+    },
+    "abroad": {
+      "data-choice": "ask",
+      "data-context": "place"
+    },
+    "retention": {
+      "data-choice": "remove"
+    },
+    "options": {
+      "data-choice": "copy"
+    },
+    "contact": {
+      "data-choice": "ask"
+    },
+    "complaint": {
+      "href": "https://www.mtcit.gov.om/sectors/governance/personal"
+    },
+    "consent": {
+      "data-choice": "consent"
+    },
+    "routine": {
+      "href": "/contact?lang=en&topic=routine#kcc-box"
+    },
+    "cookiePolicy": {
+      "href": "/cookie-policy?lang=en"
+    },
+    "cookieSettings": {
+      "href": "/cookie-policy?lang=en#cookie-settings"
+    }
+  },
+  "initiallyOpen": [
+    "answers",
+    "options"
+  ],
+  "meta": {
+    "title": "KCODE Privacy Policy in Oman | Skin Analysis & Your Rights",
+    "description": "Learn how KCODE uses your skin analysis answers and order details in Oman, who receives your data and how to request a copy, deletion or a human review."
+  }
+}

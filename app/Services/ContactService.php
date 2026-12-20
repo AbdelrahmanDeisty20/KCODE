@@ -11,11 +11,20 @@ class ContactService
      */
     public function createContact(array $data, ?int $userId = null): array
     {
-        if ($userId) {
-            $data['user_id'] = $userId;
-        }
+        $payload = [
+            'topic'           => $data['topic'] ?? 'other',
+            'title'           => $data['title'],
+            'message'         => $data['message'],
+            'phone'           => $data['phone'] ?? null,
+            'email'           => $data['email'],
+            'products_json'   => !empty($data['products']) && is_array($data['products']) ? array_values($data['products']) : null,
+            'routine_json'    => !empty($data['routine']) && is_array($data['routine']) ? $data['routine'] : null,
+            'order_reference' => $data['order_reference'] ?? ($data['order'] ?? null),
+            'user_id'         => $userId,
+            'status'          => 'pending',
+        ];
 
-        $contact = Contact::create($data);
+        $contact = Contact::create($payload);
 
         return [
             'status'  => true,

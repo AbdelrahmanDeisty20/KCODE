@@ -9,11 +9,25 @@ use App\Services\ActivityLogger;
 
 class CouponService
 {
+    public static function isCouponCodesEnabled(): bool
+    {
+        $enabled = Setting::get('coupon_codes_enabled', '1');
+
+        return $enabled !== '0' && $enabled !== false;
+    }
+
     /**
      * Apply and validate a coupon code against an order amount or active cart.
      */
     public function applyCoupon(string $code, float $orderAmount = 0, ?int $userId = null, ?string $sessionId = null): array
     {
+        if (!self::isCouponCodesEnabled()) {
+            return [
+                'status'  => false,
+                'message' => __('messages.coupons_disabled'),
+            ];
+        }
+
         $coupon = Coupon::where('code', strtoupper(trim($code)))->first();
 
         if (!$coupon) {
@@ -143,6 +157,13 @@ class CouponService
      */
     public function getGeneralCoupon(): array
     {
+        if (!self::isCouponCodesEnabled()) {
+            return [
+                'status'  => false,
+                'message' => __('messages.coupons_disabled'),
+            ];
+        }
+
         $coupon = Coupon::where('is_general', true)->where('is_active', true)->first();
 
         if (!$coupon) {

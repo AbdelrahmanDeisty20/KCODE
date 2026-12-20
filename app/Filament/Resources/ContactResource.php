@@ -57,6 +57,17 @@ class ContactResource extends Resource
             ->components([
                 Components\Section::make('تفاصيل رسالة التواصل')
                     ->schema([
+                        Forms\Components\Select::make('topic')
+                            ->label('الموضوع')
+                            ->options([
+                                'product' => 'المنتجات (Products)',
+                                'routine' => 'الروتينات (Skincare routines)',
+                                'order'   => 'الطلبات والتوصيل (Orders & delivery)',
+                                'return'  => 'الاستبدال والإرجاع (Returns & exchanges)',
+                                'other'   => 'أخرى (Something else)',
+                            ])
+                            ->default('other'),
+
                         Forms\Components\TextInput::make('title')
                             ->label('عنوان الرسالة')
                             ->required()
@@ -68,8 +79,11 @@ class ContactResource extends Resource
                             ->required(),
 
                         Forms\Components\TextInput::make('phone')
-                            ->label('رقم الهاتف')
-                            ->required(),
+                            ->label('رقم الهاتف (اختياري)'),
+
+                        Forms\Components\TextInput::make('order_reference')
+                            ->label('مرجع الطلب (إن وجد)')
+                            ->maxLength(100),
 
                         Forms\Components\Select::make('status')
                             ->label('حالة الرسالة')
@@ -86,6 +100,18 @@ class ContactResource extends Resource
                             ->required()
                             ->rows(5)
                             ->columnSpanFull(),
+
+                        Forms\Components\KeyValue::make('routine_json')
+                            ->label('بيانات الروتين المرفق')
+                            ->disabled()
+                            ->visible(fn ($record) => !empty($record?->routine_json)),
+
+                        Forms\Components\Textarea::make('products_summary')
+                            ->label('المنتجات المرفقة')
+                            ->disabled()
+                            ->formatStateUsing(fn ($record) => $record?->products_json ? json_encode($record->products_json, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT) : null)
+                            ->visible(fn ($record) => !empty($record?->products_json))
+                            ->columnSpanFull(),
                     ])->columns(2),
             ]);
     }
@@ -94,11 +120,21 @@ class ContactResource extends Resource
     {
         return $table
             ->columns([
+                Tables\Columns\TextColumn::make('topic')
+                    ->label('الموضوع')
+                    ->badge()
+                    ->sortable(),
+
                 Tables\Columns\TextColumn::make('title')
                     ->label('عنوان الرسالة')
                     ->searchable()
                     ->sortable()
                     ->weight('bold'),
+
+                Tables\Columns\TextColumn::make('order_reference')
+                    ->label('رقم الطلب')
+                    ->searchable()
+                    ->toggleable(),
 
                 Tables\Columns\TextColumn::make('email')
                     ->label('البريد الإلكتروني')

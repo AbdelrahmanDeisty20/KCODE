@@ -1,0 +1,45 @@
+{
+  "market": "OM",
+  "currency": "OMR",
+  "windowStartsAt": "delivery",
+  "windowAppliesTo": "request",
+  "changeOfMind": {
+    "days": 7,
+    "originalPackaging": true,
+    "unopened": true,
+    "unused": true,
+    "returnShippingPaidBy": "customer",
+    "confirmCostBeforeArranging": true,
+    "refundBasis": "full_amount_paid_for_product",
+    "replacement": "in_stock",
+    "difference": "collect_if_higher_refund_if_lower"
+  },
+  "faultOrNonconformity": {
+    "days": 15,
+    "proofOfPurchase": true,
+    "excludeFaultCausedByMisuse": true,
+    "customerExtraCostBaisa": 0,
+    "allowReportingAfterOpening": true,
+    "remedies": [
+      "replacement",
+      "return_for_refund"
+    ]
+  },
+  "contactTopic": {
+    "return": "return",
+    "change": "return",
+    "opened": "return",
+    "skin": "return",
+    "refund": "return",
+    "cancel": "order"
+  },
+  "pendingConfirmation": {
+    "changeOfMindReturnShippingBaisa": null,
+    "changeOfMindOriginalDeliveryRefund": null,
+    "changeOfMindReplacementShipping": null,
+    "codRefundMethod": null,
+    "refundProcessingTime": null,
+    "bankPostingTime": null
+  },
+  "note": "Reference for Oman. Null means undecided. Do not reuse the normal shipping fee. Confirm terms with the store and local counsel before release. Preserve any additional consumer rights."
+}

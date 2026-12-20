@@ -1,0 +1,736 @@
+{
+  "locale": "en",
+  "dir": "ltr",
+  "copy": {
+    "page.title": "Terms & Conditions",
+    "page.eyebrow": "KCODE in Oman",
+    "page.heading": "Terms & Conditions",
+    "page.accent": "& Conditions",
+    "page.intro": "Here’s what to expect when you shop with KCODE in Oman, from checking your order and paying for it to delivery, exchanges and returns.",
+    "company.label": "KCODE store operator",
+    "company.name": "KOR CODE COSMETICS TRADING L.L.C",
+    "page.correct": "Correct an order",
+    "page.print": "Print terms",
+    "index.heading": "On This Page",
+    "index.jump": "Jump to a section",
+    "index.label": "Terms and Conditions Sections",
+    "index.contact": "Contact Our Team",
+    "index.copy": "Copy email address",
+    "contact.email": "hello@kcodeskin.com",
+    "section.buy": "Orders & Payment",
+    "question.check": "What should I check before placing my order?",
+    "answer.check.1": "Check the name, size and quantity of each product, especially if you’re buying a full routine. Review the phone number, delivery address, date and delivery method. Check your payment method, fees and total. You can change your selections before placing your order.",
+    "question.prices": "What’s included in my order total?",
+    "answer.prices.1": "Prices are in Omani rials (OMR) and include any applicable taxes. Before you place your order, the summary shows the cost of the products, shipping, any other fees and the total you’ll pay.",
+    "answer.prices.2": "If a product’s price goes up after you place your order, you won’t pay the increase on that order.",
+    "question.payment": "How can I pay? Will I get an invoice in Arabic?",
+    "answer.payment.1": "You can pay by card online or in cash on delivery anywhere in Oman.",
+    "question.received": "Does an order number mean my order is confirmed?",
+    "answer.received.1": "An order number means we’ve received your order. It can appear before confirmation. When we confirm your order, we’ll give you an estimated delivery date. The delivery window starts at confirmation.",
+    "answer.received.2": "If you’ve been charged but haven’t received confirmation, contact us before paying again. Tell us the date, time and amount of the payment. Include your order number or payment reference if available. Never share card details or verification codes.",
+    "section.shipping": "Order Changes & Delivery",
+    "question.correct": "How do I correct an item, quantity or delivery address?",
+    "answer.correct.1": "You can correct an error before your order is shipped or handed over. Contact us right away under “Orders & delivery” or email hello@kcodeskin.com. Tell us what to change and include your order number if you have it.",
+    "answer.correct.2": "If your change affects the total, we’ll explain the difference and wait for your approval. If we made the mistake, we’ll contact you to put it right without charging more than the advertised product price.",
+    "answer.correct.3": "If your parcel is already in transit, we’ll check with the courier which changes can still be made to that shipment.",
+    "question.soldout": "What if an item in my routine sells out after I’ve paid?",
+    "answer.soldout.1": "If an item in your routine sells out after you pay but before we ship, we’ll contact you and offer three options.",
+    "answer.soldout.2.item.1": "Receive the available items and get back what you paid for the missing item.",
+    "answer.soldout.2.item.2": "Choose a replacement once we’ve explained any price difference and you’ve agreed to it. You pay the difference if it costs more. We refund the difference if it costs less.",
+    "answer.soldout.2.item.3": "Cancel the entire order for a full refund.",
+    "answer.soldout.3": "We’ll only send a substitute with your approval, even if it’s from the same brand.",
+    "question.cancel": "Can I cancel my order?",
+    "answer.cancel.1": "It depends on your order status. Contact us as soon as possible to request a cancellation. Include your order number if you have it. We’ll check the status and let you know what’s possible.",
+    "answer.cancel.2": "If the order has shipped, you can request a return under our returns policy. If an item in a routine you’ve paid for sells out before dispatch, you can cancel the entire order for a full refund.",
+    "question.delivery": "How long does delivery take and what does shipping cost in Oman?",
+    "answer.delivery.1": "We deliver across Oman 24–48 hours after we confirm your order.",
+    "answer.delivery.2": "Shipping is free when your items total OMR 25 or more. Below OMR 25, shipping costs OMR 1.850 anywhere in Oman. The threshold is based on the items alone, before shipping.",
+    "answer.delivery.3": "If your order hasn’t arrived 48 hours after confirmation, contact us with the confirmation date and your order number if available. We’ll follow up with the courier.",
+    "section.returns": "Returns & Exchanges",
+    "question.mind": "Can I return a product if I change my mind?",
+    "answer.mind.1": "Yes. You have 7 days from delivery to request an exchange or a return. Keep the product unopened, unused and in its original packaging. You can open the shipping box.",
+    "answer.mind.2": "Choose a full refund for the item or another product we have in stock. If the replacement costs more, you pay the difference. If it costs less, we refund the difference.",
+    "answer.mind.3": "If you change your mind, you pay for return shipping. We’ll confirm the cost before arranging the return. Wait for our email with instructions before sending the item back.",
+    "question.fault": "What if my item is faulty, damaged or different from what I ordered?",
+    "answer.fault.1": "Within 15 days of delivery, you can request a replacement or a return for a refund at no extra cost. This also covers an item that doesn’t match its description or specifications, or isn’t fit for the agreed purpose.",
+    "answer.fault.2": "Tell us the product name and what you noticed. We’ll need proof of purchase from KCODE. The fault must not have been caused by misuse.",
+    "section.care": "Skincare & Shopping with Us",
+    "question.quiz": "How is a KCODE review different from skin analysis?",
+    "answer.quiz.1": "A KCODE review is our team’s explanation of a product’s formula, benefits and how to use it. Our skin analysis tool uses your answers to suggest a routine automatically from products our team has reviewed.",
+    "answer.quiz.2": "For help using your products, ask our team. You can object to the recommendation or any other decision based on automated processing of your personal data. If you object, a person will take part in reviewing the decision.",
+    "question.account": "How can I keep my account secure?",
+    "answer.account.1": "Use accurate details that are yours or that you have permission to use. Keep your password and verification codes private. If you see an unfamiliar sign-in or an order you didn’t place, change your password and contact us immediately.",
+    "question.content": "Can I share content and write a product review?",
+    "answer.content.1": "You can share links to our products and routines. KCODE or the respective rights holders own the text, images, logos and designs. Ask the rights holder for permission before using this content commercially, unless the law allows that use.",
+    "answer.content.2": "When you write a review, describe your own experience. Leave out personal information and anything abusive or that infringes someone else’s rights. Customer reviews reflect individual experiences. Our team’s assessments are labeled “KCODE review.”",
+    "section.rights": "Privacy & Your Rights",
+    "question.data": "How do you use my data to fulfill my order?",
+    "answer.data.1": "We process the personal data needed to fulfill your order under Oman’s Personal Data Protection Law and its Executive Regulation. We use your order and contact details to prepare and follow up on your order. We give the courier the recipient details needed for delivery and the amount to collect for cash orders.",
+    "answer.data.2": "Our privacy policy explains who receives your data and how to exercise your rights. You can choose whether to save recent searches and whether to allow page speed measurement. Both settings are off by default.",
+    "question.news": "Does buying something sign me up for offers? How do I stop notifications?",
+    "answer.news.1": "No. We only email offers with your explicit written consent. To unsubscribe, email us from the address you used to sign up. We stop marketing emails as soon as we receive your request, free of charge.",
+    "answer.news.2": "Unsubscribing won’t turn off order confirmations or delivery updates. To ask us to stop other electronic notifications, tell us which ones and how you receive them.",
+    "question.complaint": "How do I make a complaint about a KCODE order in Oman?",
+    "answer.complaint.1": "Email hello@kcodeskin.com or use our contact form. Tell us what happened and how you’d like us to resolve it. Include your order number if you have it. We’ll acknowledge your complaint, review it with the relevant team and let you know the outcome and next steps.",
+    "answer.complaint.2": "You can also file a complaint with Oman’s Consumer Protection Authority through its official service. Keep your proof of purchase and any correspondence that supports your complaint.",
+    "question.law": "Which version of the terms applies to my order?",
+    "answer.law.1": "The terms you accepted when you placed your order apply to that order. We publish updates here for future orders. You can print a copy for your records.",
+    "answer.law.2": "Omani law governs these terms and orders delivered in Oman. You keep all your rights under Oman’s Consumer Protection Law and other applicable laws, including the right to take your case to the appropriate courts.",
+    "footer.heading": "Questions about your order or these terms?",
+    "footer.email": "Email hello@kcodeskin.com or choose a topic and we’ll help you draft your message.",
+    "footer.action": "Draft a message",
+    "footer.top": "Back to top",
+    "dialog.label": "Contact KCODE",
+    "dialog.close": "Close",
+    "dialog.heading": "Draft Your Message",
+    "dialog.instructions": "Copy the message into your email app, fill in the brackets and send it. Copying alone won’t send a message or change your order.",
+    "dialog.choice": "What’s your message about?",
+    "dialog.address": "Copy address",
+    "dialog.message": "Copy message",
+    "dialog.caution": "Don’t include photos of your ID, medical reports, card details or verification codes.",
+    "dialog.back": "Back to terms",
+    "related.label": "Help Center",
+    "related.close": "Close",
+    "related.back": "Back to terms",
+    "request.correct.title": "Correct an order",
+    "request.correct.body": "I’d like to correct an error in my order.\nOrder number, if available […]\nIncorrect details […]\nCorrect details […]\nPlease confirm whether this is possible and explain any change to the total before going ahead.",
+    "request.cancel.title": "Request a cancellation",
+    "request.cancel.body": "I’d like to cancel my order.\nOrder number, if available […]\nPlease let me know the status of my order and what I can do next.",
+    "request.payment.title": "Ask about a payment",
+    "request.payment.body": "I’ve been charged but haven’t received an order confirmation. Could you check my payment?\nPayment date and time […]\nAmount in OMR […]\nOrder number or payment reference, if available […]",
+    "request.delay.title": "Ask about a delivery",
+    "request.delay.body": "Please check my delivery and let me know when to expect it.\nOrder number, if available […]\nOrder confirmation date […]",
+    "request.return.title": "Request a return or exchange",
+    "request.return.body": "I’d like to return or exchange a product.\nOrder number, if available […]\nProduct name and delivery date […]\nReason […]\nMy preferred option […]",
+    "request.issue.title": "Report a product issue",
+    "request.issue.body": "I’d like to report a problem with an item.\nOrder number, if available […]\nProduct and delivery date […]\nWhat I noticed […]\nI’d prefer [a replacement / a return for a refund].\nPlease tell me how to provide proof of purchase.",
+    "request.refund.title": "Ask about a refund",
+    "request.refund.body": "Please check my refund status and tell me how and when to expect it.\nOrder number, if available […]\nPayment method [card / cash on delivery]",
+    "request.review.title": "Object to an automated decision",
+    "request.review.body": "I object to an automated decision about me [briefly describe the recommendation or decision]. Please involve a person in reviewing it and let me know the outcome.",
+    "request.stop.title": "Stop marketing emails",
+    "request.stop.body": "Please stop sending marketing emails to the address I’m writing from.",
+    "request.notifications.title": "Stop other notifications",
+    "request.notifications.body": "I’d like to stop receiving these notifications […]\nI receive them through […]",
+    "request.complaint.title": "Make a complaint",
+    "request.complaint.body": "I’d like to make a complaint about […]\nOrder number, if available […]\nWhat happened […]\nHow I’d like this resolved […]\nPlease confirm you’ve received my complaint and let me know what happens next.",
+    "request.question.title": "Ask about the terms",
+    "request.question.body": "I have a question about KCODE’s terms and conditions. I’d like to know […]",
+    "ui.collapse": "Collapse all",
+    "ui.expand": "Expand all",
+    "ui.hi": "Hello KCODE team,",
+    "ui.copy": "Copy",
+    "ui.copied": "Message copied. You can edit it in your email app.",
+    "ui.copiedEmail": "Email address copied.",
+    "ui.manual": "Select the message and copy it manually.",
+    "ui.manualEmail": "Select the email address and copy it manually.",
+    "panel.shipping.title": "Shipping & Delivery",
+    "panel.shipping.1.question": "Help with Your Order",
+    "panel.shipping.1.answer": "To track your order, sign in to the account you used at checkout. If you ordered as a guest or can’t see your order, contact us and include your order number if you have it.",
+    "panel.shipping.2.question": "What if my order hasn’t arrived after 48 hours?",
+    "panel.shipping.2.answer": "You may see an order number before we confirm your order. If it’s been 48 hours since confirmation, send us the confirmation date and your order number if you have it. We’ll check on your delivery.",
+    "panel.shipping.3.question": "What if I received a damaged or incorrect item?",
+    "panel.shipping.3.answer": "Tell us which item arrived and describe the damage or how it differs from what you ordered. Include your order number if you have it and keep your proof of purchase from KCODE.",
+    "panel.suitability.title": "After Trying a Product",
+    "panel.suitability.1.question": "Can I return a product I tried if it doesn’t suit my skin?",
+    "panel.suitability.1.answer": "Our change-of-mind policy only covers unopened, unused products. If you think the product may be faulty, tell us what you noticed so we can look into it.",
+    "panel.suitability.2.question": "What if I find a fault after opening the product?",
+    "panel.suitability.2.answer": "You can still report a fault after opening the product. Tell us the product name and what you noticed. Keep your proof of purchase from KCODE. If you discover a fault more than 15 days after delivery, contact us. We’ll review your case in line with your consumer rights.",
+    "panel.returning.title": "Returns & Exchanges",
+    "panel.returning.1.question": "Can I still return an item if I opened the shipping box?",
+    "panel.returning.1.answer": "Yes. If you’ve changed your mind, the product itself must still be unopened, unused and in its original packaging. Make your request within 7 days of delivery.",
+    "panel.returning.2.question": "Can I return a product I tried if it doesn’t suit my skin?",
+    "panel.returning.2.answer": "Our change-of-mind policy only covers unopened, unused products. If you think the product may be faulty, tell us what you noticed so we can look into it.",
+    "panel.returning.3.question": "What if I find a fault after opening the product?",
+    "panel.returning.3.answer": "You can still report a fault after opening the product. Tell us the product name and what you noticed. Keep your proof of purchase from KCODE. If you discover a fault more than 15 days after delivery, contact us. We’ll review your case in line with your consumer rights.",
+    "panel.returning.4.question": "When will I get my refund and how can I check on it?",
+    "panel.returning.4.answer": "The 7-day and 15-day limits apply to making a request. Refund timing is separate. Tell us how you paid and include your order number if you have it. We’ll check the status and let you know how and when to expect your refund. Never share your card details or verification code.",
+    "panel.data.title": "From Our Privacy Policy",
+    "panel.data.1.question": "What details does the courier get?",
+    "panel.data.1.answer": "We share the recipient’s name, phone number, address and relevant delivery instructions with the courier. For cash on delivery, we also share the amount to collect.\n\nWe use your order details to pack and track your delivery. Please include only the directions the courier needs in your delivery notes.",
+    "panel.data.2.question": "What information do you use for payments and refunds?",
+    "panel.data.2.answer": "Our payment provider processes card payments. To confirm a payment or track a refund, we check the order, payment method, transaction status and reference number, if available.\n\nFor a return or exchange, we review the product details, the reason for your request and proof of purchase if needed. Never send our team your card details or a verification code.",
+    "panel.data.3.question": "Can I challenge an automated recommendation?",
+    "panel.data.3.answer": "Yes. Our tool suggests your routine automatically. You can object to that suggestion or any other decision made by processing your personal data automatically. If you object, a member of our team will take part in reviewing the decision.\n\nFor advice on which product goes first or how to use it, you can ask our team directly.",
+    "panel.data.4.question": "What are my data rights in Oman?",
+    "panel.data.4.answer": "You can ask for a readable copy of your data, on paper or electronically, with information identifying other people removed. You can ask us to correct, update or delete your data, restrict access to it or transfer it to another organization. We carry out transfers when legally required.\n\nYou can withdraw consent, challenge any automated decision and have a person take part in the review. You also have the right to be told about a breach of your data and the steps taken, as required by law.",
+    "panel.cookies.title": "Cookies",
+    "panel.cookies.1.question": "What do the two optional settings do?",
+    "panel.cookies.1.answer": "Save recent searches lets you return to a search in this browser without having to type it again.\n\nMeasure page speed helps us spot pages that take longer to load so we can improve them.\n\nYou can choose the settings separately. Each stays off until you turn it on.",
+    "question.seller": "Where can I find the seller’s details in Oman?",
+    "answer.seller.1": "You can see the seller’s details before you place your order. Your invoice includes the seller’s name and commercial registration number. Keep it in case you need to follow up on your order or make a complaint.",
+    "answer.payment.2": "You’ll receive an invoice in Arabic even if you shop in English. It lists your items, quantities, prices, any applicable taxes, fees and the total.",
+    "answer.fault.3": "You can report a fault even after opening the product. If you discover it more than 15 days after delivery, contact us so we can review your case in line with your legal rights.",
+    "question.refund": "Will I get my refund within the return window?",
+    "answer.refund.1": "From the day you receive your order, you have 7 days to request a return if you change your mind, or 15 days if an item is faulty or doesn’t match your order. These deadlines apply to your request. Your refund may arrive later.",
+    "answer.refund.2": "To check a refund, tell us how you paid and include your order number if you have it. We’ll check the status and explain how and when to expect your money. Never share card details or verification codes.",
+    "answer.quiz.3": "The recommendation helps you choose skincare products and doesn’t provide a medical diagnosis. Results vary. Follow the directions and warnings on the packaging.",
+    "action.seller.1": "How to make a complaint",
+    "action.prices.1": "Shipping costs in Oman",
+    "action.received.1": "Draft a payment inquiry",
+    "action.received.2": "Delivery times",
+    "action.correct.1": "Contact us about an order",
+    "action.correct.2": "Draft a correction",
+    "action.correct.3": "Can I cancel?",
+    "action.soldout.1": "Contact us about an order",
+    "action.cancel.1": "Draft a cancellation request",
+    "action.cancel.2": "Return conditions",
+    "action.cancel.3": "If an item sells out",
+    "action.delivery.1": "Delivery and Tracking",
+    "action.delivery.2": "Draft a delivery inquiry",
+    "action.mind.1": "Draft a return or exchange request",
+    "action.mind.2": "Returns and Exchanges",
+    "action.fault.1": "Draft a product issue report",
+    "action.fault.2": "Contact us about a return",
+    "action.refund.1": "Draft a refund inquiry",
+    "action.quiz.1": "Ask about your routine",
+    "action.quiz.2": "Object to an automated decision",
+    "action.quiz.3": "What if it doesn’t suit my skin?",
+    "action.account.1": "Contact Us",
+    "action.data.1": "Privacy Policy Highlights",
+    "action.data.2": "Cookie Policy",
+    "action.data.3": "Manage cookies",
+    "action.news.1": "Unsubscribe from offers",
+    "action.news.2": "Stop other notifications",
+    "action.complaint.1": "Draft a complaint",
+    "action.complaint.2": "Contact Us",
+    "action.complaint.3": "File a complaint on Gov.om",
+    "panel.data.5.question": "How do I make a privacy request and when will I get a decision?",
+    "panel.data.5.answer": "Email your request to hello@kcodeskin.com and tell us what you need. We may ask for limited information to verify your identity securely. Please leave personal documents out of your first message.\n\nThere’s no fee to withdraw consent or to ask us to correct, update, restrict access to, copy, transfer or delete your data. We decide on these requests within 45 days of receiving them. You can ask us to pause processing while we consider your request.\n\nIf we turn down all or part of a request, we’ll explain why within the same period. We stop marketing emails as soon as we receive your request.",
+    "panel.cookies.2.question": "What if I choose “Essentials only”?",
+    "panel.cookies.2.answer": "You can still search for products, sign in, add items to your cart and check out. We remember your choice so you don’t have to make it on every page.\n\nWe won’t add new searches to your search history or measure how quickly pages load.",
+    "answer.soldout.4": "If your order qualified for free shipping and an item sells out before dispatch, we’ll still ship the available items for free, even if their total falls below OMR 25.",
+    "answer.delivery.4": "If your order qualified for free shipping and an item sells out before dispatch, we’ll still ship the available items for free, even if their total falls below OMR 25.",
+    "panel.shipping.4.question": "What if an item sells out and my total drops?",
+    "panel.shipping.4.answer": "If your order qualified for free shipping and an item sells out before dispatch, we’ll still ship the available items for free, even if their total falls below OMR 25."
+  },
+  "sections": [
+    {
+      "id": "buy",
+      "titleKey": "section.buy",
+      "questions": [
+        {
+          "id": "check",
+          "titleKey": "question.check",
+          "blocks": [
+            {
+              "element": "p",
+              "textKey": "answer.check.1"
+            }
+          ]
+        },
+        {
+          "id": "seller",
+          "titleKey": "question.seller",
+          "blocks": [
+            {
+              "element": "p",
+              "textKey": "answer.seller.1"
+            }
+          ]
+        },
+        {
+          "id": "prices",
+          "titleKey": "question.prices",
+          "blocks": [
+            {
+              "element": "p",
+              "textKey": "answer.prices.1"
+            },
+            {
+              "element": "p",
+              "textKey": "answer.prices.2"
+            }
+          ]
+        },
+        {
+          "id": "payment",
+          "titleKey": "question.payment",
+          "blocks": [
+            {
+              "element": "p",
+              "textKey": "answer.payment.1"
+            },
+            {
+              "element": "p",
+              "textKey": "answer.payment.2"
+            }
+          ]
+        },
+        {
+          "id": "received",
+          "titleKey": "question.received",
+          "blocks": [
+            {
+              "element": "p",
+              "textKey": "answer.received.1"
+            },
+            {
+              "element": "p",
+              "textKey": "answer.received.2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shipping",
+      "titleKey": "section.shipping",
+      "questions": [
+        {
+          "id": "correct",
+          "titleKey": "question.correct",
+          "blocks": [
+            {
+              "element": "p",
+              "textKey": "answer.correct.1"
+            },
+            {
+              "element": "p",
+              "textKey": "answer.correct.2"
+            },
+            {
+              "element": "p",
+              "textKey": "answer.correct.3"
+            }
+          ]
+        },
+        {
+          "id": "soldout",
+          "titleKey": "question.soldout",
+          "blocks": [
+            {
+              "element": "p",
+              "textKey": "answer.soldout.1"
+            },
+            {
+              "element": "ul",
+              "itemKeys": [
+                "answer.soldout.2.item.1",
+                "answer.soldout.2.item.2",
+                "answer.soldout.2.item.3"
+              ]
+            },
+            {
+              "element": "p",
+              "textKey": "answer.soldout.3"
+            },
+            {
+              "element": "p",
+              "textKey": "answer.soldout.4"
+            }
+          ]
+        },
+        {
+          "id": "cancel",
+          "titleKey": "question.cancel",
+          "blocks": [
+            {
+              "element": "p",
+              "textKey": "answer.cancel.1"
+            },
+            {
+              "element": "p",
+              "textKey": "answer.cancel.2"
+            }
+          ]
+        },
+        {
+          "id": "delivery",
+          "titleKey": "question.delivery",
+          "blocks": [
+            {
+              "element": "p",
+              "textKey": "answer.delivery.1"
+            },
+            {
+              "element": "p",
+              "textKey": "answer.delivery.2"
+            },
+            {
+              "element": "p",
+              "textKey": "answer.delivery.3"
+            },
+            {
+              "element": "p",
+              "textKey": "answer.delivery.4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "returns",
+      "titleKey": "section.returns",
+      "questions": [
+        {
+          "id": "mind",
+          "titleKey": "question.mind",
+          "blocks": [
+            {
+              "element": "p",
+              "textKey": "answer.mind.1"
+            },
+            {
+              "element": "p",
+              "textKey": "answer.mind.2"
+            },
+            {
+              "element": "p",
+              "textKey": "answer.mind.3"
+            }
+          ]
+        },
+        {
+          "id": "fault",
+          "titleKey": "question.fault",
+          "blocks": [
+            {
+              "element": "p",
+              "textKey": "answer.fault.1"
+            },
+            {
+              "element": "p",
+              "textKey": "answer.fault.2"
+            },
+            {
+              "element": "p",
+              "textKey": "answer.fault.3"
+            }
+          ]
+        },
+        {
+          "id": "refund",
+          "titleKey": "question.refund",
+          "blocks": [
+            {
+              "element": "p",
+              "textKey": "answer.refund.1"
+            },
+            {
+              "element": "p",
+              "textKey": "answer.refund.2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "care",
+      "titleKey": "section.care",
+      "questions": [
+        {
+          "id": "quiz",
+          "titleKey": "question.quiz",
+          "blocks": [
+            {
+              "element": "p",
+              "textKey": "answer.quiz.1"
+            },
+            {
+              "element": "p",
+              "textKey": "answer.quiz.2"
+            },
+            {
+              "element": "p",
+              "textKey": "answer.quiz.3"
+            }
+          ]
+        },
+        {
+          "id": "account",
+          "titleKey": "question.account",
+          "blocks": [
+            {
+              "element": "p",
+              "textKey": "answer.account.1"
+            }
+          ]
+        },
+        {
+          "id": "content",
+          "titleKey": "question.content",
+          "blocks": [
+            {
+              "element": "p",
+              "textKey": "answer.content.1"
+            },
+            {
+              "element": "p",
+              "textKey": "answer.content.2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rights",
+      "titleKey": "section.rights",
+      "questions": [
+        {
+          "id": "data",
+          "titleKey": "question.data",
+          "blocks": [
+            {
+              "element": "p",
+              "textKey": "answer.data.1"
+            },
+            {
+              "element": "p",
+              "textKey": "answer.data.2"
+            }
+          ]
+        },
+        {
+          "id": "news",
+          "titleKey": "question.news",
+          "blocks": [
+            {
+              "element": "p",
+              "textKey": "answer.news.1"
+            },
+            {
+              "element": "p",
+              "textKey": "answer.news.2"
+            }
+          ]
+        },
+        {
+          "id": "complaint",
+          "titleKey": "question.complaint",
+          "blocks": [
+            {
+              "element": "p",
+              "textKey": "answer.complaint.1"
+            },
+            {
+              "element": "p",
+              "textKey": "answer.complaint.2"
+            }
+          ]
+        },
+        {
+          "id": "law",
+          "titleKey": "question.law",
+          "blocks": [
+            {
+              "element": "p",
+              "textKey": "answer.law.1"
+            },
+            {
+              "element": "p",
+              "textKey": "answer.law.2"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "routes": {
+    "page": "/terms?lang=en",
+    "buy": "/terms?lang=en#buy",
+    "check": "/terms?lang=en#check",
+    "prices": "/terms?lang=en#prices",
+    "payment": "/terms?lang=en#payment",
+    "received": "/terms?lang=en#received",
+    "shipping": "/terms?lang=en#shipping",
+    "correct": "/terms?lang=en#correct",
+    "soldout": "/terms?lang=en#soldout",
+    "cancel": "/terms?lang=en#cancel",
+    "delivery": "/terms?lang=en#delivery",
+    "returns": "/terms?lang=en#returns",
+    "mind": "/terms?lang=en#mind",
+    "fault": "/terms?lang=en#fault",
+    "care": "/terms?lang=en#care",
+    "quiz": "/terms?lang=en#quiz",
+    "account": "/terms?lang=en#account",
+    "content": "/terms?lang=en#content",
+    "rights": "/terms?lang=en#rights",
+    "data": "/terms?lang=en#data",
+    "news": "/terms?lang=en#news",
+    "complaint": "/terms?lang=en#complaint",
+    "law": "/terms?lang=en#law",
+    "seller": "/terms?lang=en#seller",
+    "refund": "/terms?lang=en#refund"
+  },
+  "answerLinks": {
+    "check": [],
+    "prices": [
+      {
+        "textKey": "action.prices.1",
+        "href": "#delivery"
+      }
+    ],
+    "payment": [],
+    "received": [
+      {
+        "textKey": "action.received.1",
+        "data-choice": "payment"
+      },
+      {
+        "textKey": "action.received.2",
+        "href": "#delivery"
+      }
+    ],
+    "correct": [
+      {
+        "textKey": "action.correct.1",
+        "href": "/contact?lang=en&topic=order#kcc-box"
+      },
+      {
+        "textKey": "action.correct.2",
+        "data-choice": "correct"
+      },
+      {
+        "textKey": "action.correct.3",
+        "href": "#cancel"
+      }
+    ],
+    "soldout": [
+      {
+        "textKey": "action.soldout.1",
+        "href": "/contact?lang=en&topic=order#kcc-box"
+      }
+    ],
+    "cancel": [
+      {
+        "textKey": "action.cancel.1",
+        "data-choice": "cancel"
+      },
+      {
+        "textKey": "action.cancel.2",
+        "href": "#mind"
+      },
+      {
+        "textKey": "action.cancel.3",
+        "href": "#soldout"
+      }
+    ],
+    "delivery": [
+      {
+        "textKey": "action.delivery.1",
+        "data-more": "shipping",
+        "href": "/shipping-policy?lang=en#tracking"
+      },
+      {
+        "textKey": "action.delivery.2",
+        "data-choice": "delay"
+      }
+    ],
+    "mind": [
+      {
+        "textKey": "action.mind.1",
+        "data-choice": "return"
+      },
+      {
+        "textKey": "action.mind.2",
+        "data-more": "returning",
+        "href": "/return-policy?lang=en#steps"
+      }
+    ],
+    "fault": [
+      {
+        "textKey": "action.fault.1",
+        "data-choice": "issue"
+      },
+      {
+        "textKey": "action.fault.2",
+        "href": "/contact?lang=en&topic=return#kcc-box"
+      }
+    ],
+    "quiz": [
+      {
+        "textKey": "action.quiz.1",
+        "href": "/contact?lang=en&topic=routine#kcc-box"
+      },
+      {
+        "textKey": "action.quiz.2",
+        "data-choice": "review"
+      },
+      {
+        "textKey": "action.quiz.3",
+        "data-more": "suitability",
+        "href": "/return-policy?lang=en#skin"
+      }
+    ],
+    "account": [
+      {
+        "textKey": "action.account.1",
+        "href": "/contact?lang=en&topic=other#kcc-box"
+      }
+    ],
+    "content": [],
+    "data": [
+      {
+        "textKey": "action.data.1",
+        "data-more": "data",
+        "href": "/privacy-policy?lang=en#orders"
+      },
+      {
+        "textKey": "action.data.2",
+        "data-more": "cookies",
+        "href": "/cookie-policy?lang=en"
+      },
+      {
+        "textKey": "action.data.3",
+        "href": "/cookie-policy?lang=en#cookie-settings"
+      }
+    ],
+    "news": [
+      {
+        "textKey": "action.news.1",
+        "data-choice": "stop"
+      },
+      {
+        "textKey": "action.news.2",
+        "data-choice": "notifications"
+      }
+    ],
+    "complaint": [
+      {
+        "textKey": "action.complaint.1",
+        "data-choice": "complaint"
+      },
+      {
+        "textKey": "action.complaint.2",
+        "href": "/contact?lang=en&topic=other#kcc-box"
+      },
+      {
+        "textKey": "action.complaint.3",
+        "href": "https://gov.om/en/w/submit-a-complaint-related-to-services-and-products"
+      }
+    ],
+    "law": [],
+    "seller": [
+      {
+        "textKey": "action.seller.1",
+        "href": "#complaint"
+      }
+    ],
+    "refund": [
+      {
+        "textKey": "action.refund.1",
+        "data-choice": "refund"
+      }
+    ]
+  },
+  "pageActions": {
+    "correct": "#correct",
+    "print": "window.print",
+    "helpDraft": "question"
+  },
+  "initiallyOpen": [
+    "check"
+  ],
+  "relatedRoutes": {
+    "shipping": "/shipping-policy?lang=en",
+    "returning": "/return-policy?lang=en",
+    "suitability": "/return-policy?lang=en#skin",
+    "data": "/privacy-policy?lang=en",
+    "cookies": "/cookie-policy?lang=en"
+  },
+  "meta": {
+    "title": "KCODE Oman | Terms & Conditions for Orders and Delivery",
+    "description": "Read KCODE’s terms for orders in Oman. Find out how to pay, correct an order, request a cancellation or get a refund if an item in your routine sells out."
+  }
+}

@@ -1,0 +1,657 @@
+{
+  "locale": "ar",
+  "dir": "rtl",
+  "copy": {
+    "page.title": "سياسة ملفات الارتباط",
+    "page.eyebrow": "معلومات المتجر",
+    "page.heading": "سياسة ملفات الارتباط",
+    "page.accent": "ملفات الارتباط",
+    "page.intro": "يمكنك التسوّق وتحليل بشرتك بالملفات الضرورية فقط. أمّا حفظ عمليات بحثك الأخيرة وقياس سرعة تحميل الصفحات، فيمكنك تفعيل كلٍّ منهما على حدة.",
+    "page.status": "الملفات الضرورية فقط مفعّلة حاليًا.",
+    "page.manage": "إدارة اختياراتي",
+    "page.routine": "أين يُحفظ روتيني؟",
+    "index.heading": "في هذه الصفحة",
+    "index.jump": "انتقل إلى قسم",
+    "index.label": "أقسام سياسة ملفات الارتباط",
+    "index.contact": "للتواصل بشأن بياناتك",
+    "index.copy": "نسخ عنوان البريد الإلكتروني",
+    "contact.email": "hello@kcodeskin.com",
+    "section.basics": "ما يحفظه المتصفّح",
+    "action.necessary.1": "إدارة اختياراتي",
+    "section.routine": "تحليل بشرتك وروتينك",
+    "action.skin.1": "كيف نستخدم إجاباتك؟",
+    "action.erase.1": "ما الذي يبقى بعد مسح البيانات؟",
+    "section.choices": "اختياراتك وموافقتك",
+    "action.optional.1": "إدارة اختياراتي",
+    "action.change.1": "إدارة اختياراتي",
+    "section.control": "إدارة بيانات الموقع",
+    "action.browser.1": "Safari · iPhone",
+    "action.browser.1.sr": "(يفتح في علامة تبويب جديدة)",
+    "action.browser.2": "Chrome",
+    "action.browser.2.sr": "(يفتح في علامة تبويب جديدة)",
+    "action.browser.3": "Firefox · EN",
+    "action.browser.3.sr": "(يفتح في علامة تبويب جديدة)",
+    "action.who.1": "من يتلقّى بياناتي؟",
+    "footer.heading": "لديك سؤال عن بياناتك؟",
+    "footer.email": "راسلنا عبر hello@kcodeskin.com أو اطّلع على حقوقك وطرق التواصل معنا.",
+    "footer.action": "سياسة الخصوصية",
+    "footer.top": "العودة إلى الأعلى",
+    "footer.manage": "إدارة اختياراتي",
+    "footer.policy": "سياسة ملفات الارتباط",
+    "footer.privacy": "سياسة الخصوصية",
+    "banner.heading": "اختياراتك لملفات الارتباط",
+    "banner.body": "نستخدم ملفات ضرورية للسلّة وإتمام الطلب. بإذنك، يمكننا حفظ عمليات بحثك الأخيرة على جهازك وقياس سرعة الصفحات. لكلّ خيار إعداد مستقلّ.",
+    "banner.close": "إغلاق دون قبول الملفات الاختيارية",
+    "banner.policy": "سياسة ملفات الارتباط",
+    "banner.privacy": "من يستخدم بياناتي؟",
+    "banner.accept": "قبول الكل",
+    "banner.essential": "الضرورية فقط",
+    "banner.customize": "تخصيص اختياراتي",
+    "preferences.eyebrow": "ملفات الارتباط",
+    "preferences.close": "إغلاق دون حفظ",
+    "preferences.heading": "إدارة اختياراتي",
+    "preferences.intro": "اختر ما تسمح به في هذا المتصفّح. يمكنك تغيير قرارك في أيّ وقت.",
+    "preferences.essential.title": "وظائف المتجر الضرورية",
+    "preferences.essential.body": "لتسجيل الدخول وحفظ السلّة وإتمام طلبك وتذكّر اختياراتك.",
+    "preferences.essential.state": "مفعّلة دائمًا",
+    "preferences.history.title": "حفظ عمليات البحث الأخيرة",
+    "preferences.history.body": "لتجد ما بحثت عنه على هذا الجهاز دون كتابة اسمه مجدّدًا.",
+    "preferences.speed.title": "قياس سرعة تحميل الصفحات",
+    "preferences.speed.body": "لنحدّد الصفحات البطيئة ونحسّن سرعة تحميلها.",
+    "preferences.privacy": "من يستخدم بياناتي؟",
+    "preferences.save": "حفظ اختياراتي",
+    "preferences.only": "الضرورية فقط",
+    "privacy.eyebrow": "معلومات المتجر",
+    "privacy.close": "إغلاق",
+    "privacy.heading": "سياسة الخصوصية",
+    "privacy.operator": "تدير متجر KCODE شركة KOR CODE COSMETICS TRADING L.L.C.",
+    "privacy.operatorName": "KOR CODE COSMETICS TRADING L.L.C",
+    "privacy.contact": "للاستفسار عن بياناتك أو طلب حذفها، راسلنا عبر hello@kcodeskin.com.",
+    "privacy.back": "العودة",
+    "ui.expand": "فتح الكل",
+    "ui.collapse": "إغلاق الكل",
+    "ui.copied": "نُسخ عنوان البريد الإلكتروني.",
+    "ui.manual": "انسخ العنوان المحدّد يدويًا.",
+    "ui.before": "الملفات الضرورية فقط مفعّلة حاليًا.",
+    "ui.essential": "اخترت الملفات الضرورية فقط.",
+    "ui.history": "حفظ عمليات البحث مفعّل. قياس سرعة الصفحات متوقّف.",
+    "ui.speed": "قياس سرعة الصفحات مفعّل. حفظ عمليات البحث متوقّف.",
+    "ui.all": "حفظ عمليات البحث وقياس سرعة الصفحات مفعّلان.",
+    "ui.on": "مفعّل",
+    "ui.off": "متوقّف",
+    "ui.saved": "حُفظ اختيارك في المعاينة.",
+    "ui.updated": "حُدّث اختيارك في المعاينة.",
+    "integrationLabels.saved": "حُفظت اختياراتك.",
+    "integrationLabels.updated": "حُدّثت اختياراتك.",
+    "integrationLabels.saving": "جارٍ حفظ اختياراتك…",
+    "integrationLabels.failed": "تعذّر الحفظ. لم نفعّل أيّ خيار جديد. حاول مجدّدًا.",
+    "ui.unsaved": "تعذّر حفظ التغيير. افتح الإعدادات وحاول مجدّدًا.",
+    "action.who.2": "نقل البيانات خارج عُمان",
+    "action.change.2": "حقوقك وطلب الحذف",
+    "action.news.1": "كيف ألغي الاشتراك؟",
+    "action.skin.2": "متى نطلب موافقتك؟",
+    "action.dismiss.1": "إدارة اختياراتي",
+    "action.failure.1": "إدارة اختياراتي",
+    "question.meaning": "ما هي ملفات الارتباط؟",
+    "answer.meaning.1": "ملفات الارتباط (الكوكيز) ملفات نصية صغيرة يحفظها المتصفّح على جهازك. مثلًا، إذا أضفت سيرومًا إلى سلّتك ثم انتقلت لتصفّح المرطّبات، تساعدنا هذه الملفات على تذكّر ما في سلّتك.",
+    "answer.meaning.2": "تشمل هذه السياسة أيضًا طرقًا أخرى يستخدمها المتصفّح لحفظ البيانات، مثل الاحتفاظ بروتينك المقترح خلال جلسة التسوّق.",
+    "question.necessary": "هل يمكنني التسوّق إذا اخترت «الضرورية فقط»؟",
+    "answer.necessary.1": "نعم. يمكنك البحث عن المنتجات، واستخدام تحليل البشرة، وتسجيل الدخول، وإضافة المنتجات إلى سلّتك وإتمام طلبك. ونتذكّر اختيارك في هذا المتصفّح.",
+    "answer.necessary.2": "لن نحفظ عمليات بحثك الأخيرة على جهازك، ولن نقيس سرعة تحميل الصفحات.",
+    "question.login": "هل أبقى مسجّل الدخول إذا أغلقت المتصفّح؟",
+    "answer.login.1": "قد تبقى مسجّل الدخول إذا اخترت «تذكّرني». إذا كنت تشارك الجهاز مع شخص آخر، اترك هذا الخيار غير مفعّل وسجّل خروجك عند الانتهاء.",
+    "question.duration": "كم تبقى البيانات في متصفّحي؟",
+    "answer.duration.1": "تختلف المدّة بحسب الغرض. يحتفظ المتصفّح بروتينك المقترح خلال جلسة التسوّق. أمّا اختيارك لملفات الارتباط فقد يبقى للزيارات التالية حتى تنتهي صلاحيته أو تمسح بيانات الموقع.",
+    "answer.duration.2": "يمكنك أن تسألنا عن مدّة حفظ أيّ بند محدّد.",
+    "question.skin": "أين تُحفظ إجاباتي وروتيني المقترح؟",
+    "answer.skin.1": "يحتفظ متصفّحك خلال جلسة التسوّق بنسخة من إجاباتك وروتينك المقترح وأيّ تعديلات تجريها عليه، لتعود إليه أثناء تصفّح المنتجات.",
+    "answer.skin.2": "يمكنك استخدام تحليل البشرة مع «الضرورية فقط». اختيار ملفات الارتباط لا يُعدّ موافقة على معالجة إجاباتك لتحليل البشرة.",
+    "question.erase": "إذا مسحت بيانات الموقع، هل تُحذف كلّ إجاباتي عن بشرتي؟",
+    "answer.erase.1": "لا. تُحذف النسخة الموجودة في هذا المتصفّح فقط. إذا أردت معرفة ما قد يبقى لدى KCODE أو مزوّد خدمة التحليل، أو طلب حذفه، راسلنا على hello@kcodeskin.com.",
+    "question.optional": "ما الذي أوافق عليه عند اختيار «قبول الكل»؟",
+    "answer.optional.1": "حفظ عمليات البحث الأخيرة على جهازك لتجد منتجًا بحثت عنه من دون كتابة اسمه مجدّدًا.",
+    "answer.optional.1.strong": "حفظ عمليات البحث الأخيرة",
+    "answer.optional.2": "قياس سرعة تحميل الصفحات لمعرفة أيّها يستغرق وقتًا أطول وتحسينه.",
+    "answer.optional.2.strong": "قياس سرعة تحميل الصفحات",
+    "answer.optional.3": "الخياران متوقّفان في البداية. يمكنك تفعيل أحدهما فقط من «تخصيص اختياراتي».",
+    "question.dismiss": "ماذا يحدث إذا أغلقت الشريط من دون اختيار؟",
+    "answer.dismiss.1": "يبقى الخياران متوقّفين في زيارتك الأولى. إغلاق الشريط لا يسجّل موافقة أو اختيارًا محفوظًا، لذلك قد يظهر لك مجدّدًا.",
+    "answer.dismiss.2": "لحفظ هذا الاختيار، اضغط «الضرورية فقط».",
+    "question.change": "كيف أغيّر اختياراتي أو أسحب موافقتي؟",
+    "answer.change.1": "افتح «إدارة اختياراتي» هنا أو أسفل أيّ صفحة. أوقف الخيار الذي لم تعد تريده واضغط «حفظ اختياراتي»، أو اختر «الضرورية فقط» لإيقاف الخيارين معًا.",
+    "answer.change.2": "يتوقّف الاستخدام الذي سحبت موافقتك عليه فورًا في هذا المتصفّح. لا يؤثّر سحب الموافقة في المعالجة السابقة. ويمكنك طلب حذف بياناتك بصورة منفصلة.",
+    "question.failure": "ماذا أفعل إذا تعذّر حفظ اختياراتي؟",
+    "answer.failure.1": "حاول الحفظ مجدّدًا وانتظر رسالة التأكيد. لن نفعّل أيّ خيار جديد قبل تأكيد الحفظ. إذا أوقفت خيارًا، يبقى متوقّفًا في هذه الصفحة حتى لو تعذّر الحفظ.",
+    "answer.failure.2": "إذا تكرّرت المشكلة، راسلنا على hello@kcodeskin.com.",
+    "question.device": "هل يسري اختياري على كلّ أجهزتي؟",
+    "answer.device.1": "يسري اختيارك على المتصفّح الذي تستخدمه على هذا الجهاز. اضبط اختياراتك في كلّ متصفّح أو جهاز آخر. وقد نطلب منك الاختيار مجدّدًا بعد مسح بيانات الموقع أو عند استخدام التصفّح الخاص.",
+    "question.news": "هل يعني «قبول الكل» أنني سأستلم عروضًا؟",
+    "answer.news.1": "لا. الاشتراك في عروض البريد الإلكتروني يحتاج إلى موافقة كتابية صريحة ومنفصلة. تغيير إعدادات ملفات الارتباط لا يلغي اشتراكًا سابقًا ولا يوقف رسائل تأكيد الطلب أو تحديثات التوصيل.",
+    "question.browser": "كيف أمسح بيانات KCODE من المتصفّح؟",
+    "answer.browser.1": "افتح إعدادات الخصوصية في متصفّحك وابحث عن بيانات المواقع. إذا كان بإمكانك حذف بيانات موقع واحد، اختر موقع KCODE ثم امسح بياناته.",
+    "answer.browser.2": "قد تحتاج إلى تسجيل الدخول مجدّدًا واختيار إعداداتك من جديد. وقد يؤثّر حظر جميع ملفات الارتباط في تسجيل الدخول أو استخدام السلّة.",
+    "answer.browser.3": "اختر متصفّحك للاطّلاع على الخطوات في دليل الدعم الرسمي.",
+    "question.who": "من قد يتلقّى بياناتي وأين تُعالَج؟",
+    "answer.who.1": "يعتمد ذلك على الخدمة التي تستخدمها. قد يتلقّى مزوّد الاستضافة البيانات اللازمة لتشغيل المتجر، ويتولّى مزوّد الدفع معالجة العملية عند الدفع بالبطاقة.",
+    "answer.who.2": "يمكنك سؤالنا عن الجهات التي تتلقّى بياناتك والدول التي تُعالَج فيها.",
+    "privacy.question.answers": "كيف تستخدم KCODE إجاباتي في تحليل البشرة؟",
+    "privacy.answer.answers": "تستخدم أداة تحليل البشرة إجاباتك لاقتراح روتين من منتجات راجعها فريق KCODE. فإذا كانت بشرتك تتهيّج بسهولة، تراعي الأداة ذلك عند اختيار المنتجات.\n\nنسألك عن هدفك الأساسي، ونوع بشرتك ومدى حساسيّتها، وما إذا كنت تزيل المكياج أو واقي الشمس. يمكنك أيضًا اختيار احتياجَين إضافيَّين كحدّ أقصى. تساعدك النتيجة على اختيار منتجات العناية ولا تُعدّ تشخيصًا طبيًا.",
+    "privacy.question.saved": "هل يمحو مسح بيانات المتصفّح نتيجة التحليل؟",
+    "privacy.answer.saved": "عند مسح بيانات موقع KCODE، تُحذف النسخة المحفوظة في هذا المتصفّح فقط. يحتفظ المتصفّح خلال جلسة التسوّق بإجاباتك والروتين المقترح وتعديلاتك لتتمكّن من الرجوع إليها.\n\nمسح هذه النسخة لا يحذف تلقائيًا أيّ بيانات محفوظة لدى المتجر أو مزوّد التحليل. يمكنك سؤالنا عمّا حُفظ ومدة حفظه وطلب حذفه.",
+    "privacy.question.automated": "هل يمكنني الاعتراض على توصية آلية؟",
+    "privacy.answer.automated": "نعم. تقترح الأداة روتينك آليًا. يحقّ لك الاعتراض على هذه التوصية أو أيّ قرار آخر ناتج عن معالجة بياناتك آليًا. يشارك أحد أفراد الفريق في مراجعة القرار عند اعتراضك عليه.\n\nإذا كان سؤالك عن ترتيب المنتجات أو طريقة استخدامها، يمكنك طلب مساعدة الفريق مباشرةً.",
+    "privacy.question.account": "ما البيانات المطلوبة لإنشاء حساب؟",
+    "privacy.answer.account": "لإنشاء حساب بالبريد الإلكتروني، نطلب اسمك الكامل وبريدك الإلكتروني وكلمة مرور. نستخدم بريدك للتحقّق من حسابك ومساعدتك على استعادة الوصول إليه.\n\nإضافة رقم هاتفك وتحديد نوع بشرتك اختياريان عند التسجيل. يساعدنا نوع بشرتك في تخصيص اقتراحات العناية.\n\nعند تفعيل «تذكّرني»، يحتفظ المتصفّح بما يلزم لاستمرار تسجيل دخولك على هذا الجهاز.",
+    "privacy.question.delivery": "ما الذي يعرفه مندوب التوصيل عن طلبي؟",
+    "privacy.answer.delivery": "نشارك مع شركة التوصيل اسم المستلم ورقم هاتفه وعنوانه وتعليمات التوصيل اللازمة. عند الدفع نقدًا عند الاستلام، نُبلغها أيضًا بالمبلغ المطلوب تحصيله.\n\nنستخدم تفاصيل الطلب لتجهيزه ومتابعة توصيله. اكتفِ في الملاحظات بما يساعد المندوب على الوصول إلى العنوان.",
+    "privacy.question.payment": "ما البيانات المستخدمة للدفع والاسترداد؟",
+    "privacy.answer.payment": "يتولّى مزوّد الدفع معالجة المدفوعات بالبطاقة. لتأكيد الدفع أو متابعة استرداد المبلغ، نراجع بيانات الطلب وطريقة الدفع وحالة العملية ورقمها المرجعي إن وُجد.\n\nعند الاستبدال أو الإرجاع، نراجع تفاصيل المنتج وسبب الطلب وإثبات الشراء عند الحاجة. لا ترسل إلى فريقنا بيانات بطاقتك أو رمز التحقّق.",
+    "privacy.question.support": "ما البيانات التي يستخدمها فريق خدمة العملاء؟",
+    "privacy.answer.support": "نستخدم بريدك الإلكتروني وموضوع رسالتك ونصّها للردّ على استفسارك. بحسب الموضوع، يمكنك اختيار منتج أو منتجَين، أو تحديد روتين، أو إضافة رقم طلبك.\n\nإذا راسلتنا عبر واتساب، تسري على المحادثة أيضًا سياسة الخصوصية الخاصة به. تجنّب إرسال التقارير الطبية وصور الوثائق الشخصية.",
+    "privacy.question.news": "هل يعني الشراء الاشتراك في الرسائل التسويقية؟",
+    "privacy.answer.news": "لا. نرسل العروض إلى بريدك الإلكتروني فقط بعد موافقتك الكتابية الصريحة على الاشتراك.\n\nلإلغاء الاشتراك، راسلنا من بريدك المسجّل في النشرة. نوقف الرسائل التسويقية فور تلقّي طلبك ومجانًا. إلغاء النشرة لا يوقف تأكيد الطلب وتحديثات التوصيل. لطلب إيقاف إشعارات إلكترونية أخرى، راسلنا وحدّد الإشعارات التي تقصدها.",
+    "privacy.question.consent": "متى تطلبون موافقتي على استخدام بياناتي؟",
+    "privacy.answer.consent": "قراءة هذه السياسة لا تعني موافقتك. قبل استخدام بياناتك، نوضّح لك كتابةً ما نجمعه ومصدره وكيف نستخدمه ولماذا، ومن يعالجه أو يتلقّاه، وحقوقك وطريقة التواصل مع مسؤول حماية البيانات.\n\nنطلب موافقتك الصريحة مسبقًا، ونطلبها مجددًا إذا تغيّر الغرض، إلا إذا انطبق استثناء قانوني. من أمثلته تنفيذ التزام قانوني أو عقد أنت طرف فيه ينصّ على معالجة بياناتك وفق قانون حماية البيانات الشخصية العُماني.\n\nيمكنك سحب موافقتك لغرض محدّد في أي وقت دون أن يؤثّر ذلك في المعالجة السابقة للسحب.",
+    "privacy.question.providers": "من يتلقّى بياناتي من KCODE؟",
+    "privacy.answer.providers": "يعتمد ذلك على الخدمة التي تستخدمها. قد تتلقّى الجهات التي تستضيف المتجر أو تشغّل أداة التحليل أو تعالج الدفع أو تتولّى التوصيل أو البريد أو دعم العملاء البيانات اللازمة لعملها.\n\nمثلًا، يحتاج مزوّد النشرة البريدية إلى بريدك الإلكتروني لإرسالها. وقد نُفصح عن بيانات محدّدة لجهة مختصّة إذا ألزمنا القانون بذلك.",
+    "privacy.question.abroad": "هل تُنقل بياناتي إلى خارج سلطنة عُمان؟",
+    "privacy.answer.abroad": "قد تتطلّب بعض الخدمات معالجة بياناتك خارج عُمان. قبل النقل، نقيّم المخاطر ونتحقّق من أنّ الجهة المستقبلة توفّر حماية لا تقلّ عمّا يفرضه القانون العُماني.\n\nنطلب موافقتك الصريحة قبل النقل، إلا إذا كان تنفيذًا لالتزام دولي بموجب اتفاقية تكون عُمان طرفًا فيها، أو أُخفيت هويتك بطريقة لا تتيح ربط البيانات بك مجددًا. يمكنك سؤالنا عن الجهات والدول المعنيّة.",
+    "privacy.question.cookies": "هل يحفظ المتصفّح عمليات البحث التي أجريها؟",
+    "privacy.answer.cookies": "نحفظ آخر عمليات البحث على جهازك فقط إذا فعّلت هذا الخيار. ويمكنك اختيار قياس سرعة الصفحات بشكل مستقل. الخياران متوقّفان في البداية، ويمكنك التسوّق وتحليل بشرتك من دونهما.\n\nتساعد ملفات الارتباط ووسائل التخزين الضرورية في تسجيل الدخول وحفظ السلّة وإتمام الشراء وتذكّر اختياراتك. يمكنك تغيير اختياراتك في هذا المتصفّح في أي وقت.",
+    "privacy.question.retention": "متى تُحذف بياناتي؟",
+    "privacy.answer.retention": "نحذف البيانات فور انتهاء الغرض من استخدامها. نحتفظ بما يلزم منها إذا فرض ذلك قانون أو حكم أو أمر أو قرار قضائي، أو إذا كان هناك نزاع قائم بينك وبيننا أو بينك وبين الجهة التي تعالج البيانات.\n\nلذلك قد يبقى سجلّ شراء بعد حذف الحساب. يمكنك سؤالنا عمّا بقي وسبب الاحتفاظ به، وطلب حذفه.",
+    "privacy.question.security": "كيف تحمون بياناتي ومتى تُبلغونني عن اختراق؟",
+    "privacy.answer.security": "نحصر الوصول إلى بياناتك بمن يحتاج إليها لأداء عمله، ونتحقّق من هويّتك قبل إتاحة بياناتك لك أو تعديلها. لا تشارك كلمة المرور أو رمز التحقّق مع أيّ شخص.\n\nإذا كان اختراق بياناتك قد يسبّب لك ضررًا جسيمًا أو يعرّضك لمخاطر عالية، نُبلغك خلال 72 ساعة من علمنا به. نوضّح ما حدث والبيانات المتأثّرة والإجراءات التي اتّخذناها وما يمكنك فعله لحماية نفسك. ونُخطرك أيضًا إذا وجّهتنا الوزارة إلى ذلك.",
+    "privacy.question.children": "كيف تتعاملون مع بيانات الأطفال؟",
+    "privacy.answer.children": "نطلب موافقة وليّ الأمر الصريحة قبل معالجة بيانات الطفل، مع مراعاة الاستثناء القانوني المتعلّق بمصلحة الطفل الفضلى. نقتصر على البيانات الضرورية، ولا نشاركها مع جهة أخرى إلا بموافقة صريحة من وليّ الأمر على المشاركة.\n\nيمكن لوليّ الأمر التواصل معنا للاطّلاع على بيانات طفله أو تحديثها أو تصحيحها أو طلب حذفها. لا تُرفق وثائق شخصية في الرسالة الأولى.",
+    "privacy.question.options": "ما حقوقي بشأن بياناتي الشخصية في عُمان؟",
+    "privacy.answer.options": "يمكنك طلب نسخة واضحة من بياناتك إلكترونيًا أو على الورق، من دون بيانات تكشف هويّة شخص آخر. ويمكنك طلب تصحيح بياناتك أو تحديثها أو حجبها أو حذفها، أو نقلها إلى جهة أخرى تتولّى إدارتها. ننقل البيانات متى ألزمنا القانون بذلك.\n\nيمكنك أيضًا سحب موافقتك، والاعتراض على أيّ قرار آلي وطلب مشاركة شخص في مراجعته. ومن حقّك معرفة ما حدث لبياناتك عند اختراقها والإجراءات المتّخذة وفق الضوابط القانونية.",
+    "privacy.question.contact": "كيف أقدّم طلبًا ومتى أتلقّى القرار؟",
+    "privacy.answer.contact": "أرسل طلبك كتابةً إلى hello@kcodeskin.com وحدّد ما تحتاج إليه. قد نطلب منك معلومات محدودة للتحقّق من هويّتك عبر وسيلة آمنة. لا تُرفق وثائقك الشخصية في الرسالة الأولى.\n\nطلبات سحب الموافقة أو تصحيح البيانات أو تحديثها أو حجبها أو نسخها أو نقلها أو حذفها مجانية. نبتّ فيها خلال 45 يومًا من استلام الطلب. يمكنك طلب وقف المعالجة إلى حين البتّ فيه.\n\nإذا رفضنا الطلب كليًا أو جزئيًا، نُبلغك بالسبب خلال المهلة نفسها. أمّا إيقاف الرسائل التسويقية فننفّذه فور استلام طلبك.",
+    "privacy.question.complaint": "كيف أقدّم شكوى بشأن بياناتي في عُمان؟",
+    "privacy.answer.complaint": "يمكنك تقديم شكوى مباشرةً إلى وزارة النقل والاتصالات وتقنية المعلومات خلال 30 يومًا من تاريخ علمك اليقيني بالمخالفة. لا تحتاج إلى انتظار ردّنا. مهلة البتّ في طلبك لدى KCODE لا تمدّد مهلة الشكوى.\n\nفي صفحة الوزارة، اختر خدمة الشكاوى والبلاغات عن مخالفات قانون حماية البيانات الشخصية واستخدم النموذج المخصّص لها."
+  },
+  "sections": [
+    {
+      "id": "basics",
+      "titleKey": "section.basics",
+      "questions": [
+        {
+          "id": "meaning",
+          "titleKey": "question.meaning",
+          "blocks": [
+            {
+              "element": "p",
+              "textKey": "answer.meaning.1"
+            },
+            {
+              "element": "p",
+              "textKey": "answer.meaning.2"
+            }
+          ]
+        },
+        {
+          "id": "necessary",
+          "titleKey": "question.necessary",
+          "blocks": [
+            {
+              "element": "p",
+              "textKey": "answer.necessary.1"
+            },
+            {
+              "element": "p",
+              "textKey": "answer.necessary.2"
+            }
+          ]
+        },
+        {
+          "id": "login",
+          "titleKey": "question.login",
+          "blocks": [
+            {
+              "element": "p",
+              "textKey": "answer.login.1"
+            }
+          ]
+        },
+        {
+          "id": "duration",
+          "titleKey": "question.duration",
+          "blocks": [
+            {
+              "element": "p",
+              "textKey": "answer.duration.1"
+            },
+            {
+              "element": "p",
+              "textKey": "answer.duration.2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "routine",
+      "titleKey": "section.routine",
+      "questions": [
+        {
+          "id": "skin",
+          "titleKey": "question.skin",
+          "blocks": [
+            {
+              "element": "p",
+              "textKey": "answer.skin.1"
+            },
+            {
+              "element": "p",
+              "textKey": "answer.skin.2"
+            }
+          ]
+        },
+        {
+          "id": "erase",
+          "titleKey": "question.erase",
+          "blocks": [
+            {
+              "element": "p",
+              "textKey": "answer.erase.1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "choices",
+      "titleKey": "section.choices",
+      "questions": [
+        {
+          "id": "optional",
+          "titleKey": "question.optional",
+          "blocks": [
+            {
+              "element": "p",
+              "textKey": "answer.optional.1",
+              "boldPrefixKey": "answer.optional.1.strong"
+            },
+            {
+              "element": "p",
+              "textKey": "answer.optional.2",
+              "boldPrefixKey": "answer.optional.2.strong"
+            },
+            {
+              "element": "p",
+              "textKey": "answer.optional.3"
+            }
+          ]
+        },
+        {
+          "id": "dismiss",
+          "titleKey": "question.dismiss",
+          "blocks": [
+            {
+              "element": "p",
+              "textKey": "answer.dismiss.1"
+            },
+            {
+              "element": "p",
+              "textKey": "answer.dismiss.2"
+            }
+          ]
+        },
+        {
+          "id": "change",
+          "titleKey": "question.change",
+          "blocks": [
+            {
+              "element": "p",
+              "textKey": "answer.change.1"
+            },
+            {
+              "element": "p",
+              "textKey": "answer.change.2"
+            }
+          ]
+        },
+        {
+          "id": "failure",
+          "titleKey": "question.failure",
+          "blocks": [
+            {
+              "element": "p",
+              "textKey": "answer.failure.1"
+            },
+            {
+              "element": "p",
+              "textKey": "answer.failure.2"
+            }
+          ]
+        },
+        {
+          "id": "device",
+          "titleKey": "question.device",
+          "blocks": [
+            {
+              "element": "p",
+              "textKey": "answer.device.1"
+            }
+          ]
+        },
+        {
+          "id": "news",
+          "titleKey": "question.news",
+          "blocks": [
+            {
+              "element": "p",
+              "textKey": "answer.news.1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "control",
+      "titleKey": "section.control",
+      "questions": [
+        {
+          "id": "browser",
+          "titleKey": "question.browser",
+          "blocks": [
+            {
+              "element": "p",
+              "textKey": "answer.browser.1"
+            },
+            {
+              "element": "p",
+              "textKey": "answer.browser.2"
+            },
+            {
+              "element": "p",
+              "textKey": "answer.browser.3"
+            }
+          ]
+        },
+        {
+          "id": "who",
+          "titleKey": "question.who",
+          "blocks": [
+            {
+              "element": "p",
+              "textKey": "answer.who.1"
+            },
+            {
+              "element": "p",
+              "textKey": "answer.who.2"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "routes": {
+    "page": "/cookie-policy?lang=ar",
+    "intro": "/cookie-policy?lang=ar#intro",
+    "basics": "/cookie-policy?lang=ar#basics",
+    "meaning": "/cookie-policy?lang=ar#meaning",
+    "necessary": "/cookie-policy?lang=ar#necessary",
+    "login": "/cookie-policy?lang=ar#login",
+    "duration": "/cookie-policy?lang=ar#duration",
+    "routine": "/cookie-policy?lang=ar#routine",
+    "skin": "/cookie-policy?lang=ar#skin",
+    "erase": "/cookie-policy?lang=ar#erase",
+    "choices": "/cookie-policy?lang=ar#choices",
+    "optional": "/cookie-policy?lang=ar#optional",
+    "change": "/cookie-policy?lang=ar#change",
+    "device": "/cookie-policy?lang=ar#device",
+    "news": "/cookie-policy?lang=ar#news",
+    "control": "/cookie-policy?lang=ar#control",
+    "browser": "/cookie-policy?lang=ar#browser",
+    "who": "/cookie-policy?lang=ar#who",
+    "help": "/cookie-policy?lang=ar#help",
+    "dismiss": "/cookie-policy?lang=ar#dismiss",
+    "failure": "/cookie-policy?lang=ar#failure",
+    "settings": "/cookie-policy?lang=ar#cookie-settings"
+  },
+  "routeStatus": "Proposed local routes. Confirm the production slug and locale strategy.",
+  "relatedRoutes": {
+    "privacy": "/privacy-policy?lang=ar",
+    "terms": "/terms?lang=ar"
+  },
+  "answerLinks": {
+    "meaning": [],
+    "necessary": [
+      {
+        "textKey": "action.necessary.1",
+        "data-settings": ""
+      }
+    ],
+    "login": [],
+    "duration": [],
+    "skin": [
+      {
+        "textKey": "action.skin.1",
+        "data-info": "answers",
+        "href": "/privacy-policy?lang=ar#answers"
+      },
+      {
+        "textKey": "action.skin.2",
+        "data-info": "consent",
+        "href": "/privacy-policy?lang=ar#consent"
+      }
+    ],
+    "erase": [
+      {
+        "textKey": "action.erase.1",
+        "data-info": "saved",
+        "href": "/privacy-policy?lang=ar#saved"
+      }
+    ],
+    "optional": [
+      {
+        "textKey": "action.optional.1",
+        "data-settings": ""
+      }
+    ],
+    "change": [
+      {
+        "textKey": "action.change.1",
+        "data-settings": ""
+      },
+      {
+        "textKey": "action.change.2",
+        "data-info": "options",
+        "href": "/privacy-policy?lang=ar#options"
+      }
+    ],
+    "device": [],
+    "news": [
+      {
+        "textKey": "action.news.1",
+        "data-info": "news",
+        "href": "/privacy-policy?lang=ar#news"
+      }
+    ],
+    "browser": [
+      {
+        "textKey": "action.browser.1",
+        "screenReaderKey": "action.browser.1.sr",
+        "href": "https://support.apple.com/ar-sa/105082",
+        "target": "_blank",
+        "rel": "noopener noreferrer"
+      },
+      {
+        "textKey": "action.browser.2",
+        "screenReaderKey": "action.browser.2.sr",
+        "href": "https://support.google.com/chrome/answer/95647?hl=ar",
+        "target": "_blank",
+        "rel": "noopener noreferrer"
+      },
+      {
+        "textKey": "action.browser.3",
+        "screenReaderKey": "action.browser.3.sr",
+        "href": "https://support.mozilla.org/en-US/kb/clear-cookies-and-site-data-firefox",
+        "target": "_blank",
+        "rel": "noopener noreferrer"
+      }
+    ],
+    "who": [
+      {
+        "textKey": "action.who.1",
+        "data-info": "providers",
+        "href": "/privacy-policy?lang=ar#providers"
+      },
+      {
+        "textKey": "action.who.2",
+        "data-info": "abroad",
+        "href": "/privacy-policy?lang=ar#abroad"
+      }
+    ],
+    "dismiss": [
+      {
+        "textKey": "action.dismiss.1",
+        "data-settings": ""
+      }
+    ],
+    "failure": [
+      {
+        "textKey": "action.failure.1",
+        "data-settings": ""
+      }
+    ]
+  },
+  "pageActions": {
+    "manage": "#prefs",
+    "routine": "#skin",
+    "policy": "#cookies",
+    "privacy": "#info",
+    "helpPrivacyTopic": "options",
+    "contact": "mailto:hello@kcodeskin.com",
+    "settingsLink": "/cookie-policy?lang=ar#cookie-settings"
+  },
+  "initiallyOpen": [
+    "meaning"
+  ],
+  "switches": [
+    {
+      "id": "historyOpt",
+      "default": false,
+      "titleKey": "preferences.history.title",
+      "descriptionKey": "preferences.history.body",
+      "onKey": "ui.on",
+      "offKey": "ui.off"
+    },
+    {
+      "id": "speedOpt",
+      "default": false,
+      "titleKey": "preferences.speed.title",
+      "descriptionKey": "preferences.speed.body",
+      "onKey": "ui.on",
+      "offKey": "ui.off"
+    }
+  ],
+  "privacyQuestions": [
+    {
+      "id": "answers",
+      "titleKey": "privacy.question.answers",
+      "answerKey": "privacy.answer.answers"
+    },
+    {
+      "id": "saved",
+      "titleKey": "privacy.question.saved",
+      "answerKey": "privacy.answer.saved"
+    },
+    {
+      "id": "automated",
+      "titleKey": "privacy.question.automated",
+      "answerKey": "privacy.answer.automated"
+    },
+    {
+      "id": "account",
+      "titleKey": "privacy.question.account",
+      "answerKey": "privacy.answer.account"
+    },
+    {
+      "id": "delivery",
+      "titleKey": "privacy.question.delivery",
+      "answerKey": "privacy.answer.delivery"
+    },
+    {
+      "id": "payment",
+      "titleKey": "privacy.question.payment",
+      "answerKey": "privacy.answer.payment"
+    },
+    {
+      "id": "support",
+      "titleKey": "privacy.question.support",
+      "answerKey": "privacy.answer.support"
+    },
+    {
+      "id": "news",
+      "titleKey": "privacy.question.news",
+      "answerKey": "privacy.answer.news"
+    },
+    {
+      "id": "consent",
+      "titleKey": "privacy.question.consent",
+      "answerKey": "privacy.answer.consent"
+    },
+    {
+      "id": "providers",
+      "titleKey": "privacy.question.providers",
+      "answerKey": "privacy.answer.providers"
+    },
+    {
+      "id": "abroad",
+      "titleKey": "privacy.question.abroad",
+      "answerKey": "privacy.answer.abroad"
+    },
+    {
+      "id": "cookies",
+      "titleKey": "privacy.question.cookies",
+      "answerKey": "privacy.answer.cookies"
+    },
+    {
+      "id": "retention",
+      "titleKey": "privacy.question.retention",
+      "answerKey": "privacy.answer.retention"
+    },
+    {
+      "id": "security",
+      "titleKey": "privacy.question.security",
+      "answerKey": "privacy.answer.security"
+    },
+    {
+      "id": "children",
+      "titleKey": "privacy.question.children",
+      "answerKey": "privacy.answer.children"
+    },
+    {
+      "id": "options",
+      "titleKey": "privacy.question.options",
+      "answerKey": "privacy.answer.options"
+    },
+    {
+      "id": "contact",
+      "titleKey": "privacy.question.contact",
+      "answerKey": "privacy.answer.contact"
+    },
+    {
+      "id": "complaint",
+      "titleKey": "privacy.question.complaint",
+      "answerKey": "privacy.answer.complaint"
+    }
+  ],
+  "previewOnlyKeys": [
+    "ui.saved",
+    "ui.updated"
+  ],
+  "integrationLabels": {
+    "saved": "حُفظت اختياراتك.",
+    "updated": "حُدّثت اختياراتك.",
+    "saving": "جارٍ حفظ اختياراتك…",
+    "failed": "تعذّر الحفظ. لم نفعّل أيّ خيار جديد. حاول مجدّدًا."
+  },
+  "meta": {
+    "title": "سياسة ملفات الارتباط وإدارة اختياراتك | KCODE عُمان",
+    "description": "تسوّق في KCODE واستخدم تحليل البشرة بالملفات الضرورية فقط. تعرّف إلى ما يحفظه متصفّحك، وكيف تغيّر إعدادات البحث وقياس سرعة الصفحات أو تمسح بيانات الموقع."
+  }
+}

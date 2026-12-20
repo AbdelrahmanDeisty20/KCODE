@@ -261,4 +261,7 @@ return [
     'noReviewsFound' => 'No reviews found',
     'care_guide_retrieved_successfully' => 'Care guide retrieved successfully',
     'care_guide_not_found' => 'Care guide not found',
+    'cookie_consent_saved' => 'Cookie preferences saved successfully.',
+    'coupons_disabled' => 'Coupon codes are currently disabled.',
+    'order_stockout_adjusted' => 'Order adjusted after item stockout while preserving original free-shipping eligibility.',
 ];

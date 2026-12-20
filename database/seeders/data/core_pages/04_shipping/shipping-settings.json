@@ -1,0 +1,61 @@
+{
+  "market": "OM",
+  "coverage": "all_governorates",
+  "currency": "OMR",
+  "minorUnit": "baisa",
+  "minorUnitsPerOMR": 1000,
+  "feeBaisa": 1850,
+  "feeStatus": "provisional",
+  "freeFromBaisa": 25000,
+  "thresholdInclusive": true,
+  "includeShippingInThreshold": false,
+  "promotionThresholdBasis": null,
+  "codSurchargeBaisa": null,
+  "deliveryHours": {
+    "min": 24,
+    "max": 48,
+    "start": "order_confirmed"
+  },
+  "contactTopic": {
+    "guest": "order",
+    "address": "order",
+    "delay": "order",
+    "damaged": "return"
+  },
+  "releaseNote": "Reference data. Codes are disabled for launch. The promotion threshold is unused. Confirm the provisional shipping fee and any COD charge before launch. An unknown fee is not zero.",
+  "couponCodesEnabledAtLaunch": false,
+  "stockoutShipping": {
+    "freeShippingProtectedOnStoreStockout": true,
+    "reason": "store_stockout_before_dispatch",
+    "condition": "order_qualified_when_placed_and_remaining_items_ship",
+    "appliesTo": [
+      "single_items",
+      "routines"
+    ],
+    "affectedCharge": "outbound_shipping_only",
+    "repriceRemainingDelivery": false,
+    "qualificationSource": "original_order_eligibility_snapshot",
+    "customerEdits": "separate_policy",
+    "fullCancellation": "no_shipment",
+    "tests": [
+      {
+        "beforeBaisa": 27000,
+        "afterBaisa": 23000,
+        "reason": "store_stockout_before_dispatch",
+        "shippingBaisa": 0
+      },
+      {
+        "beforeBaisa": 25000,
+        "afterBaisa": 24999,
+        "reason": "store_stockout_before_dispatch",
+        "shippingBaisa": 0
+      },
+      {
+        "beforeBaisa": 24999,
+        "afterBaisa": 23000,
+        "reason": "store_stockout_before_dispatch",
+        "shippingBaisa": 1850
+      }
+    ]
+  }
+}

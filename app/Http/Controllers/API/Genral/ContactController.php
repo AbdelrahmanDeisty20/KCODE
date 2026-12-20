@@ -29,10 +29,12 @@ class ContactController extends Controller
             return $this->error($result['message']);
         }
 
-        return $this->created(
-            new ContactResource($result['data']),
-            $result['message']
-        );
+        return response()->json([
+            'ok'      => true,
+            'status'  => true,
+            'message' => $result['message'],
+            'data'    => new ContactResource($result['data']),
+        ], 201);
     }
 
     /**

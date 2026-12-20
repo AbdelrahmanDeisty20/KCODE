@@ -1,0 +1,736 @@
+{
+  "locale": "ar",
+  "dir": "rtl",
+  "copy": {
+    "page.title": "الشروط والأحكام",
+    "page.eyebrow": "متجر KCODE في عُمان",
+    "page.heading": "الشروط والأحكام",
+    "page.accent": "والأحكام",
+    "page.intro": "تعرّف على شروط الشراء من KCODE في سلطنة عُمان، من مراجعة طلبك والدفع إلى التوصيل والاستبدال والإرجاع.",
+    "company.label": "الجهة المشغّلة لمتجر KCODE",
+    "company.name": "KOR CODE COSMETICS TRADING L.L.C",
+    "page.correct": "صحّح خطأً في طلبك",
+    "page.print": "طباعة الشروط",
+    "index.heading": "في هذه الصفحة",
+    "index.jump": "انتقل إلى قسم",
+    "index.label": "أقسام الشروط والأحكام",
+    "index.contact": "للتواصل مع فريقنا",
+    "index.copy": "نسخ عنوان البريد الإلكتروني",
+    "contact.email": "hello@kcodeskin.com",
+    "section.buy": "الطلب والدفع",
+    "question.check": "ماذا أراجع قبل إرسال طلبي؟",
+    "answer.check.1": "راجع أسماء المنتجات وأحجامها وعدد العبوات، خصوصًا إذا اخترت روتينًا كاملًا. تأكّد من رقم الهاتف وعنوان التسليم وتاريخه وطريقته، ثم راجع طريقة الدفع والرسوم والإجمالي. يمكنك تعديل اختياراتك قبل إرسال الطلب.",
+    "question.prices": "ما الذي يشمله المبلغ الإجمالي؟",
+    "answer.prices.1": "نعرض أسعار المنتجات بالريال العُماني، شاملةً الضرائب المطبّقة إن وُجدت. يبيّن ملخّص الطلب قيمة المنتجات ورسوم الشحن وأي رسوم أخرى والإجمالي قبل إرسال الطلب.",
+    "answer.prices.2": "إذا ارتفع سعر منتج بعد إرسال طلبك، فلن تدفع الزيادة على هذا الطلب.",
+    "question.payment": "كيف أدفع؟ وهل أحصل على فاتورة بالعربية؟",
+    "answer.payment.1": "يمكنك الدفع بالبطاقة عبر الموقع أو نقدًا عند الاستلام في جميع محافظات عُمان.",
+    "question.received": "هل ظهور رقم الطلب يعني أنّه تأكّد؟",
+    "answer.received.1": "رقم الطلب يعني أنّ طلبك وصل إلينا. قد يظهر الرقم قبل التأكيد. عند تأكيد طلبك، نُبلغك بموعد التوصيل المتوقّع، ومن وقت التأكيد تبدأ مدّة التوصيل.",
+    "answer.received.2": "إذا خُصم المبلغ ولم يصلك تأكيد، تواصل معنا قبل أن تدفع مجددًا. اذكر تاريخ الدفع ووقته والمبلغ، وأضف رقم الطلب أو مرجع الدفع إن توفّر. لا ترسل بيانات بطاقتك أو رمز التحقّق.",
+    "section.shipping": "تعديل الطلب والتوصيل",
+    "question.correct": "كيف أصحّح خطأً في المنتج أو الكمية أو العنوان؟",
+    "answer.correct.1": "يمكنك تصحيح أي خطأ في طلبك قبل شحنه أو تسليمه. راسلنا فورًا عبر «الطلب والتوصيل» أو على hello@kcodeskin.com. اذكر التصحيح المطلوب وأضف رقم الطلب إن توفّر.",
+    "answer.correct.2": "إذا أثّر التغيير الذي طلبته في الإجمالي، نوضّح الفرق وننتظر موافقتك. وإذا كان الخطأ من جانبنا، نتواصل معك لتصحيحه دون تحميلك سعرًا أعلى من السعر المعلن للمنتج.",
+    "answer.correct.3": "إذا كانت الشحنة في الطريق، نتحقّق مع شركة التوصيل من التعديلات الممكنة على الشحنة نفسها.",
+    "question.soldout": "ماذا لو نفد منتج من روتيني بعد الدفع؟",
+    "answer.soldout.1": "إذا نفد أحد منتجات روتينك بعد الدفع وقبل الشحن، نتواصل معك لتختار أحد الحلول الثلاثة التالية.",
+    "answer.soldout.2.item.1": "استلام المنتجات المتوفّرة واسترداد ما دفعته مقابل المنتج غير المتوفّر.",
+    "answer.soldout.2.item.2": "اختيار بديل بعد أن نوضّح لك فرق السعر وتوافق عليه. تدفع الفرق إذا كان البديل أغلى، ونعيده لك إذا كان أرخص.",
+    "answer.soldout.2.item.3": "إلغاء الطلب كاملًا واسترداد كلّ ما دفعته.",
+    "answer.soldout.3": "لن نستبدل أي منتج دون موافقتك، حتى لو كان البديل من العلامة نفسها.",
+    "question.cancel": "هل يمكنني إلغاء طلبي؟",
+    "answer.cancel.1": "تعتمد إمكانية الإلغاء على حالة الطلب. راسلنا في أقرب وقت لطلب الإلغاء، وأضف رقم الطلب إن توفّر. نراجع حالة الطلب ونُبلغك بما يمكننا فعله.",
+    "answer.cancel.2": "إذا شُحن الطلب، يمكنك طلب الإرجاع وفق سياسة الاستبدال والإرجاع. وإذا نفد منتج من روتينك المدفوع قبل الشحن، فلك إلغاء الطلب كاملًا واسترداد كلّ ما دفعته.",
+    "question.delivery": "متى يصل طلبي وكم تبلغ رسوم الشحن في عُمان؟",
+    "answer.delivery.1": "نوصّل إلى جميع محافظات سلطنة عُمان خلال 24 إلى 48 ساعة من تأكيد الطلب.",
+    "answer.delivery.2": "الشحن مجاني إذا بلغت قيمة المنتجات 25 ر.ع فأكثر. إذا كانت أقلّ من 25 ر.ع، فرسوم الشحن 1.850 ر.ع في جميع المحافظات. لا نحتسب رسوم الشحن ضمن قيمة المنتجات.",
+    "answer.delivery.3": "إذا مرّت 48 ساعة على التأكيد ولم يصلك طلبك، راسلنا بتاريخ التأكيد ورقم الطلب إن توفّر لنتابع الشحنة معك.",
+    "section.returns": "الاستبدال والإرجاع",
+    "question.mind": "هل يمكنني إرجاع المنتج إذا غيّرت رأيي؟",
+    "answer.mind.1": "نعم. لديك 7 أيام من الاستلام لطلب الاستبدال أو الإرجاع، بشرط أن يبقى المنتج مغلقًا وغير مستخدم في عبوته الأصلية. يمكنك فتح صندوق الشحن.",
+    "answer.mind.2": "يمكنك استرداد كامل ما دفعته مقابل المنتج أو اختيار منتج آخر متوفّر. تدفع الفرق إذا كان البديل أغلى، ونعيد لك الفرق إذا كان أرخص.",
+    "answer.mind.3": "عند تغيير الرأي، تتحمّل تكلفة إعادة المنتج. نوضّحها لك قبل ترتيب الإرجاع. انتظر تعليماتنا عبر البريد الإلكتروني قبل إعادة المنتج.",
+    "question.fault": "ماذا لو وصلني منتج معيب أو تالف أو مختلف عن طلبي؟",
+    "answer.fault.1": "لديك 15 يومًا من الاستلام لطلب استبدال المنتج أو إرجاعه واسترداد قيمته دون تكلفة إضافية. يشمل ذلك أيضًا المنتج الذي لا يطابق وصفه أو مواصفاته أو الغرض المتّفق عليه.",
+    "answer.fault.2": "أخبرنا باسم المنتج وما لاحظته. نحتاج إلى ما يثبت شراءه من KCODE. يُشترط ألّا يكون العيب ناتجًا عن سوء الاستخدام.",
+    "section.care": "العناية واستخدام المتجر",
+    "question.quiz": "ما الفرق بين «مراجعة KCODE» وتحليل البشرة؟",
+    "answer.quiz.1": "في «مراجعة KCODE»، يشرح فريقنا تركيبة المنتج وفائدته وطريقة استخدامه. أمّا أداة تحليل البشرة فتستخدم إجاباتك لاقتراح روتين آليًا من المنتجات التي راجعها الفريق.",
+    "answer.quiz.2": "إذا أردت مساعدة في استخدام المنتجات، يمكنك سؤال الفريق. ويحقّ لك الاعتراض على التوصية أو أيّ قرار آخر ناتج عن معالجة بياناتك آليًا. يشارك شخص في مراجعة القرار عند اعتراضك عليه.",
+    "question.account": "كيف أحافظ على أمان حسابي؟",
+    "answer.account.1": "استخدم بيانات صحيحة تخصّك أو لديك إذن باستخدامها. لا تشارك كلمة المرور أو رموز التحقّق. إذا لاحظت تسجيل دخول غير مألوف أو طلبًا لم تُجرِه، غيّر كلمة المرور وتواصل معنا فورًا.",
+    "question.content": "هل يمكنني مشاركة المحتوى وكتابة تقييم؟",
+    "answer.content.1": "يمكنك مشاركة روابط المنتجات والروتينات. تعود حقوق النصوص والصور والشعارات والتصاميم إلى KCODE أو أصحابها. لإعادة استخدام المحتوى تجاريًا، احصل على إذن صاحب الحق، إلا فيما يسمح به القانون.",
+    "answer.content.2": "عند كتابة تقييم، شارك تجربتك الفعلية وتجنّب نشر بيانات شخصية أو محتوى يسيء إلى الآخرين أو ينتهك حقوقهم. تعبّر تقييمات العملاء عن تجاربهم، وتظهر مراجعات فريقنا باسم «مراجعة KCODE».",
+    "section.rights": "الخصوصية وحماية حقوقك",
+    "question.data": "كيف تستخدمون بياناتي لتنفيذ الطلب؟",
+    "answer.data.1": "نعالج البيانات الشخصية اللازمة لتنفيذ طلبك وفقًا لأحكام قانون حماية البيانات الشخصية العُماني ولائحته التنفيذية. نستخدم بيانات الطلب والتواصل لتجهيزه ومتابعته. نزوّد شركة التوصيل ببيانات المستلم اللازمة للتسليم وبالمبلغ المطلوب تحصيله عند الدفع نقدًا.",
+    "answer.data.2": "توضّح سياسة الخصوصية من يتلقّى بياناتك وكيف تمارس حقوقك. يمكنك اختيار حفظ عمليات البحث الأخيرة وقياس سرعة الصفحات بشكل مستقل. الخياران متوقّفان في البداية.",
+    "question.news": "هل أشترك في العروض عند الشراء؟ وكيف أوقف الإشعارات؟",
+    "answer.news.1": "لا. نرسل العروض عبر البريد الإلكتروني فقط بعد موافقتك الكتابية الصريحة. لإلغاء الاشتراك، راسلنا من بريدك المسجّل في النشرة. نوقف الرسائل التسويقية فور تلقّي طلبك ومجانًا.",
+    "answer.news.2": "إلغاء الاشتراك لا يوقف رسائل تأكيد الطلب وتحديثات التوصيل. لطلب إيقاف إشعارات إلكترونية أخرى، أخبرنا بنوعها وكيف تصلك.",
+    "question.complaint": "كيف أقدّم شكوى بشأن طلب من KCODE في عُمان؟",
+    "answer.complaint.1": "راسلنا عبر hello@kcodeskin.com أو من صفحة «تواصل معنا». اشرح ما حدث والحلّ الذي تفضّله، وأضف رقم الطلب إن توفّر. نؤكّد استلام الشكوى ونراجع التفاصيل مع الفريق المعني، ثم نُبلغك بالنتيجة والخطوات التالية.",
+    "answer.complaint.2": "يمكنك أيضًا تقديم شكوى إلى هيئة حماية المستهلك في سلطنة عُمان وفق إجراءاتها. احتفظ بما يثبت الشراء وأيّ مراسلات تدعم شكواك.",
+    "question.law": "أيّ نسخة من الشروط تسري على طلبي؟",
+    "answer.law.1": "تسري على طلبك النسخة التي وافقت عليها عند إرساله. ننشر أي تحديث هنا للطلبات اللاحقة. يمكنك طباعة هذه الشروط للاحتفاظ بنسخة منها.",
+    "answer.law.2": "تخضع هذه الشروط والطلبات التي نوصّلها داخل سلطنة عُمان للقوانين العُمانية. تبقى حقوقك بموجب قانون حماية المستهلك وسائر القوانين المعمول بها محفوظة، بما فيها حقّك في اللجوء إلى الجهات القضائية المختصّة.",
+    "footer.heading": "هل لديك سؤال عن طلبك أو الشروط؟",
+    "footer.email": "راسلنا عبر hello@kcodeskin.com أو اختر موضوعًا لنساعدك في صياغة رسالتك.",
+    "footer.action": "جهّز رسالتك",
+    "footer.top": "العودة إلى الأعلى",
+    "dialog.label": "التواصل مع KCODE",
+    "dialog.close": "إغلاق",
+    "dialog.heading": "جهّز رسالتك",
+    "dialog.instructions": "انسخ النص إلى تطبيق البريد، وأكمل ما بين القوسين ثم أرسله. نسخ الرسالة وحده لا يرسلها ولا يغيّر طلبك.",
+    "dialog.choice": "موضوع الرسالة",
+    "dialog.address": "نسخ العنوان",
+    "dialog.message": "نسخ نص الرسالة",
+    "dialog.caution": "لا تُرفق صورة هوية أو تقريرًا طبيًا، ولا ترسل بيانات بطاقتك أو رمز التحقّق.",
+    "dialog.back": "العودة إلى الشروط",
+    "related.label": "مركز المساعدة",
+    "related.close": "إغلاق",
+    "related.back": "العودة إلى الشروط",
+    "request.correct.title": "تصحيح خطأ في الطلب",
+    "request.correct.body": "أرغب في تصحيح خطأ في طلبي.\nرقم الطلب إن توفّر […]\nالخطأ […]\nالتصحيح المطلوب […]\nأرجو تأكيد إمكان التعديل وتوضيح أيّ فرق في المبلغ قبل تنفيذه.",
+    "request.cancel.title": "طلب الإلغاء",
+    "request.cancel.body": "أرغب في إلغاء طلبي. رقم الطلب إن توفّر […]\nأرجو إبلاغي بحالة الطلب والخطوات المتاحة.",
+    "request.payment.title": "متابعة عملية دفع",
+    "request.payment.body": "خُصم المبلغ ولم يصلني تأكيد الطلب. أرجو التحقّق من حالة الدفع.\nتاريخ الدفع ووقته […]\nالمبلغ بالريال العُماني […]\nرقم الطلب أو مرجع الدفع إن توفّر […]",
+    "request.delay.title": "متابعة التوصيل",
+    "request.delay.body": "أرجو متابعة شحنتي وإبلاغي بموعد الوصول المتوقّع.\nرقم الطلب إن توفّر […]\nتاريخ تأكيد الطلب […]",
+    "request.return.title": "استبدال أو إرجاع",
+    "request.return.body": "أودّ استبدال منتج أو إرجاعه.\nرقم الطلب إن توفّر […]\nاسم المنتج وتاريخ استلامه […]\nالسبب […]\nالخيار الذي أفضّله […]",
+    "request.issue.title": "الإبلاغ عن مشكلة في المنتج",
+    "request.issue.body": "أودّ الإبلاغ عن مشكلة في منتج.\nرقم الطلب إن توفّر […]\nاسم المنتج وتاريخ استلامه […]\nالمشكلة التي لاحظتها […]\nأفضّل [الاستبدال / الإرجاع واسترداد المبلغ].\nأرجو توضيح كيفية تقديم ما يثبت الشراء.",
+    "request.refund.title": "متابعة استرداد المبلغ",
+    "request.refund.body": "أرجو التحقّق من حالة استرداد المبلغ وإبلاغي بكيفية استلامه وموعده المتوقّع.\nرقم الطلب إن توفّر […]\nطريقة الدفع [البطاقة / نقدًا عند الاستلام]",
+    "request.review.title": "الاعتراض على قرار آلي",
+    "request.review.body": "أعترض على قرار آلي يخصّني [اذكر التوصية أو القرار باختصار]. أطلب أن يشارك شخص في مراجعته وأن تبلغوني بالنتيجة.",
+    "request.stop.title": "إلغاء الاشتراك في العروض",
+    "request.stop.body": "أرغب في إيقاف الرسائل التسويقية المرسلة إلى البريد الذي أراسلكم منه.",
+    "request.notifications.title": "إيقاف إشعارات أخرى",
+    "request.notifications.body": "أرغب في إيقاف الإشعارات الإلكترونية التالية […]\nأتلقّاها عبر […]",
+    "request.complaint.title": "تقديم شكوى",
+    "request.complaint.body": "أودّ تقديم شكوى بخصوص […]\nرقم الطلب إن توفّر […]\nما حدث […]\nالحلّ الذي أطلبه […]\nأرجو تأكيد استلام الشكوى وإبلاغي بالخطوة التالية.",
+    "request.question.title": "استفسار عن الشروط",
+    "request.question.body": "لديّ سؤال عن شروط التسوّق في KCODE. أودّ معرفة […]",
+    "ui.collapse": "إغلاق الكل",
+    "ui.expand": "فتح الكل",
+    "ui.hi": "مرحبًا فريق KCODE،",
+    "ui.copy": "نسخ",
+    "ui.copied": "نُسخ نص الرسالة. يمكنك تعديله في تطبيق البريد.",
+    "ui.copiedEmail": "نُسخ عنوان البريد الإلكتروني.",
+    "ui.manual": "حدّد نص الرسالة وانسخه يدويًا.",
+    "ui.manualEmail": "حدّد عنوان البريد وانسخه يدويًا.",
+    "panel.shipping.title": "الشحن والتوصيل",
+    "panel.shipping.1.question": "متابعة طلبك",
+    "panel.shipping.1.answer": "لتتبّع طلبك، سجّل الدخول إلى الحساب الذي استخدمته للشراء. إذا طلبت كضيف أو لم يظهر طلبك، راسلنا وأضف رقم الطلب إن توفّر.",
+    "panel.shipping.2.question": "مرّت 48 ساعة ولم يصل طلبي. ماذا أفعل؟",
+    "panel.shipping.2.answer": "قد يظهر رقم الطلب قبل تأكيده. إذا مرّت 48 ساعة على التأكيد ولم يصلك طلبك، أرسل لنا تاريخ التأكيد ورقم الطلب إن توفّر لنتابع الشحنة معك.",
+    "panel.shipping.3.question": "وصلني منتج تالف أو مختلف عن طلبي. ماذا أفعل؟",
+    "panel.shipping.3.answer": "أخبرنا باسم المنتج الذي وصلك، وصِف التلف أو الفرق بينه وبين ما طلبته. أضف رقم الطلب إن توفّر، واحتفظ بما يثبت شراء المنتج من KCODE.",
+    "panel.suitability.title": "بعد تجربة المنتج",
+    "panel.suitability.1.question": "جرّبت المنتج ولم يناسب بشرتي. هل يمكنني إرجاعه؟",
+    "panel.suitability.1.answer": "إذا كان المنتج سليمًا، فلا يشمله خيار تغيير الرأي بعد فتحه أو استخدامه. إذا اشتبهت في وجود عيب، أخبرنا بما لاحظته لنراجع الحالة.",
+    "panel.suitability.2.question": "اكتشفت عيبًا بعد فتح العبوة. ماذا أفعل؟",
+    "panel.suitability.2.answer": "يمكنك الإبلاغ عن العيب حتى بعد فتح عبوة المنتج. اذكر اسم المنتج وما لاحظته، واحتفظ بما يثبت شراءه من KCODE. إذا اكتشفت العيب بعد أكثر من 15 يومًا من الاستلام، راسلنا لنراجع حالتك وفق حقوقك القانونية.",
+    "panel.returning.title": "الاستبدال والإرجاع",
+    "panel.returning.1.question": "فتحت صندوق الشحن. هل يمكنني إرجاع المنتج؟",
+    "panel.returning.1.answer": "نعم. يمكنك فتح صندوق الشحن. إذا غيّرت رأيك، أبقِ المنتج مغلقًا وغير مستخدم في عبوته الأصلية، وقدّم طلبك خلال 7 أيام من الاستلام.",
+    "panel.returning.2.question": "جرّبت المنتج ولم يناسب بشرتي. هل يمكنني إرجاعه؟",
+    "panel.returning.2.answer": "إذا كان المنتج سليمًا، فلا يشمله خيار تغيير الرأي بعد فتحه أو استخدامه. إذا اشتبهت في وجود عيب، أخبرنا بما لاحظته لنراجع الحالة.",
+    "panel.returning.3.question": "اكتشفت عيبًا بعد فتح العبوة. ماذا أفعل؟",
+    "panel.returning.3.answer": "يمكنك الإبلاغ عن العيب حتى بعد فتح عبوة المنتج. اذكر اسم المنتج وما لاحظته، واحتفظ بما يثبت شراءه من KCODE. إذا اكتشفت العيب بعد أكثر من 15 يومًا من الاستلام، راسلنا لنراجع حالتك وفق حقوقك القانونية.",
+    "panel.returning.4.question": "متى يصلني المبلغ وكيف أتابع استرداده؟",
+    "panel.returning.4.answer": "تختلف مدّة استرداد المبلغ عن مهلة تقديم الطلب. أخبرنا كيف دفعت، وأضف رقم الطلب إن توفّر. نراجع حالة الاسترداد ونوضّح لك كيف سيصلك المبلغ ومتى يُتوقّع وصوله. لا ترسل بيانات بطاقتك أو رمز التحقّق.",
+    "panel.data.title": "من سياسة الخصوصية",
+    "panel.data.1.question": "ما الذي يعرفه مندوب التوصيل عن طلبي؟",
+    "panel.data.1.answer": "نشارك مع شركة التوصيل اسم المستلم ورقم هاتفه وعنوانه وتعليمات التوصيل اللازمة. عند الدفع نقدًا عند الاستلام، نُبلغها أيضًا بالمبلغ المطلوب تحصيله.\n\nنستخدم تفاصيل الطلب لتجهيزه ومتابعة توصيله. اكتفِ في الملاحظات بما يساعد المندوب على الوصول إلى العنوان.",
+    "panel.data.2.question": "ما البيانات المستخدمة للدفع والاسترداد؟",
+    "panel.data.2.answer": "يتولّى مزوّد الدفع معالجة المدفوعات بالبطاقة. لتأكيد الدفع أو متابعة استرداد المبلغ، نراجع بيانات الطلب وطريقة الدفع وحالة العملية ورقمها المرجعي إن وُجد.\n\nعند الاستبدال أو الإرجاع، نراجع تفاصيل المنتج وسبب الطلب وإثبات الشراء عند الحاجة. لا ترسل إلى فريقنا بيانات بطاقتك أو رمز التحقّق.",
+    "panel.data.3.question": "هل يمكنني الاعتراض على توصية آلية؟",
+    "panel.data.3.answer": "نعم. تقترح الأداة روتينك آليًا. يحقّ لك الاعتراض على هذه التوصية أو أيّ قرار آخر ناتج عن معالجة بياناتك آليًا. يشارك أحد أفراد الفريق في مراجعة القرار عند اعتراضك عليه.\n\nإذا كان سؤالك عن ترتيب المنتجات أو طريقة استخدامها، يمكنك طلب مساعدة الفريق مباشرةً.",
+    "panel.data.4.question": "ما حقوقي بشأن بياناتي الشخصية في عُمان؟",
+    "panel.data.4.answer": "يمكنك طلب نسخة واضحة من بياناتك إلكترونيًا أو على الورق، من دون بيانات تكشف هويّة شخص آخر. ويمكنك طلب تصحيح بياناتك أو تحديثها أو حجبها أو حذفها، أو نقلها إلى جهة أخرى تتولّى إدارتها. ننقل البيانات متى ألزمنا القانون بذلك.\n\nيمكنك أيضًا سحب موافقتك، والاعتراض على أيّ قرار آلي وطلب مشاركة شخص في مراجعته. ومن حقّك معرفة ما حدث لبياناتك عند اختراقها والإجراءات المتّخذة وفق الضوابط القانونية.",
+    "panel.cookies.title": "ملفات الارتباط",
+    "panel.cookies.1.question": "ما الفرق بين الخيارين الإضافيين؟",
+    "panel.cookies.1.answer": "حفظ عمليات البحث الأخيرة يتيح لك الرجوع إلى ما بحثت عنه في هذا المتصفّح دون كتابة الاسم من جديد.\n\nقياس سرعة تحميل الصفحات يساعدنا على معرفة الصفحات التي تستغرق وقتًا أطول لتظهر لك، حتى نتمكّن من تحسينها.\n\nيمكنك تفعيل كل خيار على حدة. يبقى كلّ منهما متوقّفًا حتى تسمح به.",
+    "question.seller": "أين أجد بيانات البائع في عُمان؟",
+    "answer.seller.1": "تجد اسم البائع وبياناته قبل إتمام الشراء، ويظهر اسمه ورقم سجله التجاري على فاتورتك. احتفظ بالفاتورة للرجوع إليها عند متابعة طلبك أو تقديم شكوى.",
+    "answer.payment.2": "نزوّدك بفاتورة بالعربية حتى إذا تسوّقت بالإنجليزية. تبيّن الفاتورة المنتجات والكميات والأسعار والضرائب المطبّقة إن وُجدت والرسوم والمبلغ الإجمالي.",
+    "answer.fault.3": "يمكنك الإبلاغ عن العيب حتى بعد فتح عبوة المنتج. إذا اكتشفته بعد أكثر من 15 يومًا من الاستلام، تواصل معنا لنراجع حالتك وفق حقوقك القانونية.",
+    "question.refund": "هل تعني مهلة الإرجاع أنّ المبلغ سيصل خلالها؟",
+    "answer.refund.1": "تبدأ مهلة تقديم طلب الإرجاع من يوم الاستلام. لديك 7 أيام إذا غيّرت رأيك، و15 يومًا عند وجود عيب أو عدم مطابقة. لا تحدّد هاتان المهلتان موعد وصول المبلغ.",
+    "answer.refund.2": "لمتابعة الاسترداد، أخبرنا كيف دفعت وأضف رقم الطلب إن توفّر. نراجع حالة الاسترداد ونوضّح لك كيف سيصلك المبلغ ومتى يُتوقّع وصوله. لا ترسل بيانات بطاقتك أو رمز التحقّق.",
+    "answer.quiz.3": "تساعدك التوصية على اختيار منتجات العناية ولا تُعدّ تشخيصًا طبيًا. تختلف النتائج من بشرة إلى أخرى. اتّبع تعليمات الاستخدام والتحذيرات على العبوة.",
+    "action.seller.1": "كيف أقدّم شكوى؟",
+    "action.prices.1": "رسوم الشحن في عُمان",
+    "action.received.1": "جهّز استفسارًا عن الدفع",
+    "action.received.2": "موعد التوصيل",
+    "action.correct.1": "تواصل بشأن طلبك",
+    "action.correct.2": "جهّز رسالة التصحيح",
+    "action.correct.3": "هل يمكنني الإلغاء؟",
+    "action.soldout.1": "تواصل بشأن طلبك",
+    "action.cancel.1": "جهّز رسالة الإلغاء",
+    "action.cancel.2": "شروط الإرجاع",
+    "action.cancel.3": "خياراتك إذا نفد منتج",
+    "action.delivery.1": "التوصيل وتتبّع الطلب",
+    "action.delivery.2": "جهّز استفسارًا عن شحنتك",
+    "action.mind.1": "جهّز رسالة الإرجاع أو الاستبدال",
+    "action.mind.2": "تفاصيل الاستبدال والإرجاع",
+    "action.fault.1": "جهّز بلاغًا عن المنتج",
+    "action.fault.2": "تواصل بشأن الاستبدال والإرجاع",
+    "action.refund.1": "جهّز استفسارًا عن المبلغ",
+    "action.quiz.1": "اسأل عن روتينك",
+    "action.quiz.2": "اعترض على قرار آلي",
+    "action.quiz.3": "ماذا لو لم يناسبني المنتج؟",
+    "action.account.1": "تواصل معنا",
+    "action.data.1": "من سياسة الخصوصية",
+    "action.data.2": "ملفات الارتباط",
+    "action.data.3": "إدارة اختياراتي",
+    "action.news.1": "إلغاء اشتراك العروض",
+    "action.news.2": "إيقاف إشعارات أخرى",
+    "action.complaint.1": "جهّز شكواك",
+    "action.complaint.2": "تواصل معنا",
+    "action.complaint.3": "خدمة الشكاوى على بوابة عُمان",
+    "panel.data.5.question": "كيف أقدّم طلبًا ومتى أتلقّى القرار؟",
+    "panel.data.5.answer": "أرسل طلبك كتابةً إلى hello@kcodeskin.com وحدّد ما تحتاج إليه. قد نطلب منك معلومات محدودة للتحقّق من هويّتك عبر وسيلة آمنة. لا تُرفق وثائقك الشخصية في الرسالة الأولى.\n\nطلبات سحب الموافقة أو تصحيح البيانات أو تحديثها أو حجبها أو نسخها أو نقلها أو حذفها مجانية. نبتّ فيها خلال 45 يومًا من استلام الطلب. يمكنك طلب وقف المعالجة إلى حين البتّ فيه.\n\nإذا رفضنا الطلب كليًا أو جزئيًا، نُبلغك بالسبب خلال المهلة نفسها. أمّا إيقاف الرسائل التسويقية فننفّذه فور استلام طلبك.",
+    "panel.cookies.2.question": "ماذا يتغيّر إذا اخترت «الضرورية فقط»؟",
+    "panel.cookies.2.answer": "يمكنك البحث عن المنتجات وتسجيل الدخول وإضافة ما تريد إلى سلّتك وإتمام طلبك. نحفظ اختيارك حتى لا نطلبه منك مع كل صفحة.\n\nلن نحفظ عمليات بحثك الجديدة في سجلّ البحث، ولن نقيس سرعة تحميل الصفحات.",
+    "answer.soldout.4": "إذا كان طلبك مؤهّلًا للشحن المجاني ونفد منتج لدينا قبل الشحن، يبقى شحن المنتجات المتوفّرة مجانيًا حتى لو انخفضت قيمتها عن 25 ر.ع.",
+    "answer.delivery.4": "إذا كان طلبك مؤهّلًا للشحن المجاني ونفد منتج لدينا قبل الشحن، يبقى شحن المنتجات المتوفّرة مجانيًا حتى لو انخفضت قيمتها عن 25 ر.ع.",
+    "panel.shipping.4.question": "ماذا لو انخفضت قيمة الطلب بسبب نفاد منتج؟",
+    "panel.shipping.4.answer": "إذا كان طلبك مؤهّلًا للشحن المجاني ونفد منتج لدينا قبل الشحن، يبقى شحن المنتجات المتوفّرة مجانيًا حتى لو انخفضت قيمتها عن 25 ر.ع."
+  },
+  "sections": [
+    {
+      "id": "buy",
+      "titleKey": "section.buy",
+      "questions": [
+        {
+          "id": "check",
+          "titleKey": "question.check",
+          "blocks": [
+            {
+              "element": "p",
+              "textKey": "answer.check.1"
+            }
+          ]
+        },
+        {
+          "id": "seller",
+          "titleKey": "question.seller",
+          "blocks": [
+            {
+              "element": "p",
+              "textKey": "answer.seller.1"
+            }
+          ]
+        },
+        {
+          "id": "prices",
+          "titleKey": "question.prices",
+          "blocks": [
+            {
+              "element": "p",
+              "textKey": "answer.prices.1"
+            },
+            {
+              "element": "p",
+              "textKey": "answer.prices.2"
+            }
+          ]
+        },
+        {
+          "id": "payment",
+          "titleKey": "question.payment",
+          "blocks": [
+            {
+              "element": "p",
+              "textKey": "answer.payment.1"
+            },
+            {
+              "element": "p",
+              "textKey": "answer.payment.2"
+            }
+          ]
+        },
+        {
+          "id": "received",
+          "titleKey": "question.received",
+          "blocks": [
+            {
+              "element": "p",
+              "textKey": "answer.received.1"
+            },
+            {
+              "element": "p",
+              "textKey": "answer.received.2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shipping",
+      "titleKey": "section.shipping",
+      "questions": [
+        {
+          "id": "correct",
+          "titleKey": "question.correct",
+          "blocks": [
+            {
+              "element": "p",
+              "textKey": "answer.correct.1"
+            },
+            {
+              "element": "p",
+              "textKey": "answer.correct.2"
+            },
+            {
+              "element": "p",
+              "textKey": "answer.correct.3"
+            }
+          ]
+        },
+        {
+          "id": "soldout",
+          "titleKey": "question.soldout",
+          "blocks": [
+            {
+              "element": "p",
+              "textKey": "answer.soldout.1"
+            },
+            {
+              "element": "ul",
+              "itemKeys": [
+                "answer.soldout.2.item.1",
+                "answer.soldout.2.item.2",
+                "answer.soldout.2.item.3"
+              ]
+            },
+            {
+              "element": "p",
+              "textKey": "answer.soldout.3"
+            },
+            {
+              "element": "p",
+              "textKey": "answer.soldout.4"
+            }
+          ]
+        },
+        {
+          "id": "cancel",
+          "titleKey": "question.cancel",
+          "blocks": [
+            {
+              "element": "p",
+              "textKey": "answer.cancel.1"
+            },
+            {
+              "element": "p",
+              "textKey": "answer.cancel.2"
+            }
+          ]
+        },
+        {
+          "id": "delivery",
+          "titleKey": "question.delivery",
+          "blocks": [
+            {
+              "element": "p",
+              "textKey": "answer.delivery.1"
+            },
+            {
+              "element": "p",
+              "textKey": "answer.delivery.2"
+            },
+            {
+              "element": "p",
+              "textKey": "answer.delivery.3"
+            },
+            {
+              "element": "p",
+              "textKey": "answer.delivery.4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "returns",
+      "titleKey": "section.returns",
+      "questions": [
+        {
+          "id": "mind",
+          "titleKey": "question.mind",
+          "blocks": [
+            {
+              "element": "p",
+              "textKey": "answer.mind.1"
+            },
+            {
+              "element": "p",
+              "textKey": "answer.mind.2"
+            },
+            {
+              "element": "p",
+              "textKey": "answer.mind.3"
+            }
+          ]
+        },
+        {
+          "id": "fault",
+          "titleKey": "question.fault",
+          "blocks": [
+            {
+              "element": "p",
+              "textKey": "answer.fault.1"
+            },
+            {
+              "element": "p",
+              "textKey": "answer.fault.2"
+            },
+            {
+              "element": "p",
+              "textKey": "answer.fault.3"
+            }
+          ]
+        },
+        {
+          "id": "refund",
+          "titleKey": "question.refund",
+          "blocks": [
+            {
+              "element": "p",
+              "textKey": "answer.refund.1"
+            },
+            {
+              "element": "p",
+              "textKey": "answer.refund.2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "care",
+      "titleKey": "section.care",
+      "questions": [
+        {
+          "id": "quiz",
+          "titleKey": "question.quiz",
+          "blocks": [
+            {
+              "element": "p",
+              "textKey": "answer.quiz.1"
+            },
+            {
+              "element": "p",
+              "textKey": "answer.quiz.2"
+            },
+            {
+              "element": "p",
+              "textKey": "answer.quiz.3"
+            }
+          ]
+        },
+        {
+          "id": "account",
+          "titleKey": "question.account",
+          "blocks": [
+            {
+              "element": "p",
+              "textKey": "answer.account.1"
+            }
+          ]
+        },
+        {
+          "id": "content",
+          "titleKey": "question.content",
+          "blocks": [
+            {
+              "element": "p",
+              "textKey": "answer.content.1"
+            },
+            {
+              "element": "p",
+              "textKey": "answer.content.2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rights",
+      "titleKey": "section.rights",
+      "questions": [
+        {
+          "id": "data",
+          "titleKey": "question.data",
+          "blocks": [
+            {
+              "element": "p",
+              "textKey": "answer.data.1"
+            },
+            {
+              "element": "p",
+              "textKey": "answer.data.2"
+            }
+          ]
+        },
+        {
+          "id": "news",
+          "titleKey": "question.news",
+          "blocks": [
+            {
+              "element": "p",
+              "textKey": "answer.news.1"
+            },
+            {
+              "element": "p",
+              "textKey": "answer.news.2"
+            }
+          ]
+        },
+        {
+          "id": "complaint",
+          "titleKey": "question.complaint",
+          "blocks": [
+            {
+              "element": "p",
+              "textKey": "answer.complaint.1"
+            },
+            {
+              "element": "p",
+              "textKey": "answer.complaint.2"
+            }
+          ]
+        },
+        {
+          "id": "law",
+          "titleKey": "question.law",
+          "blocks": [
+            {
+              "element": "p",
+              "textKey": "answer.law.1"
+            },
+            {
+              "element": "p",
+              "textKey": "answer.law.2"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "routes": {
+    "page": "/terms?lang=ar",
+    "buy": "/terms?lang=ar#buy",
+    "check": "/terms?lang=ar#check",
+    "prices": "/terms?lang=ar#prices",
+    "payment": "/terms?lang=ar#payment",
+    "received": "/terms?lang=ar#received",
+    "shipping": "/terms?lang=ar#shipping",
+    "correct": "/terms?lang=ar#correct",
+    "soldout": "/terms?lang=ar#soldout",
+    "cancel": "/terms?lang=ar#cancel",
+    "delivery": "/terms?lang=ar#delivery",
+    "returns": "/terms?lang=ar#returns",
+    "mind": "/terms?lang=ar#mind",
+    "fault": "/terms?lang=ar#fault",
+    "care": "/terms?lang=ar#care",
+    "quiz": "/terms?lang=ar#quiz",
+    "account": "/terms?lang=ar#account",
+    "content": "/terms?lang=ar#content",
+    "rights": "/terms?lang=ar#rights",
+    "data": "/terms?lang=ar#data",
+    "news": "/terms?lang=ar#news",
+    "complaint": "/terms?lang=ar#complaint",
+    "law": "/terms?lang=ar#law",
+    "seller": "/terms?lang=ar#seller",
+    "refund": "/terms?lang=ar#refund"
+  },
+  "answerLinks": {
+    "check": [],
+    "prices": [
+      {
+        "textKey": "action.prices.1",
+        "href": "#delivery"
+      }
+    ],
+    "payment": [],
+    "received": [
+      {
+        "textKey": "action.received.1",
+        "data-choice": "payment"
+      },
+      {
+        "textKey": "action.received.2",
+        "href": "#delivery"
+      }
+    ],
+    "correct": [
+      {
+        "textKey": "action.correct.1",
+        "href": "/contact?lang=ar&topic=order#kcc-box"
+      },
+      {
+        "textKey": "action.correct.2",
+        "data-choice": "correct"
+      },
+      {
+        "textKey": "action.correct.3",
+        "href": "#cancel"
+      }
+    ],
+    "soldout": [
+      {
+        "textKey": "action.soldout.1",
+        "href": "/contact?lang=ar&topic=order#kcc-box"
+      }
+    ],
+    "cancel": [
+      {
+        "textKey": "action.cancel.1",
+        "data-choice": "cancel"
+      },
+      {
+        "textKey": "action.cancel.2",
+        "href": "#mind"
+      },
+      {
+        "textKey": "action.cancel.3",
+        "href": "#soldout"
+      }
+    ],
+    "delivery": [
+      {
+        "textKey": "action.delivery.1",
+        "data-more": "shipping",
+        "href": "/shipping-policy?lang=ar#tracking"
+      },
+      {
+        "textKey": "action.delivery.2",
+        "data-choice": "delay"
+      }
+    ],
+    "mind": [
+      {
+        "textKey": "action.mind.1",
+        "data-choice": "return"
+      },
+      {
+        "textKey": "action.mind.2",
+        "data-more": "returning",
+        "href": "/return-policy?lang=ar#steps"
+      }
+    ],
+    "fault": [
+      {
+        "textKey": "action.fault.1",
+        "data-choice": "issue"
+      },
+      {
+        "textKey": "action.fault.2",
+        "href": "/contact?lang=ar&topic=return#kcc-box"
+      }
+    ],
+    "quiz": [
+      {
+        "textKey": "action.quiz.1",
+        "href": "/contact?lang=ar&topic=routine#kcc-box"
+      },
+      {
+        "textKey": "action.quiz.2",
+        "data-choice": "review"
+      },
+      {
+        "textKey": "action.quiz.3",
+        "data-more": "suitability",
+        "href": "/return-policy?lang=ar#skin"
+      }
+    ],
+    "account": [
+      {
+        "textKey": "action.account.1",
+        "href": "/contact?lang=ar&topic=other#kcc-box"
+      }
+    ],
+    "content": [],
+    "data": [
+      {
+        "textKey": "action.data.1",
+        "data-more": "data",
+        "href": "/privacy-policy?lang=ar#orders"
+      },
+      {
+        "textKey": "action.data.2",
+        "data-more": "cookies",
+        "href": "/cookie-policy?lang=ar"
+      },
+      {
+        "textKey": "action.data.3",
+        "href": "/cookie-policy?lang=ar#cookie-settings"
+      }
+    ],
+    "news": [
+      {
+        "textKey": "action.news.1",
+        "data-choice": "stop"
+      },
+      {
+        "textKey": "action.news.2",
+        "data-choice": "notifications"
+      }
+    ],
+    "complaint": [
+      {
+        "textKey": "action.complaint.1",
+        "data-choice": "complaint"
+      },
+      {
+        "textKey": "action.complaint.2",
+        "href": "/contact?lang=ar&topic=other#kcc-box"
+      },
+      {
+        "textKey": "action.complaint.3",
+        "href": "https://gov.om/ar/w/submit-a-complaint-related-to-services-and-products"
+      }
+    ],
+    "law": [],
+    "seller": [
+      {
+        "textKey": "action.seller.1",
+        "href": "#complaint"
+      }
+    ],
+    "refund": [
+      {
+        "textKey": "action.refund.1",
+        "data-choice": "refund"
+      }
+    ]
+  },
+  "pageActions": {
+    "correct": "#correct",
+    "print": "window.print",
+    "helpDraft": "question"
+  },
+  "initiallyOpen": [
+    "check"
+  ],
+  "relatedRoutes": {
+    "shipping": "/shipping-policy?lang=ar",
+    "returning": "/return-policy?lang=ar",
+    "suitability": "/return-policy?lang=ar#skin",
+    "data": "/privacy-policy?lang=ar",
+    "cookies": "/cookie-policy?lang=ar"
+  },
+  "meta": {
+    "title": "شروط الشراء والدفع والتوصيل في عُمان | KCODE",
+    "description": "راجع شروط الشراء من KCODE في عُمان. تعرّف على طرق الدفع، وكيفية تصحيح طلبك أو إلغائه، وخياراتك إذا نفد منتج من روتينك، وحقوقك عند الإرجاع."
+  }
+}

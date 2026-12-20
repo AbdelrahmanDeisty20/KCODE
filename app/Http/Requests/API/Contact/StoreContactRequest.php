@@ -22,19 +22,30 @@ class StoreContactRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'title'   => ['required', 'string', 'max:255'],
-            'message' => ['required', 'string'],
-            'phone'   => ['required', 'string', 'max:50'],
-            'email'   => ['required', 'email', 'max:255'],
+            'topic'           => ['nullable', 'string', 'in:product,routine,order,return,other,general'],
+            'title'           => ['required', 'string', 'max:255'],
+            'message'         => ['required', 'string', 'max:2000'],
+            'phone'           => ['nullable', 'string', 'max:50'],
+            'email'           => ['required', 'email', 'max:255'],
+            'products'        => ['nullable', 'array', 'max:2'],
+            'products.*.sku'  => ['required_with:products', 'string', 'max:64'],
+            'products.*.name' => ['nullable', 'string', 'max:255'],
+            'products.*.brand'=> ['nullable', 'string', 'max:150'],
+            'products.*.size' => ['nullable', 'string', 'max:100'],
+            'routine'         => ['nullable', 'array'],
+            'routine.id'      => ['required_with:routine', 'string', 'max:64'],
+            'routine.title'   => ['nullable', 'string', 'max:255'],
+            'order'           => ['nullable', 'string', 'max:100'],
+            'order_reference' => ['nullable', 'string', 'max:100'],
         ];
     }
 
     public function messages(): array
     {
         return [
+            'topic.in'         => 'موضوع الرسالة غير صالح.',
             'title.required'   => 'عنوان الرسالة مطلوب.',
             'message.required' => 'نص الرسالة مطلوب.',
-            'phone.required'   => 'رقم الهاتف مطلوب.',
             'email.required'   => 'البريد الإلكتروني مطلوب.',
             'email.email'      => 'يرجى إدخال بريد إلكتروني صحيح.',
         ];
