@@ -32,6 +32,7 @@ use App\Http\Controllers\API\Genral\ReviewController;
 use App\Http\Controllers\API\Genral\RoutineController;
 use App\Http\Controllers\API\Genral\RoutineGoalController;
 use App\Http\Controllers\API\Genral\SettingController;
+use App\Http\Controllers\API\Genral\SkincareGuideController;
 use App\Http\Controllers\API\Genral\SkinController;
 use App\Http\Middleware\CheckBlogAuthor;
 use App\Http\Middleware\SetLang;
@@ -307,9 +308,16 @@ Route::middleware([SetLang::class, 'throttle:api-general'])->group(function () {
         Route::get('/reviews/general', 'genralReview');
     });
 
-    // Care Guide Routes (دليل العناية)
+    // Care Guide Routes (دليل العناية - نافذة التعريف المختصرة)
     Route::controller(CareGuideController::class)->group(function () {
         Route::get('/care-guide', 'index');
+    });
+
+    // Skincare Guide Articles Routes (دليل العناية والمقالات التعليمية الكاملة)
+    Route::controller(SkincareGuideController::class)->prefix('skincare-guide')->group(function () {
+        Route::get('/', 'index');
+        Route::get('/search', 'search');
+        Route::get('/{slug}', 'show');
     });
 
     // Product Selection Criteria Routes (كيف نراجع ونختار المنتجات)

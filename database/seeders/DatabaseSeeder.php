@@ -29,6 +29,8 @@ class DatabaseSeeder extends Seeder
             'product_images',
             'blogs',
             'blogs/categories',
+            'skincare-guide',
+            'skincare-guide/covers',
         ];
 
         foreach ($imageDirs as $dir) {
@@ -77,6 +79,7 @@ class DatabaseSeeder extends Seeder
             SyncAllR479ProductsSeeder::class,
             BackfillEnglishProductPdpSeeder::class,
             CareGuideSeeder::class,
+            SyncSkincareGuideSeeder::class,
         ]);
 
         // User::factory(10)->create();

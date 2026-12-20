@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Models\Blog;
 use App\Models\BlogCategory;
+use App\Models\SkincareGuideArticle;
 use App\Support\StaticCache;
 use Illuminate\Support\Facades\Response;
 
@@ -24,6 +25,10 @@ class SitemapService
                 ->where('slug', 'not like', '%test%')
                 ->select(['slug', 'updated_at', 'created_at'])
                 ->latest('updated_at')
+                ->get();
+            $guideArticles = SkincareGuideArticle::active()
+                ->select(['slug', 'updated_at', 'created_at'])
+                ->orderBy('sort_order')
                 ->get();
             $categories = BlogCategory::select(['slug', 'updated_at', 'created_at'])->latest('updated_at')->get();
             $products = \App\Models\Product::where('status', 'active')->select(['id', 'sku', 'updated_at'])->get();
@@ -80,6 +85,30 @@ class SitemapService
                 $xml .= '    <changefreq>weekly</changefreq>' . PHP_EOL;
                 $xml .= '    <priority>0.8</priority>' . PHP_EOL;
                 $xml .= '  </url>' . PHP_EOL;
+            }
+
+            // Skincare Guide Index & Articles
+            if ($guideArticles->isNotEmpty()) {
+                $xml .= '  <url>' . PHP_EOL;
+                $xml .= '    <loc>' . htmlspecialchars($baseUrl . '/skincare-guide') . '</loc>' . PHP_EOL;
+                $xml .= '    <changefreq>weekly</changefreq>' . PHP_EOL;
+                $xml .= '    <priority>0.8</priority>' . PHP_EOL;
+                $xml .= '  </url>' . PHP_EOL;
+
+                foreach ($guideArticles as $article) {
+                    if (empty($article->slug)) {
+                        continue;
+                    }
+                    $date = $article->updated_at ?? $article->created_at ?? now();
+                    $lastMod = is_string($date) ? date('c', strtotime($date)) : $date->toAtomString();
+
+                    $xml .= '  <url>' . PHP_EOL;
+                    $xml .= '    <loc>' . htmlspecialchars($baseUrl . '/skincare-guide/' . $article->slug) . '</loc>' . PHP_EOL;
+                    $xml .= '    <lastmod>' . $lastMod . '</lastmod>' . PHP_EOL;
+                    $xml .= '    <changefreq>weekly</changefreq>' . PHP_EOL;
+                    $xml .= '    <priority>0.8</priority>' . PHP_EOL;
+                    $xml .= '  </url>' . PHP_EOL;
+                }
             }
 
             // Categories
