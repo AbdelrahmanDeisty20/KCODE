@@ -230,6 +230,13 @@ class ImportApprovedEnglishPackSeeder extends Seeder
             $product->seo_meta_title_en = "{$fullTitle} | KCODE";
             $product->og_title_en = "{$fullTitle} | KCODE";
             $product->image_alt_en = $sizeDisplay !== '' ? "{$fullTitle}, {$sizeDisplay}" : $fullTitle;
+
+            // Keep Arabic SEO titles & alt synced with updated brand/product naming without altering Arabic size
+            $product->ar_product_title_seo = "{$fullTitle} | KCODE";
+            $product->seo_meta_title_ar = "{$fullTitle} | KCODE";
+            $product->og_title_ar = "{$fullTitle} | KCODE";
+            $arSize = trim((string) ($product->size ?? ''));
+            $product->image_alt_ar = $arSize !== '' ? "{$fullTitle}, {$arSize}" : $fullTitle;
         }
 
         $this->applyProductBenefitsAndUsageJson($product, $sku, $meta, $binding, $enPack, $description, $caution);
@@ -326,6 +333,16 @@ class ImportApprovedEnglishPackSeeder extends Seeder
 
         if (in_array($sku, ['KC0029', 'KC0076'], true) && !empty($meta['size_display_en'])) {
             $usageJson['size_display_en'] = trim((string) $meta['size_display_en']);
+        }
+
+        // Guard against English leaking into usage_frequency_ar column in DB (e.g. KC0076 on Live)
+        $hasArabicFreq = is_string($product->usage_frequency_ar)
+            && preg_match('/[\x{0600}-\x{06FF}]/u', $product->usage_frequency_ar) === 1;
+        if (!$hasArabicFreq) {
+            $arTiming = $usageJson['timing'] ?? ($existingTiles[0]['text'] ?? null);
+            $product->usage_frequency_ar = (is_string($arTiming) && preg_match('/[\x{0600}-\x{06FF}]/u', $arTiming) === 1)
+                ? $arTiming
+                : 'صباحًا ومساءً';
         }
 
         $extraSpecs = [];
@@ -608,21 +625,53 @@ class ImportApprovedEnglishPackSeeder extends Seeder
             if (($variant['id'] ?? null) === 'mask') {
                 // Localize mask variant metadata and every step (including Overnight Mask)
                 $hasToner = false;
+                $hasEssence = false;
                 foreach ($variant['steps'] ?? [] as $s) {
                     $roleText = strtolower((string) (($s['role'] ?? '') . ' ' . ($s['role_en'] ?? '')));
                     if (str_contains($roleText, 'toner') || str_contains($roleText, 'التونر')) {
                         $hasToner = true;
-                        break;
+                    }
+                    if (str_contains($roleText, 'essence') || str_contains($roleText, 'الإسنس')) {
+                        $hasEssence = true;
                     }
                 }
-                $maskNoteDefault = $hasToner
-                    ? 'On mask nights, the overnight mask replaces your night moisturizer as the final evening step after cleansing, toner, and serum.'
-                    : 'On mask nights, use the overnight mask in place of your night moisturizer.';
+
+                if ($slug === 'pigmentation' || $rid === '231') {
+                    $maskNoteDefault = 'On mask nights, the overnight mask replaces your night moisturizer as the final evening step after cleansing and the ANUA serum (on a night without Retino-Mela).';
+                    if (is_string($variant['note'] ?? null) && str_contains($variant['note'], 'بعد التنظيف والسيروم')) {
+                        $variant['note'] = str_replace(
+                            'بعد التنظيف والسيروم.',
+                            'بعد التنظيف وسيروم ANUA (في ليلة من دون Retino-Mela).',
+                            $variant['note']
+                        );
+                    }
+                } elseif ($hasToner) {
+                    $maskNoteDefault = 'On mask nights, the overnight mask replaces your night moisturizer as the final evening step after cleansing, toner, and serum.';
+                    if (is_string($variant['note'] ?? null) && str_contains($variant['note'], 'بعد التنظيف والسيروم')) {
+                        $variant['note'] = str_replace(
+                            'بعد التنظيف والسيروم.',
+                            'بعد التنظيف والتونر والسيروم.',
+                            $variant['note']
+                        );
+                    }
+                } elseif ($hasEssence) {
+                    $maskNoteDefault = 'On mask nights, the overnight mask replaces your night moisturizer as the final evening step after cleansing, essence, and serum.';
+                    if (is_string($variant['note'] ?? null) && str_contains($variant['note'], 'بعد التنظيف والسيروم')) {
+                        $variant['note'] = str_replace(
+                            'بعد التنظيف والسيروم.',
+                            'بعد التنظيف والإسنس والسيروم.',
+                            $variant['note']
+                        );
+                    }
+                } else {
+                    $maskNoteDefault = 'On mask nights, use the overnight mask in place of your night moisturizer.';
+                }
 
                 $variant['label_en'] = $variant['label_en'] ?? 'Mask Night (Instead of Moisturizer)';
                 $variant['badge_en'] = $variant['badge_en'] ?? '2–3 times weekly (instead of night moisturizer)';
-                if ($hasToner && is_string($variant['note_en'] ?? null)
-                    && str_contains($variant['note_en'], 'after cleansing and serum')
+                if (($slug === 'pigmentation' || $rid === '231' || $hasToner || $hasEssence)
+                    && (is_string($variant['note_en'] ?? null) && str_contains($variant['note_en'], 'after cleansing and serum')
+                        || empty($variant['note_en']))
                 ) {
                     $variant['note_en'] = $maskNoteDefault;
                 } else {
@@ -814,6 +863,8 @@ class ImportApprovedEnglishPackSeeder extends Seeder
             }
         }
 
+        $this->reconcileAndCleanSubCategories();
+
         // 3. Concerns (IDs 1..9 + optional 10..11)
         $concernMap = [
             1  => ['ar' => ['الحبوب والبثور'],              'en' => ['Acne & Blemishes', 'Breakouts']],
@@ -980,6 +1031,141 @@ class ImportApprovedEnglishPackSeeder extends Seeder
             $policy->content_ar = $ar;
             $policy->content_en = $en;
             $policy->save();
+        }
+    }
+
+    /**
+     * Canonical bilingual names for all official KCODE sub-categories (keyed by lowercase EN name).
+     * Shared by both fresh ProductSeeder runs and idempotent ImportApprovedEnglishPackSeeder cleanups.
+     *
+     * @return array<string, array{ar: string, en: string, category_en?: string}>
+     */
+    public static function canonicalSubCategoryLabels(): array
+    {
+        return [
+            'toner pads'               => ['ar' => 'وسادات تونر',                 'en' => 'Toner pads',                  'category_en' => 'Toners'],
+            'toner'                    => ['ar' => 'تونر',                        'en' => 'Toner',                       'category_en' => 'Toners'],
+            'essence'                  => ['ar' => 'إسنس',                        'en' => 'Essence',                     'category_en' => 'Essences'],
+            'hydrocolloid pimple patches' => ['ar' => 'لصقات هيدروكولويد للحبوب', 'en' => 'Hydrocolloid pimple patches', 'category_en' => 'Spot Treatment'],
+            'micellar cleansing water' => ['ar' => 'ماء تنظيف ميسيلار',           'en' => 'Micellar cleansing water',    'category_en' => 'Cleansers'],
+            'active spot patch'        => ['ar' => 'لصقات موضعية للحبوب',         'en' => 'Active Spot Patch',           'category_en' => 'Spot Treatment'],
+            'cleansing balm'           => ['ar' => 'بلسم منظف',                   'en' => 'Cleansing Balm',              'category_en' => 'Cleansers'],
+            'cleansing bar'            => ['ar' => 'لوح تنظيف للوجه',             'en' => 'Cleansing Bar',               'category_en' => 'Cleansers'],
+            'cleansing foam'           => ['ar' => 'غسول رغوي',                   'en' => 'Cleansing Foam',              'category_en' => 'Cleansers'],
+            'cleansing gel'            => ['ar' => 'غسول جل',                     'en' => 'Cleansing Gel',               'category_en' => 'Cleansers'],
+            'cleansing oil'            => ['ar' => 'زيت تنظيف',                   'en' => 'Cleansing Oil',               'category_en' => 'Cleansers'],
+            'cleansing powder'         => ['ar' => 'بودرة تنظيف مقشرة',           'en' => 'Cleansing Powder',            'category_en' => 'Cleansers'],
+            'exfoliating liquid'       => ['ar' => 'سائل مقشر',                   'en' => 'Exfoliating Liquid',          'category_en' => 'Exfoliants'],
+            'exfoliating pad'          => ['ar' => 'وسادات تقشير',                'en' => 'Exfoliating Pad',             'category_en' => 'Exfoliants'],
+            'exfoliating serum'        => ['ar' => 'سيروم مقشر',                  'en' => 'Exfoliating Serum',           'category_en' => 'Exfoliants'],
+            'peeling gel'              => ['ar' => 'جل تقشير',                    'en' => 'Peeling Gel',                 'category_en' => 'Exfoliants'],
+            'eye balm'                 => ['ar' => 'بلسم للعين',                  'en' => 'Eye Balm',                    'category_en' => 'Eye care'],
+            'eye cream'                => ['ar' => 'كريم للعين',                  'en' => 'Eye Cream',                   'category_en' => 'Eye care'],
+            'eye patch'                => ['ar' => 'لصقات تحت العين',             'en' => 'Eye Patch',                   'category_en' => 'Eye care'],
+            'eye serum'                => ['ar' => 'سيروم للعين',                 'en' => 'Eye Serum',                   'category_en' => 'Eye care'],
+            'melting patch'            => ['ar' => 'لصقات ذائبة',                 'en' => 'Melting Patch',               'category_en' => 'Masks'],
+            'overnight mask'           => ['ar' => 'ماسك ليلي',                   'en' => 'Overnight Mask',              'category_en' => 'Masks'],
+            'overnight mask (peel-off)' => ['ar' => 'ماسك ليلي يُقشّر صباحاً',    'en' => 'Overnight Mask (Peel-off)',   'category_en' => 'Masks'],
+            'sheet/hydrogel mask'      => ['ar' => 'ماسك ورقي وهيدروجيل',         'en' => 'Sheet/Hydrogel Mask',         'category_en' => 'Masks'],
+            'wash-off clay mask'       => ['ar' => 'ماسك طيني يُشطف',             'en' => 'Wash-off Clay Mask',          'category_en' => 'Masks'],
+            'bi-phase cream mist'      => ['ar' => 'رذاذ كريمي ثنائي الطبقة',     'en' => 'Bi-phase Cream Mist',         'category_en' => 'Toners'],
+            'capsule mist'             => ['ar' => 'رذاذ كبسولات مرطب',           'en' => 'Capsule Mist',                'category_en' => 'Toners'],
+            'serum mist'               => ['ar' => 'سيروم رذاذ',                  'en' => 'Serum Mist',                  'category_en' => 'Toners'],
+            'soothing mist'            => ['ar' => 'رذاذ مهدئ',                   'en' => 'Soothing Mist',               'category_en' => 'Toners'],
+            'capsule cream'            => ['ar' => 'كريم كبسولات',                'en' => 'Capsule Cream',               'category_en' => 'Moisturizers'],
+            'cream'                    => ['ar' => 'كريم مرطب',                   'en' => 'Cream',                       'category_en' => 'Moisturizers'],
+            'lotion'                   => ['ar' => 'لوشن مرطب',                   'en' => 'Lotion',                      'category_en' => 'Moisturizers'],
+            'spicule cream'            => ['ar' => 'كريم سبيكيول',                'en' => 'Spicule Cream',               'category_en' => 'Moisturizers'],
+            'booster'                  => ['ar' => 'معزز للبشرة',                 'en' => 'Booster',                     'category_en' => 'Serums & ampoules'],
+            'oil'                      => ['ar' => 'زيت للبشرة',                  'en' => 'Oil',                         'category_en' => 'Serums & ampoules'],
+            'serum'                    => ['ar' => 'سيروم',                       'en' => 'Serum',                       'category_en' => 'Serums & ampoules'],
+            'spicule shot'             => ['ar' => 'سيروم سبيكيول',                'en' => 'Spicule Shot',                'category_en' => 'Serums & ampoules'],
+            'sun cream'                => ['ar' => 'كريم واقي شمس',               'en' => 'Sun Cream',                   'category_en' => 'Sunscreens'],
+            'sun essence'              => ['ar' => 'إسنس واقي شمس',               'en' => 'Sun Essence',                 'category_en' => 'Sunscreens'],
+            'sun gel'                  => ['ar' => 'جل واقي شمس',                 'en' => 'Sun Gel',                     'category_en' => 'Sunscreens'],
+            'sun serum'                => ['ar' => 'سيروم واقي شمس',              'en' => 'Sun Serum',                   'category_en' => 'Sunscreens'],
+            'sun stick'                => ['ar' => 'ستيك واقي شمس',               'en' => 'Sun Stick',                   'category_en' => 'Sunscreens'],
+            'exfoliating toner'        => ['ar' => 'تونر مقشر',                   'en' => 'Exfoliating Toner',           'category_en' => 'Toners'],
+            'toner mist'               => ['ar' => 'تونر رذاذ',                   'en' => 'Toner Mist',                  'category_en' => 'Toners'],
+            'body cleanser'            => ['ar' => 'غسول للجسم',                  'en' => 'Body Cleanser',               'category_en' => 'Body care'],
+            'body exfoliating spray'   => ['ar' => 'بخاخ مقشر للجسم',             'en' => 'Body Exfoliating Spray',      'category_en' => 'Body care'],
+            'body peeling treatment'   => ['ar' => 'مقشر للجسم',                  'en' => 'Body Peeling Treatment',      'category_en' => 'Body care'],
+            'body wash'                => ['ar' => 'سائل استحمام للجسم',          'en' => 'Body Wash',                   'category_en' => 'Body care'],
+            'neck cream'               => ['ar' => 'كريم للرقبة',                 'en' => 'Neck Cream',                  'category_en' => 'Body care'],
+            'lip mask'                 => ['ar' => 'ماسك للشفاه',                 'en' => 'Lip Mask',                    'category_en' => 'Masks'],
+            'lip serum'                => ['ar' => 'سيروم للشفاه',                'en' => 'Lip Serum',                   'category_en' => 'Serums & ampoules'],
+        ];
+    }
+
+    /**
+     * Deduplicate repeated sub_categories (e.g. duplicate 'Toner' / 'Active Spot Patch')
+     * and replace generic/sentence-long Arabic labels with canonical sub-category titles.
+     */
+    private function reconcileAndCleanSubCategories(): void
+    {
+        $canonicalMap = self::canonicalSubCategoryLabels();
+        $aliasToCanonicalKey = [
+            'toner pad'          => 'toner pads',
+            'hydrocolloid patch' => 'hydrocolloid pimple patches',
+            'micellar water'     => 'micellar cleansing water',
+        ];
+        $protectedIds = [8, 9, 29, 33, 46];
+
+        $spotCategoryId = Category::where('name_en', 'Spot Treatment')->value('id');
+        $categoriesByEnLower = Category::all()->keyBy(fn (Category $c) => strtolower(trim((string) $c->name_en)));
+
+        $grouped = SubCategory::withCount('products')->orderBy('id')->get()->groupBy(function (SubCategory $sub) use ($aliasToCanonicalKey) {
+            $rawLower = strtolower(trim((string) $sub->name_en));
+
+            return $aliasToCanonicalKey[$rawLower] ?? $rawLower;
+        });
+
+        foreach ($grouped as $canonicalKey => $rows) {
+            $meta = $canonicalMap[$canonicalKey] ?? null;
+
+            if ($rows->count() > 1) {
+                $expectedCategoryId = null;
+                if ($meta && !empty($meta['category_en'])) {
+                    $catKey = strtolower($meta['category_en']);
+                    $expectedCategoryId = $categoriesByEnLower->get($catKey)?->id;
+                }
+
+                $keeper = $rows->first(fn (SubCategory $r) => in_array((int) $r->id, $protectedIds, true))
+                    ?? ($expectedCategoryId ? $rows->firstWhere('category_id', $expectedCategoryId) : null)
+                    ?? $rows->sortByDesc('products_count')->first()
+                    ?? $rows->first();
+
+                $dupIds = $rows->where('id', '!=', $keeper->id)->pluck('id')->all();
+                if ($dupIds !== []) {
+                    Product::whereIn('sub_category_id', $dupIds)->update(['sub_category_id' => $keeper->id]);
+                    SubCategory::whereIn('id', $dupIds)->delete();
+                }
+            } else {
+                $keeper = $rows->first();
+            }
+
+            if (!$keeper) {
+                continue;
+            }
+
+            if ($meta) {
+                $dirty = false;
+                if ($keeper->name_ar !== $meta['ar']) {
+                    $keeper->name_ar = $meta['ar'];
+                    $dirty = true;
+                }
+                if ($keeper->name_en !== $meta['en']) {
+                    $keeper->name_en = $meta['en'];
+                    $dirty = true;
+                }
+                if ($canonicalKey === 'active spot patch' && $spotCategoryId && (int) $keeper->category_id !== (int) $spotCategoryId) {
+                    $keeper->category_id = $spotCategoryId;
+                    $dirty = true;
+                }
+                if ($dirty) {
+                    $keeper->save();
+                }
+            }
         }
     }
 }

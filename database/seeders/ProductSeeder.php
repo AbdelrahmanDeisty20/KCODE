@@ -202,9 +202,12 @@ class ProductSeeder extends Seeder
             }
 
             $subCategoryNameEn = $rawSubCategory ?: $categoryName;
-            $subCategoryNameAr = !empty($pData['sub_category_label_ar'])
-                ? $pData['sub_category_label_ar']
-                : ($categoryTranslations[$categoryName] ?? $subCategoryNameEn);
+            $canonicalSub = ImportApprovedEnglishPackSeeder::canonicalSubCategoryLabels()[strtolower($subCategoryNameEn)] ?? null;
+            $subCategoryNameEn = $canonicalSub['en'] ?? $subCategoryNameEn;
+            $subCategoryNameAr = $canonicalSub['ar']
+                ?? (!empty($pData['sub_category_label_ar'])
+                    ? $pData['sub_category_label_ar']
+                    : ($categoryTranslations[$categoryName] ?? $subCategoryNameEn));
 
             $subCategory = SubCategory::updateOrCreate(
                 ['name_en' => $subCategoryNameEn, 'category_id' => $category->id],

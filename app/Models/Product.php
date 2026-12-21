@@ -792,7 +792,18 @@ class Product extends Model
     public function getUsageFrequencyAttribute()
     {
         if ($this->isArabicLocale()) {
-            $freq = $this->usage_frequency_ar ?: ($this->usage_instructions_json['timing'] ?? null);
+            $freq = $this->usage_frequency_ar;
+            $hasArabic = is_string($freq) && preg_match('/[\x{0600}-\x{06FF}]/u', $freq) === 1;
+            if ($hasArabic) {
+                return $freq;
+            }
+
+            $jsonTiming = is_array($this->usage_instructions_json)
+                ? ($this->usage_instructions_json['timing'] ?? null)
+                : null;
+            if (is_string($jsonTiming) && preg_match('/[\x{0600}-\x{06FF}]/u', $jsonTiming) === 1) {
+                return $jsonTiming;
+            }
 
             return $freq ?: 'استخدام يومي';
         }

@@ -404,24 +404,33 @@ class PresetRoutineEnglishBuilder
         }
         if (!empty($guide['pm_variants']) && is_array($guide['pm_variants'])) {
             $variantTranslations = $copy['variants'] ?? [];
-            $guide['pm_variants'] = array_map(function ($variant) use ($variantTranslations) {
+            $guide['pm_variants'] = array_map(function ($variant) use ($variantTranslations, $slug) {
                 if (!is_array($variant)) {
                     return $variant;
                 }
                 $id = (string) ($variant['id'] ?? '');
                 $hasToner = false;
+                $hasEssence = false;
                 if (!empty($variant['steps']) && is_array($variant['steps'])) {
                     foreach ($variant['steps'] as $s) {
                         $roleText = strtolower((string) (($s['role'] ?? '') . ' ' . ($s['role_en'] ?? '')));
                         if (str_contains($roleText, 'toner') || str_contains($roleText, 'التونر')) {
                             $hasToner = true;
-                            break;
+                        }
+                        if (str_contains($roleText, 'essence') || str_contains($roleText, 'الإسنس')) {
+                            $hasEssence = true;
                         }
                     }
                 }
-                $maskNoteDefault = $hasToner
-                    ? 'On mask nights, the overnight mask replaces your night moisturizer as the final evening step after cleansing, toner, and serum.'
-                    : 'On mask nights, the overnight mask replaces your night moisturizer as the final evening step after cleansing and serum.';
+                if ($slug === 'pigmentation') {
+                    $maskNoteDefault = 'On mask nights, the overnight mask replaces your night moisturizer as the final evening step after cleansing and the ANUA serum (on a night without Retino-Mela).';
+                } elseif ($hasToner) {
+                    $maskNoteDefault = 'On mask nights, the overnight mask replaces your night moisturizer as the final evening step after cleansing, toner, and serum.';
+                } elseif ($hasEssence) {
+                    $maskNoteDefault = 'On mask nights, the overnight mask replaces your night moisturizer as the final evening step after cleansing, essence, and serum.';
+                } else {
+                    $maskNoteDefault = 'On mask nights, the overnight mask replaces your night moisturizer as the final evening step after cleansing and serum.';
+                }
 
                 $vCopy = $variantTranslations[$id] ?? ($id === 'mask' ? [
                     'label_en' => 'Mask Night (Instead of Moisturizer)',
@@ -435,7 +444,8 @@ class PresetRoutineEnglishBuilder
                 if (self::needsEnglishText($variant['badge_en'] ?? null)) {
                     $variant['badge_en'] = $vCopy['badge_en'] ?? self::translatePhrase((string) ($variant['badge'] ?? '')) ?? '';
                 }
-                if ($id === 'mask' && $hasToner && is_string($variant['note_en'] ?? null)
+                if ($id === 'mask' && ($slug === 'pigmentation' || $hasToner || $hasEssence)
+                    && is_string($variant['note_en'] ?? null)
                     && str_contains($variant['note_en'], 'after cleansing and serum')
                 ) {
                     $variant['note_en'] = $maskNoteDefault;

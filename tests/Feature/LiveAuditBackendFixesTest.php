@@ -583,6 +583,220 @@ class LiveAuditBackendFixesTest extends TestCase
         $this->assertSame('Skin Analysis Updated', $resEn['section_groups'][0]['title'] ?? null);
     }
 
+    public function test_testimonials_seeder_purges_spaced_saeed_and_repeating_char_spam_reviews(): void
+    {
+        $spacedUser = User::create([
+            'name'     => 'S aeed',
+            'email'    => 's.aeed.spam@example.com',
+            'password' => bcrypt('secret'),
+            'city'     => 'نزوى',
+            'type'     => 'user',
+            'status'   => 'active',
+        ]);
+        $otherUser = User::create([
+            'name'     => 'Tester',
+            'email'    => 'tester.spam@example.com',
+            'password' => bcrypt('secret'),
+            'city'     => 'مسقط',
+            'type'     => 'user',
+            'status'   => 'active',
+        ]);
+
+        Review::create(['product_id' => null, 'user_id' => $spacedUser->id, 'rating' => 5, 'comment' => 'يييييييييييي', 'featured' => true]);
+        Review::create(['product_id' => null, 'user_id' => $otherUser->id, 'rating' => 5, 'comment' => 'فففففففففف', 'featured' => true]);
+
+        $this->seed(CustomerTestimonialsSeeder::class);
+
+        $this->assertDatabaseMissing('users', ['email' => 's.aeed.spam@example.com']);
+        $this->assertDatabaseMissing('reviews', ['comment' => 'يييييييييييي']);
+        $this->assertDatabaseMissing('reviews', ['comment' => 'فففففففففف']);
+
+        $generalAr = $this->withHeaders(['Accept-Language' => 'ar'])->getJson('/api/reviews/general?limit=20')->assertOk()->json('data');
+        $comments = collect($generalAr['reviews'] ?? $generalAr)->pluck('comment')->implode(' ');
+        $this->assertStringNotContainsString('يييي', $comments);
+    }
+
+    public function test_about_interactive_reviews_use_skincare_guide_routes_instead_of_legacy_blog(): void
+    {
+        $brandBoj = Brand::create(['name_en' => 'Beauty of Joseon', 'name_ar' => 'بيوتي أوف جوسون']);
+        $brandMed = Brand::create(['name_en' => 'Medicube', 'name_ar' => 'ميديكيوب']);
+        $cat = Category::create(['name_en' => 'Sunscreens', 'name_ar' => 'واقي شمس']);
+        $sub = SubCategory::create(['name_en' => 'Sun Cream', 'name_ar' => 'كريم واقي شمس', 'category_id' => $cat->id]);
+
+        $this->createProduct(['sku' => 'KC0060', 'name_en' => 'TXA Niacinamide Capsule Cream', 'name_ar' => 'كريم ميديكيوب', 'price' => 9.9, 'category_id' => $cat->id, 'sub_category_id' => $sub->id, 'brand_id' => $brandMed->id]);
+        $this->createProduct(['sku' => 'KC0076', 'name_en' => 'Relief Sun Aqua-Fresh: Rice + B5 SPF50+ PA++++', 'name_ar' => 'أكوا فريش', 'price' => 9.9, 'category_id' => $cat->id, 'sub_category_id' => $sub->id, 'brand_id' => $brandBoj->id]);
+        $this->createProduct(['sku' => 'KC0077', 'name_en' => 'Relief Sun: Rice + Probiotics', 'name_ar' => 'ريليف صن', 'price' => 9.9, 'category_id' => $cat->id, 'sub_category_id' => $sub->id, 'brand_id' => $brandBoj->id]);
+
+        $this->seed(FaqSeeder::class);
+        $this->seed(ShippingPolicySeeder::class);
+        $this->seed(ReturnPolicySeeder::class);
+        $this->seed(PrivacyPolicySeeder::class);
+        $this->seed(TermsOfUseSeeder::class);
+        $this->seed(PageSeeder::class);
+        $this->seed(SyncOmanCorePagesAndPoliciesSeeder::class);
+
+        foreach (['ar', 'en'] as $lang) {
+            $reviews = $this->withHeaders(['Accept-Language' => $lang])
+                ->getJson('/api/pages/about')
+                ->assertOk()
+                ->json('data.reviews');
+
+            $this->assertNotEmpty($reviews);
+            $this->assertStringNotContainsString('/blog/', json_encode($reviews));
+
+            $r60 = collect($reviews)->firstWhere('id', 'review-60');
+            $r77 = collect($reviews)->firstWhere('id', 'review-77');
+            $this->assertStringStartsWith('/skincare-guide/skincare-ppm-to-percent', $r60['modal']['guide_link']['href'] ?? '');
+            $this->assertStringStartsWith('/skincare-guide/beauty-of-joseon-relief-sun-vs-aqua-fresh', $r77['modal']['guide_link']['href'] ?? '');
+        }
+    }
+
+    public function test_kc0076_ar_usage_frequency_and_routine_localized_sizes_and_mask_notes(): void
+    {
+        $brandBoj = Brand::create(['name_en' => 'Beauty of Joseon', 'name_ar' => 'بيوتي أوف جوسون']);
+        $brandMed = Brand::create(['name_en' => 'Medicube', 'name_ar' => 'ميديكيوب']);
+        $cat = Category::create(['name_en' => 'Sunscreens', 'name_ar' => 'واقي شمس']);
+        $sub = SubCategory::create(['name_en' => 'Sun Cream', 'name_ar' => 'كريم واقي شمس', 'category_id' => $cat->id]);
+
+        $kc0076 = $this->createProduct([
+            'sku' => 'KC0076',
+            'name_en' => 'Relief Sun Aqua-Fresh: Rice + B5 SPF50+ PA++++',
+            'name_ar' => 'ريليف صن أكوا فريش',
+            'size' => '50ml',
+            'price' => 9.9,
+            'usage_frequency_ar' => 'Apply every morning after moisturizer.',
+            'usage_frequency_en' => 'Apply every morning after moisturizer.',
+            'usage_instructions_json' => [
+                'size_display_en' => '50 mL',
+                'timing' => 'ضعه كل صباح بعد المرطب، وقبل الخروج بـ15 دقيقة.',
+                'timing_en' => 'Apply every morning after moisturizer.',
+            ],
+            'category_id' => $cat->id,
+            'sub_category_id' => $sub->id,
+            'brand_id' => $brandBoj->id,
+        ]);
+
+        $kc0029 = $this->createProduct([
+            'sku' => 'KC0029',
+            'name_en' => 'PDRN Pink Collagen Gel Mask',
+            'name_ar' => 'ماسك كولاجين',
+            'size' => '34g (4EA)',
+            'price' => 9.0,
+            'usage_instructions_json' => ['size_display_en' => '4 masks'],
+            'category_id' => $cat->id,
+            'sub_category_id' => $sub->id,
+            'brand_id' => $brandMed->id,
+        ]);
+
+        // Arabic PDP never serves leaked English usage_frequency_ar
+        $arDetail = $this->withHeaders(['Accept-Language' => 'ar'])
+            ->getJson("/api/products/{$kc0076->id}")
+            ->assertOk()
+            ->json('data');
+        $this->assertStringContainsString('ضعه كل صباح', $arDetail['usage_frequency'] ?? '');
+        $this->assertStringContainsString('ضعه كل صباح', $arDetail['usage_frequency_ar'] ?? '');
+        $this->assertSame('50ml', $arDetail['size'] ?? null);
+
+        // Routine steps & complementary cards use localizedSize() in EN vs AR
+        $routine = PresetRoutine::create([
+            'slug' => 'test-routine-size',
+            'title_ar' => 'روتين اختبار',
+            'title_en' => 'Test Size Routine',
+            'status' => 'active',
+            'is_for_men' => false,
+            'complementary_products_json' => [
+                ['sku' => 'KC0029', 'reason' => 'عناية أسبوعية.', 'reason_en' => 'Weekly mask care.'],
+            ],
+        ]);
+        \App\Models\PresetRoutineProduct::create([
+            'preset_routine_id' => $routine->id,
+            'product_id'        => $kc0076->id,
+            'step_name_ar'      => 'واقي الشمس',
+            'step_name_en'      => 'Sunscreen',
+            'display_order'     => 1,
+            'morning'           => true,
+            'night'             => false,
+        ]);
+
+        $enRoutine = $this->withHeaders(['Accept-Language' => 'en'])->getJson("/api/preset-routines/{$routine->id}")->assertOk()->json('data');
+        $arRoutine = $this->withHeaders(['Accept-Language' => 'ar'])->getJson("/api/preset-routines/{$routine->id}")->assertOk()->json('data');
+        $this->assertSame('50 mL', $enRoutine['items'][0]['product']['size'] ?? null);
+        $this->assertSame('4 masks', $enRoutine['complementary_products'][0]['size'] ?? null);
+        $this->assertSame('50ml', $arRoutine['items'][0]['product']['size'] ?? null);
+        $this->assertSame('34g (4EA)', $arRoutine['complementary_products'][0]['size'] ?? null);
+
+        // preset_routines_data.json source check for routines 231 & 235
+        $rawRoutines = collect(json_decode(file_get_contents(database_path('seeders/data/preset_routines_data.json')), true));
+        $pigMask = collect($rawRoutines->firstWhere('slug', 'pigmentation')['usage_guide_json']['pm_variants'] ?? [])->firstWhere('id', 'mask');
+        $dailyMask = collect($rawRoutines->firstWhere('slug', 'daily')['usage_guide_json']['pm_variants'] ?? [])->firstWhere('id', 'mask');
+        $this->assertStringContainsString('ANUA', $pigMask['note'] ?? '');
+        $this->assertStringContainsString('Retino-Mela', $pigMask['note'] ?? '');
+        $this->assertStringContainsString('التونر', $dailyMask['note'] ?? '');
+    }
+
+    public function test_import_approved_pack_deduplicates_sub_categories_and_repairs_dirty_labels_and_kc0076(): void
+    {
+        $this->seed(\Database\Seeders\CategorySeeder::class);
+        $brand = Brand::create(['name_en' => 'Beauty of Joseon', 'name_ar' => 'بيوتي أوف جوسون']);
+        $tonerCat = Category::where('name_en', 'Toner')->firstOrFail();
+        $maskCat = Category::where('name_en', 'Mask')->firstOrFail();
+        $bodyCat = Category::where('name_en', 'Body Care')->firstOrFail();
+        $spotCat = Category::where('name_en', 'Spot Treatment')->firstOrFail();
+
+        foreach ([
+            ['id' => 8,  'name_en' => 'Toner Pad',          'name_ar' => 'أقراص تونر جل',                'category_id' => $tonerCat->id],
+            ['id' => 9,  'name_en' => 'Toner',              'name_ar' => 'تونر خفيف للعناية بالمسام',     'category_id' => $tonerCat->id],
+            ['id' => 29, 'name_en' => 'Essence',            'name_ar' => 'إسنس مرطّب بالمكوّنات المخمّرة', 'category_id' => $tonerCat->id],
+            ['id' => 33, 'name_en' => 'Hydrocolloid Patch', 'name_ar' => 'فيها 18 لصقة بقطر 10 مم',       'category_id' => $spotCat->id],
+            ['id' => 46, 'name_en' => 'Micellar Water',     'name_ar' => 'بالهارتليف',                    'category_id' => $tonerCat->id],
+        ] as $row) {
+            DB::table('sub_categories')->insert($row + ['created_at' => now(), 'updated_at' => now()]);
+        }
+
+        $dupToner2 = SubCategory::create(['name_en' => 'Toner', 'name_ar' => 'تونر مكرر', 'category_id' => $maskCat->id]);
+        $dupPatch1 = SubCategory::create(['name_en' => 'Active Spot Patch', 'name_ar' => 'لصقات', 'category_id' => $maskCat->id]);
+        $dupPatch2 = SubCategory::create(['name_en' => 'Active Spot Patch', 'name_ar' => 'لصقات وعناية موضعية', 'category_id' => $spotCat->id]);
+        $neckSub = SubCategory::create(['name_en' => 'Neck Cream', 'name_ar' => 'العناية بالجسم', 'category_id' => $bodyCat->id]);
+
+        foreach (range(1, 9) as $cid) {
+            Concern::create(['id' => $cid, 'name_ar' => "مشكلة {$cid}", 'name_en' => "Concern {$cid}"]);
+        }
+
+        $pToner = $this->createProduct(['sku' => 'KC9001', 'name_en' => 'Dup Toner Item', 'name_ar' => 'منتج تونر', 'price' => 5.0, 'category_id' => $tonerCat->id, 'sub_category_id' => $dupToner2->id, 'brand_id' => $brand->id]);
+        $pPatch = $this->createProduct(['sku' => 'KC0240', 'name_en' => 'Patch Item', 'name_ar' => 'لصقة', 'price' => 4.0, 'category_id' => $spotCat->id, 'sub_category_id' => $dupPatch1->id, 'brand_id' => $brand->id]);
+        $kc0076 = $this->createProduct([
+            'sku' => 'KC0076',
+            'name_en' => 'Relief Sun Aqua-Fresh: Rice + Panthenol SPF50+ PA++++',
+            'name_ar' => 'ريليف صن',
+            'size' => '50ml',
+            'price' => 9.9,
+            'usage_frequency_ar' => 'Apply every morning after moisturizer.',
+            'usage_instructions_json' => ['timing' => 'ضعه كل صباح بعد المرطب.'],
+            'category_id' => $tonerCat->id,
+            'sub_category_id' => $neckSub->id,
+            'brand_id' => $brand->id,
+        ]);
+
+        $this->seed(\Database\Seeders\ImportApprovedEnglishPackSeeder::class);
+
+        // No duplicate Toner or Active Spot Patch rows remain
+        $this->assertSame(1, SubCategory::where('name_en', 'Toner')->count());
+        $this->assertSame(1, SubCategory::where('name_en', 'Active Spot Patch')->count());
+        $this->assertSame(9, $pToner->fresh()->sub_category_id);
+        $this->assertSame($dupPatch2->id, $pPatch->fresh()->sub_category_id);
+        $this->assertSame('كريم للرقبة', $neckSub->fresh()->name_ar);
+        $this->assertSame('لصقات موضعية للحبوب', $dupPatch2->fresh()->name_ar);
+        $this->assertSame('Toner pads', SubCategory::findOrFail(8)->name_en);
+        $this->assertSame('Hydrocolloid pimple patches', SubCategory::findOrFail(33)->name_en);
+
+        // KC0076 usage_frequency_ar and AR SEO updated cleanly while keeping size=50ml in AR
+        $kc0076Fresh = $kc0076->fresh();
+        $this->assertSame('ضعه كل صباح بعد المرطب.', $kc0076Fresh->usage_frequency_ar);
+        $this->assertSame('50ml', $kc0076Fresh->size);
+        $this->assertStringContainsString('Rice + B5', $kc0076Fresh->seo_meta_title_ar);
+        $this->assertStringNotContainsString('Panthenol', $kc0076Fresh->seo_meta_title_ar);
+    }
+
     private function createProduct(array $overrides): Product
     {
         return Product::create(array_merge([

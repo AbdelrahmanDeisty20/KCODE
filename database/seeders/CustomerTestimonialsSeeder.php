@@ -266,6 +266,8 @@ class CustomerTestimonialsSeeder extends Seeder
             $created++;
         }
 
+        ReviewSeeder::purgeSpamAndDummyReviews();
+
         $this->command?->info("CustomerTestimonialsSeeder: {$created} new testimonials added and EN localization synced.");
     }
 }
