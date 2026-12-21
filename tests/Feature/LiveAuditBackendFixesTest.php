@@ -432,6 +432,15 @@ class LiveAuditBackendFixesTest extends TestCase
 
         $this->assertSame('Product Authenticity', $aboutEn['sections']['origin_badge']['value'] ?? null);
         $this->assertSame('From Korea to You', $aboutEn['sections']['origin_title']['value'] ?? null);
+        $this->assertSame('Why We Started', $aboutEn['sections']['story_badge']['value'] ?? null);
+        $this->assertSame('That’s why we started KCODE.', $aboutEn['sections']['story_turn']['value'] ?? null);
+        $this->assertSame('Does my skin really need this?', $aboutEn['sections']['story_question']['value'] ?? null);
+        $this->assertNotEmpty($aboutEn['sections']['hero_paragraph_2']['value'] ?? null);
+        $this->assertNotEmpty($aboutEn['sections']['hero_paragraph_3']['value'] ?? null);
+        $this->assertNotEmpty($aboutEn['sections']['story_body_1']['value'] ?? null);
+        $this->assertNotEmpty($aboutEn['sections']['story_body_2']['value'] ?? null);
+        $this->assertNotEmpty($aboutEn['sections']['story_body_3']['value'] ?? null);
+        $this->assertNotEmpty($aboutEn['sections']['story_note']['value'] ?? null);
         $this->assertStringContainsString('Korean brands', $aboutEn['sections']['origin_description']['value'] ?? '');
         $this->assertStringContainsString('seoul-at-sunset.webp', $aboutEn['sections']['origin_image']['value'] ?? '');
         $this->assertArrayNotHasKey('reviews_json', $aboutEn['sections']);
@@ -456,6 +465,11 @@ class LiveAuditBackendFixesTest extends TestCase
             ->json('data');
 
         $this->assertSame('من كوريا إلى يديك', $aboutAr['sections']['origin_title']['value'] ?? null);
+        $this->assertSame('لماذا بدأنا؟', $aboutAr['sections']['story_badge']['value'] ?? null);
+        $this->assertSame('من هنا بدأت KCODE.', $aboutAr['sections']['story_turn']['value'] ?? null);
+        $this->assertSame('هل هذا ما تحتاجه بشرتي فعلًا؟', $aboutAr['sections']['story_question']['value'] ?? null);
+        $this->assertNotEmpty($aboutAr['sections']['hero_paragraph_2']['value'] ?? null);
+        $this->assertNotEmpty($aboutAr['sections']['story_body_1']['value'] ?? null);
         $this->assertCount(7, $aboutAr['reviews'] ?? []);
         $this->assertSame('كيف تحقّقنا من النسبة؟', $aboutAr['reviews'][0]['cta_label'] ?? null);
         $this->assertSame('من نحن | كيف تختار KCODE منتجات العناية الكورية بالبشرة؟', $aboutAr['meta']['title'] ?? null);
