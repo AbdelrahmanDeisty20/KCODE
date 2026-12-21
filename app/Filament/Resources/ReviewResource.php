@@ -88,7 +88,12 @@ class ReviewResource extends Resource
                             ->required(),
 
                         Forms\Components\Textarea::make('comment')
-                            ->label('تعليق ورأي العميل')
+                            ->label('تعليق ورأي العميل (عربي)')
+                            ->rows(4)
+                            ->columnSpanFull(),
+
+                        Forms\Components\Textarea::make('comment_en')
+                            ->label('Customer Review / Comment (English)')
                             ->rows(4)
                             ->columnSpanFull(),
 

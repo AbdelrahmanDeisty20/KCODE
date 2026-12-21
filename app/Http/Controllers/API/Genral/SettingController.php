@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\API\Genral;
 
 use App\Http\Controllers\Controller;
+use App\Http\Resources\API\SETTINGS\AssuranceResource;
 use App\Http\Resources\API\SETTINGS\PhilosophyResource;
 use App\Services\SettingService;
 use App\Traits\ApiResponse;
@@ -46,10 +47,10 @@ class SettingController extends Controller
      */
     public function getAssurances(): JsonResponse
     {
-        $result = $this->settingService->getAssurances();
+        $result = $this->settingService->getAssurances(app()->getLocale());
         if (!$result['status']) {
             return $this->error($result['message']);
         }
-        return $this->success($result['data'], $result['message']);
+        return $this->success(AssuranceResource::collection($result['data']), $result['message']);
     }
 }

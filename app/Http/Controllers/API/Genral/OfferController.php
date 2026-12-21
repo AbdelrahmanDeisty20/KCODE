@@ -19,9 +19,6 @@ class OfferController extends Controller
     public function index()
     {
         $result = $this->offerService->getOfferProducts();
-        if (!$result['status']) {
-            return $this->error($result['message']);
-        }
 
         return $this->paginated(ProductListResource::class, $result['data'], $result['message']);
     }

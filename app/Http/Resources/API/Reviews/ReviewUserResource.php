@@ -14,10 +14,12 @@ class ReviewUserResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
+        $isAr = app()->getLocale() === 'ar';
+
         return [
-            'name'  => $this->name,
+            'name'  => $isAr ? ($this->name ?: $this->name_en) : ($this->name_en ?: $this->name),
             'image' => $this->image_path,
-            'city'  => $this->city,
+            'city'  => $isAr ? ($this->city ?: $this->city_en) : ($this->city_en ?: $this->city),
         ];
     }
 }

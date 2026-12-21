@@ -38,76 +38,25 @@ class ReviewSeeder extends Seeder
             User::whereIn('email', ['user1@example.com', 'user2@example.com', 'user3@example.com'])->delete();
         }
 
-        // 4. Remove any general reviews that have legacy placeholder comments
+        // 4. Remove any general reviews that have legacy placeholder or Saudi-specific store copy
+        $legacySaudiEmails = [
+            'noura.aldossary@kcodeskin.com',
+            'reem.alqahtani@kcodeskin.com',
+            'shahad.alharbi@kcodeskin.com',
+            'mona.alsaeed@kcodeskin.com',
+        ];
+        $legacySaudiUserIds = User::whereIn('email', $legacySaudiEmails)->pluck('id');
+        if ($legacySaudiUserIds->isNotEmpty()) {
+            Review::whereNull('product_id')->whereIn('user_id', $legacySaudiUserIds)->delete();
+        }
+
         Review::whereNull('product_id')->where(function ($q) {
             $q->where('comment', 'like', '%Highly recommended%')
-              ->orWhere('comment', 'like', '%موقع ممتاز وسرعة في التوصيل%');
+              ->orWhere('comment', 'like', '%موقع ممتاز وسرعة في التوصيل%')
+              ->orWhere('comment', 'like', '%في السعودية%');
         })->delete();
 
-        // 5. Seed authentic, professional verified store reviews
-        $customers = [
-            [
-                'name'    => 'نورة الدوسري',
-                'email'   => 'noura.aldossary@kcodeskin.com',
-                'city'    => 'الرياض',
-                'rating'  => 5,
-                'comment' => 'المنتجات أصلية 100% والتوصيل كان سريع جداً، روتين العناية الكوري فرق معايا في نضارة البشرة بشكل ملحوظ.',
-                'tag_ar'  => 'عميل موثّق',
-                'tag_en'  => 'Verified Buyer',
-            ],
-            [
-                'name'    => 'ريم القحطاني',
-                'email'   => 'reem.alqahtani@kcodeskin.com',
-                'city'    => 'جدة',
-                'rating'  => 5,
-                'comment' => 'تجربة ممتازة وخدمة العملاء متعاونة جداً في اقتراح المنتجات المناسبة لنوع بشرتي الحساسة.',
-                'tag_ar'  => 'عميل موثّق',
-                'tag_en'  => 'Verified Buyer',
-            ],
-            [
-                'name'    => 'شهد الحربي',
-                'email'   => 'shahad.alharbi@kcodeskin.com',
-                'city'    => 'الدمام',
-                'rating'  => 5,
-                'comment' => 'أفضل متجر للمنتجات الكورية في السعودية! التغليف كان ممتاز ومحكم والتوصيل في وقت قياسي.',
-                'tag_ar'  => 'عميل موثّق',
-                'tag_en'  => 'Verified Buyer',
-            ],
-            [
-                'name'    => 'منى السعيد',
-                'email'   => 'mona.alsaeed@kcodeskin.com',
-                'city'    => 'الخبر',
-                'rating'  => 5,
-                'comment' => 'المنتجات رائعة وأسعارها مناسبة مقارنة بالسوق، وتجربة الشراء من الموقع سهلة وسلسة.',
-                'tag_ar'  => 'عميل موثّق',
-                'tag_en'  => 'Verified Buyer',
-            ],
-        ];
-
-        foreach ($customers as $item) {
-            $user = User::updateOrCreate(
-                ['email' => $item['email']],
-                [
-                    'name'     => $item['name'],
-                    'city'     => $item['city'],
-                    'password' => bcrypt('SecureKcodePass2026!'),
-                    'image'    => 'default.png',
-                ]
-            );
-
-            Review::updateOrCreate(
-                [
-                    'product_id' => null,
-                    'user_id'    => $user->id,
-                ],
-                [
-                    'rating'   => $item['rating'],
-                    'comment'  => $item['comment'],
-                    'tag_ar'   => $item['tag_ar'],
-                    'tag_en'   => $item['tag_en'],
-                    'featured' => true,
-                ]
-            );
-        }
+        // 5. Seed canonical bilingual Oman testimonials (replaces legacy Saudi mock reviews)
+        $this->call(CustomerTestimonialsSeeder::class);
     }
 }

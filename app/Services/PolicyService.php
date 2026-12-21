@@ -8,6 +8,7 @@ use App\Models\TermsOfUse;
 use App\Models\PrivacyPolicy;
 use App\Models\CouponPolicy;
 use App\Models\PointsProgramPolicy;
+use App\Models\Setting;
 use App\Support\StaticCache;
 
 class PolicyService
@@ -55,19 +56,28 @@ class PolicyService
     }
 
     /**
-     * Get Coupon Policy (cached).
+     * Get Coupon Policy (cached, gated by coupon_codes_enabled).
      */
     public function getCouponPolicy(): array
     {
+        if (!CouponService::isCouponCodesEnabled()) {
+            return $this->formatResponse(null);
+        }
+
         $policy = StaticCache::remember('policies', 'coupon', fn () => CouponPolicy::where('is_active', true)->first());
         return $this->formatResponse($policy);
     }
 
     /**
-     * Get Points Program Policy (cached).
+     * Get Points Program Policy (cached, gated by points_program_enabled).
      */
     public function getPointsProgramPolicy(): array
     {
+        $enabled = Setting::getForLocale('points_program_enabled', 'en', '0');
+        if ($enabled !== '1' && $enabled !== true) {
+            return $this->formatResponse(null);
+        }
+
         $policy = StaticCache::remember('policies', 'points_program', fn () => PointsProgramPolicy::where('is_active', true)->first());
         return $this->formatResponse($policy);
     }
@@ -80,6 +90,7 @@ class PolicyService
         if (!$policy) {
             return [
                 'status'  => false,
+                'code'    => 404,
                 'message' => __('messages.policy_not_found'),
             ];
         }

@@ -711,15 +711,32 @@ class RoutineService
                     }
                     if ($prodModel) {
                         $whySelectedAr = $comp['why'] ?? $comp['reason'] ?? $comp['support_copy'] ?? ($prodModel->brief_insight_ar ?: $prodModel->why_kcode);
-                        $whySelectedEn = $this->cleanEnglish(
-                            $comp['why_en']
-                                ?? $comp['reason_en']
-                                ?? $comp['support_copy_en']
-                                ?? $comp['why']
-                                ?? $comp['reason']
-                                ?? $comp['support_copy']
-                                ?? null
-                        ) ?? $this->cleanEnglish($prodModel->brief_insight_en ?? null);
+                        $nameForms = array_values(array_filter([
+                            strtolower(trim((string) $prodModel->name_en)),
+                            strtolower(trim((string) $prodModel->fixedFullName())),
+                            strtolower(trim((string) $prodModel->short_name_en)),
+                            strtolower(trim((string) $prodModel->fixedShortName())),
+                        ]));
+                        $isProductNameOnly = static function (?string $text) use ($nameForms): bool {
+                            if ($text === null) {
+                                return true;
+                            }
+                            $lower = strtolower(trim($text));
+                            return $lower === '' || in_array($lower, $nameForms, true);
+                        };
+
+                        $whySelectedEn = null;
+                        foreach (['why_en', 'reason_en', 'support_copy_en', 'why', 'reason', 'support_copy'] as $field) {
+                            $candidate = $this->cleanEnglish($comp[$field] ?? null);
+                            if (!$isProductNameOnly($candidate)) {
+                                $whySelectedEn = $candidate;
+                                break;
+                            }
+                        }
+
+                        if ($whySelectedEn === null) {
+                            $whySelectedEn = $this->cleanEnglish($prodModel->brief_insight_en ?? null);
+                        }
 
                         $noteLocalized = $this->pickLocalized(
                             $lang,
@@ -1101,6 +1118,18 @@ class RoutineService
                             fn ($step) => $this->localizeWomenUsageStep($step, $productsBySku),
                             $variant['steps']
                         );
+                        if (($variant['id'] ?? null) === 'mask' && is_string($variant['note'])) {
+                            $hasTonerStep = collect($variant['steps'])->contains(
+                                fn ($s) => is_array($s) && str_contains(strtolower((string) ($s['role'] ?? '')), 'toner')
+                            );
+                            if ($hasTonerStep && str_contains($variant['note'], 'after cleansing and serum')) {
+                                $variant['note'] = str_replace(
+                                    'after cleansing and serum',
+                                    'after cleansing, toner, and serum',
+                                    $variant['note']
+                                );
+                            }
+                        }
                     }
                     return $variant;
                 }, $usageGuide['pm_variants']);

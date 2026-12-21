@@ -85,6 +85,9 @@ class CookiePolicyResource extends Resource
                         Forms\Components\Repeater::make('content_ar.sections')
                             ->label('بنود سياسة ملفات الارتباط')
                             ->schema([
+                                Forms\Components\TextInput::make('id')->label('المعرف (ID)'),
+                                Forms\Components\TextInput::make('section_id')->label('معرف المجموعة (section_id)'),
+                                Forms\Components\TextInput::make('group_title')->label('عنوان المجموعة (عربي)'),
                                 Forms\Components\TextInput::make('title')
                                     ->label('عنوان البند')
                                     ->required(),
@@ -125,6 +128,9 @@ class CookiePolicyResource extends Resource
                         Forms\Components\Repeater::make('content_en.sections')
                             ->label('Cookie Policy Sections')
                             ->schema([
+                                Forms\Components\TextInput::make('id')->label('ID'),
+                                Forms\Components\TextInput::make('section_id')->label('Group ID (section_id)'),
+                                Forms\Components\TextInput::make('group_title')->label('Group Title (EN)'),
                                 Forms\Components\TextInput::make('title')
                                     ->label('Section Title')
                                     ->required(),

@@ -16,7 +16,7 @@ use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
 use Spatie\Permission\Traits\HasRoles;
 
-#[Fillable(['name', 'email', 'password', 'phone', 'birth_date', 'city', 'quote', 'type', 'image', 'status', 'skin_type_id', 'email_verified_at'])]
+#[Fillable(['name', 'name_en', 'email', 'password', 'phone', 'birth_date', 'city', 'city_en', 'quote', 'type', 'image', 'status', 'skin_type_id', 'email_verified_at'])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable implements FilamentUser, HasAvatar
 {

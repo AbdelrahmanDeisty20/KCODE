@@ -28,7 +28,7 @@
     "damaged.title": "What if I received a damaged or incorrect item?",
     "damaged.body": "Tell us which item arrived and describe the damage or how it differs from what you ordered. Include your order number if you have it and keep your proof of purchase from KCODE.",
     "damaged.action": "Report an issue",
-    "damaged.policy": "Returns and Exchanges",
+    "damaged.policy": "Returns & exchanges",
     "stockout.note": "If your order qualified for free shipping and an item sells out before dispatch, we’ll still ship the available items for free, even if their total falls below OMR 25."
   },
   "paths": {

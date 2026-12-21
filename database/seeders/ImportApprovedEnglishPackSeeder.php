@@ -607,9 +607,27 @@ class ImportApprovedEnglishPackSeeder extends Seeder
             }
             if (($variant['id'] ?? null) === 'mask') {
                 // Localize mask variant metadata and every step (including Overnight Mask)
+                $hasToner = false;
+                foreach ($variant['steps'] ?? [] as $s) {
+                    $roleText = strtolower((string) (($s['role'] ?? '') . ' ' . ($s['role_en'] ?? '')));
+                    if (str_contains($roleText, 'toner') || str_contains($roleText, 'التونر')) {
+                        $hasToner = true;
+                        break;
+                    }
+                }
+                $maskNoteDefault = $hasToner
+                    ? 'On mask nights, the overnight mask replaces your night moisturizer as the final evening step after cleansing, toner, and serum.'
+                    : 'On mask nights, use the overnight mask in place of your night moisturizer.';
+
                 $variant['label_en'] = $variant['label_en'] ?? 'Mask Night (Instead of Moisturizer)';
                 $variant['badge_en'] = $variant['badge_en'] ?? '2–3 times weekly (instead of night moisturizer)';
-                $variant['note_en'] = $variant['note_en'] ?? 'On mask nights, use the overnight mask in place of your night moisturizer.';
+                if ($hasToner && is_string($variant['note_en'] ?? null)
+                    && str_contains($variant['note_en'], 'after cleansing and serum')
+                ) {
+                    $variant['note_en'] = $maskNoteDefault;
+                } else {
+                    $variant['note_en'] = $variant['note_en'] ?? $maskNoteDefault;
+                }
                 $variant['steps'] = array_map(
                     fn ($step) => is_array($step) ? $this->localizeMaskVariantStep($step, $guideStepsBySku) : $step,
                     $variant['steps'] ?? []
@@ -779,9 +797,15 @@ class ImportApprovedEnglishPackSeeder extends Seeder
             $arCandidates = array_values(array_unique(array_merge([$arLabel], $subLegacyMap[$subId]['ar'] ?? [])));
             $enCandidates = array_values(array_unique(array_merge([$enName], $subLegacyMap[$subId]['en'] ?? [])));
 
-            $subCategory = SubCategory::whereIn('name_ar', $arCandidates)->first()
-                ?? SubCategory::whereIn('name_en', $enCandidates)->first()
-                ?? ($subId > 0 ? SubCategory::find($subId) : null);
+            $canonical = $subId > 0 ? SubCategory::find($subId) : null;
+            $matched = SubCategory::whereIn('name_ar', $arCandidates)->first()
+                ?? SubCategory::whereIn('name_en', $enCandidates)->first();
+
+            $subCategory = $canonical ?? $matched;
+            if ($subCategory && $canonical && $matched && $matched->id !== $canonical->id) {
+                Product::where('sub_category_id', $matched->id)->update(['sub_category_id' => $canonical->id]);
+                $matched->delete();
+            }
 
             if ($subCategory) {
                 $subCategory->name_ar = $arLabel;

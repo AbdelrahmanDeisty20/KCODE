@@ -24,17 +24,11 @@ class OfferService
         ])
         ->paginate(10);
 
-        if ($products->isEmpty()) {
-            return [
-                'status' => false,
-                'message' => __('messages.no_offers_found'),
-                'data' => $products,
-            ];
-        }
-
         return [
             'status' => true,
-            'message' => __('messages.offers_retrieved_successfully'),
+            'message' => $products->isEmpty()
+                ? __('messages.no_offers_found')
+                : __('messages.offers_retrieved_successfully'),
             'data' => $products,
         ];
     }

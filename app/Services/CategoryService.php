@@ -8,10 +8,10 @@ use App\Support\StaticCache;
 
 class CategoryService
 {
-    public function index()
+    public function index(int $perPage = 50)
     {
         $allCategories = StaticCache::remember('categories', 'all', fn () => Category::all());
-        $perPage = max(1, min(100, (int) request('per_page', 50)));
+        $perPage = max(1, min(100, $perPage));
         $categories = StaticCache::paginateCollection($allCategories, $perPage);
 
         if ($categories->isEmpty()) {
@@ -45,9 +45,28 @@ class CategoryService
             'data' => $category,
         ];
     }
-    public function sub_categories()
+    public function sub_categories(array $filters = [])
     {
-        $sub_categories = SubCategory::with('products')->paginate(10);
+        $categoryId = !empty($filters['category_id']) ? (int) $filters['category_id'] : null;
+        $withProducts = !empty($filters['with_products']);
+        $perPage = max(1, min(100, (int) ($filters['per_page'] ?? 100)));
+
+        if ($withProducts) {
+            $sub_categories = SubCategory::with(['category', 'products'])
+                ->withCount('products')
+                ->when($categoryId, fn ($q) => $q->where('category_id', (int) $categoryId))
+                ->orderBy('id')
+                ->paginate($perPage);
+        } else {
+            $cacheKey = 'cat_' . ($categoryId ?: 'all');
+            $all = StaticCache::remember('sub_categories', $cacheKey, fn () => SubCategory::with('category')
+                ->withCount('products')
+                ->when($categoryId, fn ($q) => $q->where('category_id', (int) $categoryId))
+                ->orderBy('id')
+                ->get());
+            $sub_categories = StaticCache::paginateCollection($all, $perPage);
+        }
+
         if ($sub_categories->isEmpty()) {
             return [
                 'status' => false,

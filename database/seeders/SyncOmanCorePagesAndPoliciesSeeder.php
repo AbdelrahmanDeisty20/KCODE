@@ -4,9 +4,12 @@ namespace Database\Seeders;
 
 use App\Models\City;
 use App\Models\CookiePolicy;
+use App\Models\CouponPolicy;
 use App\Models\Faq;
 use App\Models\Page;
+use App\Models\PointsProgramPolicy;
 use App\Models\PrivacyPolicy;
+use App\Models\Product;
 use App\Models\ReturnPolicy;
 use App\Models\Setting;
 use App\Models\ShippingPolicy;
@@ -145,8 +148,47 @@ class SyncOmanCorePagesAndPoliciesSeeder extends Seeder
 
     private function syncAboutUs(string $base): void
     {
+        $sourceImgDir = database_path('seeders/assets/pages/about');
+        $targetImgDir = storage_path('app/public/pages/about');
+        if (File::isDirectory($sourceImgDir)) {
+            if (!File::exists($targetImgDir)) {
+                File::makeDirectory($targetImgDir, 0755, true, true);
+            }
+            File::copyDirectory($sourceImgDir, $targetImgDir);
+        }
+
         $ar = $this->loadJson("{$base}/01_about/ar.json")['referenceByXPath'] ?? [];
         $en = $this->loadJson("{$base}/01_about/en.json")['referenceByXPath'] ?? [];
+        $reviewsRaw = $this->loadJson("{$base}/01_about/reviews.json");
+
+        $skus = [];
+        foreach ($reviewsRaw as $item) {
+            foreach (['sku', 'secondary_sku'] as $k) {
+                if (!empty($item['en'][$k])) {
+                    $skus[] = $item['en'][$k];
+                }
+            }
+        }
+        $productIdsBySku = $skus !== []
+            ? Product::whereIn('sku', array_values(array_unique($skus)))->pluck('id', 'sku')->all()
+            : [];
+
+        $reviewsAr = [];
+        $reviewsEn = [];
+        foreach ($reviewsRaw as $item) {
+            foreach (['ar' => &$reviewsAr, 'en' => &$reviewsEn] as $lang => &$bucket) {
+                $entry = $item[$lang] ?? [];
+                $sku = $entry['sku'] ?? null;
+                if ($sku && isset($productIdsBySku[$sku])) {
+                    $entry['product_id'] = (int) $productIdsBySku[$sku];
+                }
+                if (!empty($entry['secondary_sku']) && isset($productIdsBySku[$entry['secondary_sku']])) {
+                    $entry['secondary_product_id'] = (int) $productIdsBySku[$entry['secondary_sku']];
+                }
+                $bucket[] = $entry;
+            }
+            unset($bucket);
+        }
 
         $rows = [
             [
@@ -203,6 +245,102 @@ class SyncOmanCorePagesAndPoliciesSeeder extends Seeder
                 'value_ar' => $ar['/html/body/main/section[3]/div/header/p'] ?? '',
                 'value_en' => $en['/html/body/main/section[3]/div/header/p'] ?? '',
             ],
+            [
+                'key_en'   => 'examples_heading',
+                'key_ar'   => 'عنوان نماذج المراجعات',
+                'value_ar' => 'نماذج أخرى من مراجعاتنا',
+                'value_en' => 'More Examples from Our Reviews',
+            ],
+            [
+                'key_en'   => 'examples_toggle_more',
+                'key_ar'   => 'زر عرض نماذج أخرى',
+                'value_ar' => 'عرض نماذج أخرى',
+                'value_en' => 'See more examples',
+            ],
+            [
+                'key_en'   => 'examples_toggle_back',
+                'key_ar'   => 'زر العودة للنماذج السابقة',
+                'value_ar' => 'العودة إلى النماذج السابقة',
+                'value_en' => 'Back to previous examples',
+            ],
+            [
+                'key_en'   => 'origin_badge',
+                'key_ar'   => 'شارة أصالة المنتجات',
+                'value_ar' => 'أصالة منتجاتنا',
+                'value_en' => $en['/html/body/main/div/div/section/div[2]/div[1]/text()[1]'] ?? 'Product Authenticity',
+            ],
+            [
+                'key_en'   => 'origin_title',
+                'key_ar'   => 'عنوان قسم من كوريا إلى يديك',
+                'value_ar' => 'من كوريا إلى يديك',
+                'value_en' => $en['/html/body/main/div/div/section/div[2]/h2'] ?? 'From Korea to You',
+            ],
+            [
+                'key_en'   => 'origin_description',
+                'key_ar'   => 'وصف قسم من كوريا إلى يديك',
+                'value_ar' => 'نُدقّق في مصدر كلّ منتج كما نُدقّق في تركيبته. نشتري منتجاتنا مباشرةً من العلامات الكورية أو من مورّديها الرسميين في كوريا.',
+                'value_en' => 'We check where each product comes from just as carefully as we review its formula. We buy directly from Korean brands or from their authorized suppliers in Korea.',
+            ],
+            [
+                'key_en'   => 'origin_cta_label',
+                'key_ar'   => 'زر تصفح المنتجات في قسم الأصالة',
+                'value_ar' => 'تصفّح جميع المنتجات',
+                'value_en' => 'Shop all products',
+            ],
+            [
+                'key_en'   => 'origin_image',
+                'key_ar'   => 'صورة قسم من كوريا إلى يديك',
+                'value_ar' => 'pages/about/seoul-at-sunset.webp',
+                'value_en' => 'pages/about/seoul-at-sunset.webp',
+            ],
+            [
+                'key_en'   => 'origin_image_alt',
+                'key_ar'   => 'وصف صورة من كوريا إلى يديك',
+                'value_ar' => 'مشهد لمدينة سيول عند الغروب',
+                'value_en' => 'Seoul at sunset',
+            ],
+            [
+                'key_en'   => 'cta_title',
+                'key_ar'   => 'عنوان دعوة تحليل البشرة',
+                'value_ar' => $ar['/html/body/main/section[4]/h2'] ?? 'ابدئي ببشرتك',
+                'value_en' => $en['/html/body/main/section[4]/h2'] ?? 'Let’s Start with Your Skin',
+            ],
+            [
+                'key_en'   => 'cta_subtitle',
+                'key_ar'   => 'وصف دعوة تحليل البشرة',
+                'value_ar' => $ar['/html/body/main/section[4]/p'] ?? 'أجيبي عن أربعة أسئلة سريعة لاختيار روتين يناسب نوع بشرتك وأهدافك.',
+                'value_en' => $en['/html/body/main/section[4]/p'] ?? 'Answer four quick questions to find a routine tailored to your skin type and goals.',
+            ],
+            [
+                'key_en'   => 'cta_button',
+                'key_ar'   => 'زر بدء تحليل البشرة',
+                'value_ar' => $ar['/html/body/main/section[4]/a/text()[1]'] ?? 'ابدأ تحليل بشرتك',
+                'value_en' => $en['/html/body/main/section[4]/a/text()[1]'] ?? 'Start skin analysis',
+            ],
+            [
+                'key_en'   => 'cta_note',
+                'key_ar'   => 'ملاحظة دعوة تحليل البشرة',
+                'value_ar' => $ar['/html/body/main/section[4]/small/text()[1]'] ?? 'لا يلزم إنشاء حساب.',
+                'value_en' => $en['/html/body/main/section[4]/small/text()[1]'] ?? 'No account needed.',
+            ],
+            [
+                'key_en'   => 'meta_title',
+                'key_ar'   => 'عنوان الميتا (SEO)',
+                'value_ar' => 'من نحن | كيف تختار KCODE منتجات العناية الكورية بالبشرة؟',
+                'value_en' => 'About KCODE | How We Choose Korean Skincare',
+            ],
+            [
+                'key_en'   => 'meta_description',
+                'key_ar'   => 'وصف الميتا (SEO)',
+                'value_ar' => 'اكتشف كيف نراجع في KCODE تركيبات العناية الكورية بالبشرة، وما تعنيه النِّسب على العبوة، مع أمثلة تساعدك على اختيار ما يناسب بشرتك.',
+                'value_en' => 'See how KCODE reviews Korean skincare formulas. Real examples show what the percentages on the label mean and how to choose what suits your skin.',
+            ],
+            [
+                'key_en'   => 'reviews_json',
+                'key_ar'   => 'مراجعات صفحة من نحن (JSON)',
+                'value_ar' => json_encode($reviewsAr, JSON_UNESCAPED_UNICODE),
+                'value_en' => json_encode($reviewsEn, JSON_UNESCAPED_UNICODE),
+            ],
         ];
 
         foreach ($rows as $row) {
@@ -243,8 +381,8 @@ class SyncOmanCorePagesAndPoliciesSeeder extends Seeder
                 ],
                 [
                     'icon'     => 'clock',
-                    'title'    => 'حماية الشحن المجاني عند النفاد',
-                    'subtitle' => $arCopy['stockout.note'] ?? '',
+                    'title'    => 'الدفع عند الاستلام',
+                    'subtitle' => 'متاح عند الاستلام في جميع مناطق التوصيل داخل عُمان.',
                 ],
             ],
             'sections' => [
@@ -273,8 +411,8 @@ class SyncOmanCorePagesAndPoliciesSeeder extends Seeder
                 ],
                 [
                     'icon'     => 'clock',
-                    'title'    => 'Free Shipping Protection on Stockout',
-                    'subtitle' => $enCopy['stockout.note'] ?? '',
+                    'title'    => 'Cash on Delivery',
+                    'subtitle' => 'Available upon delivery across all governorates in Oman.',
                 ],
             ],
             'sections' => [
@@ -391,8 +529,41 @@ class SyncOmanCorePagesAndPoliciesSeeder extends Seeder
         );
     }
 
-    private function extractPrivacySections(array $copy): array
+    private function extractPrivacySections(array $copy, string $lang): array
     {
+        $groups = [
+            'skin_analysis' => [
+                'ar'        => 'تحليل البشرة',
+                'en'        => 'Skin Analysis',
+                'questions' => ['answers', 'saved', 'automated'],
+            ],
+            'shopping' => [
+                'ar'        => 'التسوّق والتواصل',
+                'en'        => 'Shopping & Support',
+                'questions' => ['account', 'delivery', 'payment', 'support', 'news'],
+            ],
+            'data_use' => [
+                'ar'        => 'استخدام البيانات وحمايتها',
+                'en'        => 'How We Use & Protect Data',
+                'questions' => ['consent', 'providers', 'abroad', 'cookies', 'retention', 'security', 'children'],
+            ],
+            'rights' => [
+                'ar'        => 'حقوقك وطلباتك',
+                'en'        => 'Your Rights & Requests',
+                'questions' => ['options', 'contact', 'complaint'],
+            ],
+        ];
+
+        $questionToSection = [];
+        foreach ($groups as $sectionId => $meta) {
+            foreach ($meta['questions'] as $qKey) {
+                $questionToSection[$qKey] = [
+                    'section_id'  => $sectionId,
+                    'group_title' => $meta[$lang] ?? $meta['en'],
+                ];
+            }
+        }
+
         $sections = [];
         foreach ($copy as $key => $val) {
             if (!str_starts_with($key, 'question.') || !is_string($val)) {
@@ -401,15 +572,43 @@ class SyncOmanCorePagesAndPoliciesSeeder extends Seeder
             $suffix = substr($key, strlen('question.'));
             $ans = $copy["answer.{$suffix}"] ?? null;
             if (is_string($ans) && trim($ans) !== '') {
+                $groupMeta = $questionToSection[$suffix] ?? ['section_id' => 'general', 'group_title' => $lang === 'ar' ? 'عام' : 'General'];
                 $sections[] = [
-                    'id'        => $suffix,
-                    'title'     => $val,
-                    'paragraph' => $ans,
+                    'id'          => $suffix,
+                    'section_id'  => $groupMeta['section_id'],
+                    'group_title' => $groupMeta['group_title'],
+                    'title'       => $val,
+                    'paragraph'   => $ans,
                 ];
             }
         }
 
         return $sections;
+    }
+
+    /**
+     * Build ordered unique section_groups array from flattened sections list.
+     *
+     * @return array<int, array{id: string, title: string}>
+     */
+    private function buildSectionGroups(array $sections): array
+    {
+        $seen = [];
+        $groups = [];
+        foreach ($sections as $item) {
+            $sid = (string) ($item['section_id'] ?? '');
+            $title = (string) ($item['group_title'] ?? '');
+            if ($sid === '' || $title === '' || isset($seen[$sid])) {
+                continue;
+            }
+            $seen[$sid] = true;
+            $groups[] = [
+                'id'    => $sid,
+                'title' => $title,
+            ];
+        }
+
+        return $groups;
     }
 
     private function syncPrivacyPolicy(string $base): void
@@ -418,9 +617,14 @@ class SyncOmanCorePagesAndPoliciesSeeder extends Seeder
         $en = $this->loadJson("{$base}/06_privacy/en.json");
         $settings = $this->loadJson("{$base}/06_privacy/privacy-settings.json");
 
+        $sectionsAr = $this->extractPrivacySections($ar['copy'] ?? [], 'ar');
+        $sectionsEn = $this->extractPrivacySections($en['copy'] ?? [], 'en');
+
         $contentAr = [
             'intro'            => $ar['copy']['page.intro'] ?? '',
-            'sections'         => $this->extractPrivacySections($ar['copy'] ?? []),
+            'operator_notice'  => $ar['copy']['operator'] ?? 'تدير متجر KCODE شركة KOR CODE COSMETICS TRADING L.L.C.',
+            'section_groups'   => $this->buildSectionGroups($sectionsAr),
+            'sections'         => $sectionsAr,
             'meta'             => $ar['meta'] ?? [],
             'publish_approved' => (bool) ($settings['publishApproved'] ?? false),
             'days_max'         => $settings['requestDecision']['daysMaxFromReceipt'] ?? 45,
@@ -428,7 +632,9 @@ class SyncOmanCorePagesAndPoliciesSeeder extends Seeder
 
         $contentEn = [
             'intro'            => $en['copy']['page.intro'] ?? '',
-            'sections'         => $this->extractPrivacySections($en['copy'] ?? []),
+            'operator_notice'  => $en['copy']['operator'] ?? 'KCODE is operated by KOR CODE COSMETICS TRADING L.L.C.',
+            'section_groups'   => $this->buildSectionGroups($sectionsEn),
+            'sections'         => $sectionsEn,
             'meta'             => $en['meta'] ?? [],
             'publish_approved' => (bool) ($settings['publishApproved'] ?? false),
             'days_max'         => $settings['requestDecision']['daysMaxFromReceipt'] ?? 45,
@@ -449,6 +655,7 @@ class SyncOmanCorePagesAndPoliciesSeeder extends Seeder
         $flat = [];
 
         foreach ($doc['sections'] ?? [] as $section) {
+            $groupTitle = trim((string) ($copy[$section['titleKey'] ?? ''] ?? ''));
             foreach ($section['questions'] ?? [] as $q) {
                 $title = $copy[$q['titleKey'] ?? ''] ?? '';
                 $paragraphs = [];
@@ -460,10 +667,11 @@ class SyncOmanCorePagesAndPoliciesSeeder extends Seeder
                 }
                 if ($title !== '' && $paragraphs !== []) {
                     $flat[] = [
-                        'id'         => $q['id'] ?? null,
-                        'section_id' => $section['id'] ?? null,
-                        'title'      => $title,
-                        'paragraph'  => implode("\n\n", $paragraphs),
+                        'id'          => $q['id'] ?? null,
+                        'section_id'  => $section['id'] ?? null,
+                        'group_title' => $groupTitle !== '' ? $groupTitle : null,
+                        'title'       => $title,
+                        'paragraph'   => implode("\n\n", $paragraphs),
                     ];
                 }
             }
@@ -479,12 +687,16 @@ class SyncOmanCorePagesAndPoliciesSeeder extends Seeder
         $settings = $this->loadJson("{$base}/07_terms/terms-settings.json");
 
         $version = (string) ($settings['legalVersion'] ?: $settings['reviewDate'] ?: '2026-12-18');
+        $sectionsAr = $this->buildSectionsFromQuestionBlocks($ar);
+        $sectionsEn = $this->buildSectionsFromQuestionBlocks($en);
 
         $contentAr = [
             'version'           => $version,
             'effective_version' => $version,
             'intro'             => $ar['copy']['page.intro'] ?? '',
-            'sections'          => $this->buildSectionsFromQuestionBlocks($ar),
+            'operator_notice'   => $ar['copy']['operator'] ?? 'تدير متجر KCODE شركة KOR CODE COSMETICS TRADING L.L.C.',
+            'section_groups'    => $this->buildSectionGroups($sectionsAr),
+            'sections'          => $sectionsAr,
             'meta'              => $ar['meta'] ?? [],
             'publish_approved'  => (bool) ($settings['publicationApproved'] ?? false),
         ];
@@ -493,7 +705,9 @@ class SyncOmanCorePagesAndPoliciesSeeder extends Seeder
             'version'           => $version,
             'effective_version' => $version,
             'intro'             => $en['copy']['page.intro'] ?? '',
-            'sections'          => $this->buildSectionsFromQuestionBlocks($en),
+            'operator_notice'   => $en['copy']['operator'] ?? 'KCODE is operated by KOR CODE COSMETICS TRADING L.L.C.',
+            'section_groups'    => $this->buildSectionGroups($sectionsEn),
+            'sections'          => $sectionsEn,
             'meta'              => $en['meta'] ?? [],
             'publish_approved'  => (bool) ($settings['publicationApproved'] ?? false),
         ];
@@ -513,20 +727,25 @@ class SyncOmanCorePagesAndPoliciesSeeder extends Seeder
         $en = $this->loadJson("{$base}/08_cookies/en.json");
         $settings = $this->loadJson("{$base}/08_cookies/cookies-settings.json");
 
+        $sectionsAr = $this->buildSectionsFromQuestionBlocks($ar);
+        $sectionsEn = $this->buildSectionsFromQuestionBlocks($en);
+
         $contentAr = [
-            'intro'            => $ar['copy']['page.intro'] ?? '',
-            'sections'         => $this->buildSectionsFromQuestionBlocks($ar),
-            'optional_purposes'=> $this->stripNulls($settings['optionalPurposes'] ?? []),
-            'meta'             => $ar['meta'] ?? [],
-            'publish_approved' => (bool) ($settings['publishApproved'] ?? false),
+            'intro'             => $ar['copy']['page.intro'] ?? '',
+            'section_groups'    => $this->buildSectionGroups($sectionsAr),
+            'sections'          => $sectionsAr,
+            'optional_purposes' => $this->stripNulls($settings['optionalPurposes'] ?? []),
+            'meta'              => $ar['meta'] ?? [],
+            'publish_approved'  => (bool) ($settings['publishApproved'] ?? false),
         ];
 
         $contentEn = [
-            'intro'            => $en['copy']['page.intro'] ?? '',
-            'sections'         => $this->buildSectionsFromQuestionBlocks($en),
-            'optional_purposes'=> $this->stripNulls($settings['optionalPurposes'] ?? []),
-            'meta'             => $en['meta'] ?? [],
-            'publish_approved' => (bool) ($settings['publishApproved'] ?? false),
+            'intro'             => $en['copy']['page.intro'] ?? '',
+            'section_groups'    => $this->buildSectionGroups($sectionsEn),
+            'sections'          => $sectionsEn,
+            'optional_purposes' => $this->stripNulls($settings['optionalPurposes'] ?? []),
+            'meta'              => $en['meta'] ?? [],
+            'publish_approved'  => (bool) ($settings['publishApproved'] ?? false),
         ];
 
         $this->upsertActivePolicy(
@@ -583,6 +802,60 @@ class SyncOmanCorePagesAndPoliciesSeeder extends Seeder
                 'value_ar' => $couponsEnabled ? '1' : '0',
             ],
             [
+                'key_en'   => 'points_program_enabled',
+                'key_ar'   => 'تفعيل برنامج النقاط والسياسة',
+                'value_en' => '0',
+                'value_ar' => '0',
+            ],
+            [
+                'key_en'   => 'authenticity_info_title_ar',
+                'key_ar'   => 'عنوان ضمان الأصالة',
+                'value_en' => 'Guaranteed Authenticity',
+                'value_ar' => 'أصالة مضمونة',
+            ],
+            [
+                'key_en'   => 'authenticity_info_ar',
+                'key_ar'   => 'نص ضمان الأصالة',
+                'value_en' => 'We source our products directly from brands and trusted supply channels, inspecting each item and its packaging before approval—never relying on barcodes alone.',
+                'value_ar' => 'نوفر منتجاتنا من العلامات التجارية ومن قنوات توريد موثوقة، ثم نفحص كل منتج وعبوته قبل اعتماده للبيع ولا نكتفي بالباركود وحده للتحقق من الأصالة.',
+            ],
+            [
+                'key_en'   => 'delivery_info_title_ar',
+                'key_ar'   => 'عنوان التوصيل السريع',
+                'value_en' => '24–48h Delivery',
+                'value_ar' => 'توصيل خلال 24–48 ساعة',
+            ],
+            [
+                'key_en'   => 'delivery_info_ar',
+                'key_ar'   => 'نص معلومات الشحن والتوصيل',
+                'value_en' => 'We deliver across Oman 24–48 hours after order confirmation, with free shipping on orders of OMR 25 or more.',
+                'value_ar' => 'نوصّل إلى جميع محافظات سلطنة عُمان خلال 24 إلى 48 ساعة من تأكيد الطلب، وشحن مجاني للطلبات بقيمة 25 ر.ع فأكثر.',
+            ],
+            [
+                'key_en'   => 'payment_info_title_ar',
+                'key_ar'   => 'عنوان الدفع المرن',
+                'value_en' => 'Flexible Payment',
+                'value_ar' => 'دفع آمن ومرن',
+            ],
+            [
+                'key_en'   => 'payment_info_ar',
+                'key_ar'   => 'نص الدفع المرن والآمن',
+                'value_en' => 'Cash on delivery is available across Oman; card payment is coming soon.',
+                'value_ar' => 'الدفع نقدًا عند الاستلام متاح في جميع مناطق التوصيل داخل عُمان، والدفع بالبطاقة قريبًا.',
+            ],
+            [
+                'key_en'   => 'return_policy_info_title_ar',
+                'key_ar'   => 'عنوان سياسة الإرجاع',
+                'value_en' => '7 & 15-Day Returns',
+                'value_ar' => 'استبدال وإرجاع واضح',
+            ],
+            [
+                'key_en'   => 'return_policy_info_ar',
+                'key_ar'   => 'نص سياسة الإرجاع',
+                'value_en' => '7 days from delivery for unopened, unused items if you change your mind, and 15 days for faulty or non-matching items.',
+                'value_ar' => '7 أيام من الاستلام للاستبدال أو الإرجاع إذا غيّرت رأيك والمنتج مغلق في عبوته الأصلية، و15 يومًا للمنتج المعيب أو غير المطابق.',
+            ],
+            [
                 'key_en'   => 'announcement_text',
                 'key_ar'   => 'نص شريط الإعلان',
                 'value_en' => 'Free shipping on orders of OMR 25 or more.',
@@ -636,5 +909,8 @@ class SyncOmanCorePagesAndPoliciesSeeder extends Seeder
                 ]
             );
         }
+
+        CouponPolicy::query()->update(['is_active' => $couponsEnabled]);
+        PointsProgramPolicy::query()->update(['is_active' => false]);
     }
 }

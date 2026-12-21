@@ -86,7 +86,7 @@ class PolicyController extends Controller
     {
         $result = $this->policyService->getCouponPolicy();
         if (!$result['status']) {
-            return $this->error($result['message']);
+            return $this->error($result['message'], $result['code'] ?? 404);
         }
         return $this->success(new CouponPolicyResource($result['data']), $result['message']);
     }
@@ -98,7 +98,7 @@ class PolicyController extends Controller
     {
         $result = $this->policyService->getPointsProgramPolicy();
         if (!$result['status']) {
-            return $this->error($result['message']);
+            return $this->error($result['message'], $result['code'] ?? 404);
         }
         return $this->success(new PointsProgramPolicyResource($result['data']), $result['message']);
     }

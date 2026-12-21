@@ -78,6 +78,10 @@ class DatabaseSeeder extends Seeder
             SeedMissingR479ProductsSeeder::class,
             SyncAllR479ProductsSeeder::class,
             BackfillEnglishProductPdpSeeder::class,
+            FixDec07DatabaseStateSeeder::class,
+            ImportApprovedEnglishPackSeeder::class,
+            CustomerTestimonialsSeeder::class,
+            SyncOmanCorePagesAndPoliciesSeeder::class,
             CareGuideSeeder::class,
             SyncSkincareGuideSeeder::class,
         ]);

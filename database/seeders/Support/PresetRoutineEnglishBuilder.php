@@ -409,10 +409,24 @@ class PresetRoutineEnglishBuilder
                     return $variant;
                 }
                 $id = (string) ($variant['id'] ?? '');
+                $hasToner = false;
+                if (!empty($variant['steps']) && is_array($variant['steps'])) {
+                    foreach ($variant['steps'] as $s) {
+                        $roleText = strtolower((string) (($s['role'] ?? '') . ' ' . ($s['role_en'] ?? '')));
+                        if (str_contains($roleText, 'toner') || str_contains($roleText, 'التونر')) {
+                            $hasToner = true;
+                            break;
+                        }
+                    }
+                }
+                $maskNoteDefault = $hasToner
+                    ? 'On mask nights, the overnight mask replaces your night moisturizer as the final evening step after cleansing, toner, and serum.'
+                    : 'On mask nights, the overnight mask replaces your night moisturizer as the final evening step after cleansing and serum.';
+
                 $vCopy = $variantTranslations[$id] ?? ($id === 'mask' ? [
                     'label_en' => 'Mask Night (Instead of Moisturizer)',
                     'badge_en' => '2–3 times weekly (instead of night moisturizer)',
-                    'note_en' => 'On mask nights, the overnight mask replaces the night moisturizer as the final evening step after cleansing and serum.',
+                    'note_en' => $maskNoteDefault,
                 ] : []);
 
                 if (self::needsEnglishText($variant['label_en'] ?? null)) {
@@ -421,7 +435,11 @@ class PresetRoutineEnglishBuilder
                 if (self::needsEnglishText($variant['badge_en'] ?? null)) {
                     $variant['badge_en'] = $vCopy['badge_en'] ?? self::translatePhrase((string) ($variant['badge'] ?? '')) ?? '';
                 }
-                if (self::needsEnglishText($variant['note_en'] ?? null)) {
+                if ($id === 'mask' && $hasToner && is_string($variant['note_en'] ?? null)
+                    && str_contains($variant['note_en'], 'after cleansing and serum')
+                ) {
+                    $variant['note_en'] = $maskNoteDefault;
+                } elseif (self::needsEnglishText($variant['note_en'] ?? null)) {
                     $variant['note_en'] = $vCopy['note_en'] ?? self::translatePhrase((string) ($variant['note'] ?? '')) ?? '';
                 }
                 if (!empty($variant['steps']) && is_array($variant['steps'])) {
@@ -531,14 +549,19 @@ class PresetRoutineEnglishBuilder
                     ?? 'Complementary Product';
             }
 
-            if (self::needsEnglishText($comp['reason_en'] ?? null)) {
+            if (self::needsEnglishText($comp['reason_en'] ?? null) || self::needsEnglishText($comp['why_en'] ?? null)) {
                 $rawReason = (string) ($comp['reason'] ?? $comp['why'] ?? $comp['support_copy'] ?? '');
                 $translated = self::complementaryPhraseMap()[trim($rawReason)]
                     ?? self::translatePhrase($rawReason)
                     ?? $defaults['reason_en']
                     ?? null;
                 if ($translated !== null) {
-                    $comp['reason_en'] = $translated;
+                    if (self::needsEnglishText($comp['reason_en'] ?? null)) {
+                        $comp['reason_en'] = $translated;
+                    }
+                    if (self::needsEnglishText($comp['why_en'] ?? null)) {
+                        $comp['why_en'] = $translated;
+                    }
                 }
             }
 
@@ -817,6 +840,23 @@ class PresetRoutineEnglishBuilder
         return $sharedMap[$k] ?? self::translateFrequency($k) ?? self::translateApplication($k);
     }
 
+    public static function resolveComplementaryReasonEn(?string $rawReason, ?string $sku = null): ?string
+    {
+        $trimmed = trim((string) $rawReason);
+        if ($trimmed !== '') {
+            $mapped = self::complementaryPhraseMap()[$trimmed] ?? self::translatePhrase($trimmed);
+            if ($mapped !== null) {
+                return $mapped;
+            }
+        }
+
+        if ($sku !== null && $sku !== '') {
+            return self::complementarySkuDefaults()[$sku]['reason_en'] ?? null;
+        }
+
+        return null;
+    }
+
     private static function complementarySkuDefaults(): array
     {
         return [
@@ -1073,7 +1113,7 @@ class PresetRoutineEnglishBuilder
                     'retino' => [
                         'label_en' => 'Retino-Mela Night',
                         'badge_en' => 'Every other night, then daily gradually',
-                        'note_en' => 'Apply the Retino-Mela serum at night only according to the gradual schedule. It replaces your regular brightening serum on this night; do not layer both serums in one session.',
+                        'note_en' => 'Apply the Retino-Mela serum at night only according to the gradual schedule. It replaces your ANUA Niacinamide 10 TXA 4 serum on this night; do not layer both serums in one session.',
                     ],
                 ],
             ],

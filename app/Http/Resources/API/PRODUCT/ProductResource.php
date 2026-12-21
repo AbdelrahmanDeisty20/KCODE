@@ -111,12 +111,12 @@ class ProductResource extends JsonResource
             'promo_coupon' => $this->promo_coupon,
             'specifications' => $this->specifications,
             // Skin Types & Concerns Compatibility (using SkinType & Concern accessors)
-            'skin_types' => $this->skinTypes->map(fn ($s) => [
+            'skin_types' => $this->skinTypes->unique('id')->values()->map(fn ($s) => [
                 'id' => $s->id,
                 'name' => $s->name,
                 'name_en' => $s->name_en,
             ]),
-            'concerns' => $this->concerns->map(fn ($c) => [
+            'concerns' => $this->concerns->unique('id')->values()->map(fn ($c) => [
                 'id' => $c->id,
                 'name' => $c->name,
                 'name_en' => $c->name_en,

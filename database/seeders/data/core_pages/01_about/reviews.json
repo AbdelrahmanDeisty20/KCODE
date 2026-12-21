@@ -1,0 +1,731 @@
+[
+    {
+        "key": 60,
+        "ar": {
+            "id": "review-60",
+            "sku": "KC0060",
+            "secondary_sku": null,
+            "product_id": 59,
+            "is_featured": true,
+            "kicker": "من مراجعتنا لكريم ميديكيوب",
+            "title": "ما وراء نسبة 5% على العبوة",
+            "brand": "Medicube",
+            "short_name": "TXA Niacinamide Capsule Cream",
+            "product_name": "Medicube TXA Niacinamide Capsule Cream",
+            "image": "pages\/about\/KC0060-medicube.webp",
+            "secondary_image": null,
+            "image_alt": "تظهر نسبة 5% إلى جانب اسمَي المكوّنين على عبوة ميديكيوب",
+            "formula": "Niacinamide (50,000 ppm)=5%",
+            "summary": "تشير نسبة 5% على عبوة كريم ميديكيوب إلى النياسيناميد. أمّا حمض الترانيكساميك (TXA)، فتذكره قائمة المكوّنات من دون تحديد تركيزه.",
+            "details": [
+                "نرشّحه للبقع التي تتركها الحبوب: قد تختفي الحبّة وتبقى مكانها بقعة داكنة. لهذا النوع من البقع نرشّح الكريم، لأنّه يجمع النياسيناميد وحمض الترانيكساميك وألفا أربوتين. أمّا الحبوب النشطة والحفر فتحتاج إلى عناية مختلفة.",
+                "وللبشرة الحسّاسة، نفضّل خيارًا آخر: وجدنا في الكريم زيتَي حشيشة الليمون واليانسون النجمي. قد يسبّبان تهيّجًا لبعض الأشخاص، حتى مع وجود مكوّنات مهدّئة مثل البانثينول. لذلك نفضّل للبشرة الحسّاسة كريمًا خاليًا من الزيوت العطرية."
+            ],
+            "cta_label": "كيف تحقّقنا من النسبة؟",
+            "modal": {
+                "kicker": "قراءة النِّسب",
+                "title": "الفرق بين نقاء المكوّن وتركيزه في الكريم",
+                "intro": [
+                    "وجدنا بجانب اسم النياسيناميد في قائمة المكوّنات عبارة «50,000 جزء في المليون». وهي طريقة أخرى لكتابة 5%. أمّا حمض الترانيكساميك (TXA) فورد اسمه من دون تحديد نسبته."
+                ],
+                "finding_title": "لأيّ مكوّن تعود نسبة 5%؟",
+                "proof_label": "اطّلع على النصّ في قائمة المكوّنات",
+                "proof_text": "Niacinamide (50,000 ppm)",
+                "advice_title": "وماذا تعني عبارة «نقاء 99%»؟",
+                "advice": [
+                    "تصف هذه النسبة نقاء الحمض قبل إضافته إلى الكريم. فقد يكون الحمض عالي النقاء، وتُضاف منه كميّة صغيرة فقط. لذلك لا يمكن معرفة تركيزه في الكريم من نسبة النقاء."
+                ],
+                "explain_items": [
+                    {
+                        "title": "نرشّحه للبقع التي تتركها الحبوب",
+                        "text": "قد تختفي الحبّة وتبقى مكانها بقعة داكنة. لهذا النوع من البقع نرشّح الكريم، لأنّه يجمع النياسيناميد وحمض الترانيكساميك وألفا أربوتين. أمّا الحبوب النشطة والحفر فتحتاج إلى عناية مختلفة."
+                    },
+                    {
+                        "title": "وللبشرة الحسّاسة، نفضّل خيارًا آخر",
+                        "text": "وجدنا في الكريم زيتَي حشيشة الليمون واليانسون النجمي. قد يسبّبان تهيّجًا لبعض الأشخاص، حتى مع وجود مكوّنات مهدّئة مثل البانثينول. لذلك نفضّل للبشرة الحسّاسة كريمًا خاليًا من الزيوت العطرية."
+                    }
+                ],
+                "duo": [],
+                "product_links": [
+                    {
+                        "sku": "KC0060",
+                        "label": "كريم ميديكيوب",
+                        "href": "\/product\/59?lang=ar"
+                    }
+                ],
+                "guide_link": {
+                    "article": "103",
+                    "label": "جرّب حاسبة النِّسب في دليل العناية",
+                    "href": "\/blog\/skincare-ppm-to-percent?lang=ar"
+                }
+            }
+        },
+        "en": {
+            "id": "review-60",
+            "sku": "KC0060",
+            "secondary_sku": null,
+            "product_id": 59,
+            "is_featured": true,
+            "kicker": "Our Review of Medicube’s Cream",
+            "title": "What does the 5% on the jar mean?",
+            "brand": "Medicube",
+            "short_name": "TXA Niacinamide Capsule Cream",
+            "product_name": "Medicube TXA Niacinamide Capsule Cream",
+            "image": "pages\/about\/KC0060-medicube.webp",
+            "secondary_image": null,
+            "image_alt": "Medicube cream jar showing 5% alongside TXA and niacinamide",
+            "formula": "Niacinamide (50,000 ppm)=5%",
+            "summary": "The 5% on Medicube’s jar refers to niacinamide. The ingredient list also includes tranexamic acid (TXA) but doesn’t say how much.",
+            "details": [
+                "Why We Chose It for Dark Marks After Breakouts: Dark marks can linger after a breakout clears. We recommend this cream for those marks because it combines niacinamide, tranexamic acid and alpha-arbutin. Active breakouts and scars that leave small dents in the skin need different care.",
+                "For Sensitive Skin, We’d Choose Another Cream: Medicube’s cream contains lemongrass and star anise oils. These can irritate some people’s skin, even with soothing panthenol in the formula. If your skin is sensitive, we’d suggest a cream without essential oils."
+            ],
+            "cta_label": "How We Checked the 5%",
+            "modal": {
+                "kicker": "Reading Percentages",
+                "title": "What do 5% and 99% mean?",
+                "intro": [
+                    "The ingredient list shows 50,000 parts per million (ppm) next to niacinamide. That’s another way of writing 5%. It also lists tranexamic acid (TXA) without a percentage."
+                ],
+                "finding_title": "Which ingredient makes up 5% of the cream?",
+                "proof_label": "See how niacinamide is listed",
+                "proof_text": "Niacinamide (50,000 ppm)",
+                "advice_title": "What does “99% pure” mean?",
+                "advice": [
+                    "It tells you how pure the TXA was before it was added to the cream. Even a tiny amount of TXA can be 99% pure. That figure doesn’t tell you how much TXA the cream contains."
+                ],
+                "explain_items": [
+                    {
+                        "title": "Why We Chose It for Dark Marks After Breakouts",
+                        "text": "Dark marks can linger after a breakout clears. We recommend this cream for those marks because it combines niacinamide, tranexamic acid and alpha-arbutin. Active breakouts and scars that leave small dents in the skin need different care."
+                    },
+                    {
+                        "title": "For Sensitive Skin, We’d Choose Another Cream",
+                        "text": "Medicube’s cream contains lemongrass and star anise oils. These can irritate some people’s skin, even with soothing panthenol in the formula. If your skin is sensitive, we’d suggest a cream without essential oils."
+                    }
+                ],
+                "duo": [],
+                "product_links": [
+                    {
+                        "sku": "KC0060",
+                        "label": "Medicube capsule cream",
+                        "href": "\/product\/59?lang=en"
+                    }
+                ],
+                "guide_link": {
+                    "article": "103",
+                    "label": "Try the ppm calculator",
+                    "href": "\/blog\/skincare-ppm-to-percent?lang=en"
+                }
+            }
+        }
+    },
+    {
+        "key": 61,
+        "ar": {
+            "id": "review-61",
+            "sku": "KC0061",
+            "secondary_sku": null,
+            "product_id": 60,
+            "is_featured": false,
+            "kicker": "قراءة المكوّنات",
+            "title": "الفرق بين فيتامين C النقيّ ومشتقّاته",
+            "brand": "Arencia",
+            "short_name": "Vitamin C Booster Shot",
+            "product_name": "Arencia Vitamin C Booster Shot",
+            "image": "pages\/about\/KC0061-arencia.webp",
+            "secondary_image": null,
+            "image_alt": "",
+            "formula": "3-O-Ethyl Ascorbic Acid (50,000 ppm)\nAscorbic Acid (10 ppm)",
+            "summary": "وجدنا في هذا السيروم أربعة أشكال من فيتامين C. فإلى أيّها تعود نسبة 5%؟",
+            "details": [
+                "تخصّ نسبة 5% أحد مشتقّات فيتامين C، أي شكلًا معدّلًا منه. أمّا فيتامين C النقيّ، واسمه في القائمة «حمض الأسكوربيك»، فتركيزه 0.001%.",
+                "إذا كنت تبحث عن فيتامين C النقيّ بتركيز 5%، فلن تجد هذا التركيز هنا. أمّا للعناية بالبقع والبهتان، فنرشّح هذا السيروم لأنّه يجمع أحد مشتقّات فيتامين C مع النياسيناميد."
+            ],
+            "cta_label": "اقرأ التفاصيل",
+            "modal": {
+                "kicker": "قراءة المكوّنات",
+                "title": "الفرق بين فيتامين C النقيّ ومشتقّاته",
+                "intro": [
+                    "تخصّ نسبة 5% أحد مشتقّات فيتامين C، أي شكلًا معدّلًا منه. أمّا فيتامين C النقيّ، واسمه في القائمة «حمض الأسكوربيك»، فتركيزه 0.001%."
+                ],
+                "finding_title": "ماذا وجدنا في التركيبة؟",
+                "proof_label": "اطّلع على النصّ في قائمة المكوّنات",
+                "proof_text": "3-O-Ethyl Ascorbic Acid (50,000 ppm)\nAscorbic Acid (10 ppm)",
+                "advice_title": "ماذا يعني ذلك لك؟",
+                "advice": [
+                    "إذا كنت تبحث عن فيتامين C النقيّ بتركيز 5%، فلن تجد هذا التركيز هنا. أمّا للعناية بالبقع والبهتان، فنرشّح هذا السيروم لأنّه يجمع أحد مشتقّات فيتامين C مع النياسيناميد."
+                ],
+                "explain_items": [],
+                "duo": [],
+                "product_links": [
+                    {
+                        "sku": "KC0061",
+                        "label": "سيروم فيتامين C من أرينسيا",
+                        "href": "\/product\/60?lang=ar"
+                    }
+                ],
+                "guide_link": null
+            }
+        },
+        "en": {
+            "id": "review-61",
+            "sku": "KC0061",
+            "secondary_sku": null,
+            "product_id": 60,
+            "is_featured": false,
+            "kicker": "Reading the Label",
+            "title": "Four Forms of Vitamin C in One Serum",
+            "brand": "Arencia",
+            "short_name": "Vitamin C Booster Shot",
+            "product_name": "Arencia Vitamin C Booster Shot",
+            "image": "pages\/about\/KC0061-arencia.webp",
+            "secondary_image": null,
+            "image_alt": "",
+            "formula": "3-O-Ethyl Ascorbic Acid (50,000 ppm)\nAscorbic Acid (10 ppm)",
+            "summary": "Does the 5% refer to pure vitamin C or a modified form?",
+            "details": [
+                "The 5% refers to a modified form of vitamin C, also called a derivative. The serum contains 0.001% pure vitamin C, listed as ascorbic acid.",
+                "If you’re looking for 5% pure vitamin C, we’d suggest a different serum. We recommend Arencia’s serum for dark spots and dullness because it pairs a vitamin C derivative with niacinamide."
+            ],
+            "cta_label": "Read the review",
+            "modal": {
+                "kicker": "Reading the Label",
+                "title": "How much pure vitamin C is in this serum?",
+                "intro": [
+                    "The 5% refers to a modified form of vitamin C, also called a derivative. The serum contains 0.001% pure vitamin C, listed as ascorbic acid."
+                ],
+                "finding_title": "What We Found",
+                "proof_label": "See both entries in the ingredient list",
+                "proof_text": "3-O-Ethyl Ascorbic Acid (50,000 ppm)\nAscorbic Acid (10 ppm)",
+                "advice_title": "What This Means for You",
+                "advice": [
+                    "If you’re looking for 5% pure vitamin C, we’d suggest a different serum. We recommend Arencia’s serum for dark spots and dullness because it pairs a vitamin C derivative with niacinamide."
+                ],
+                "explain_items": [],
+                "duo": [],
+                "product_links": [
+                    {
+                        "sku": "KC0061",
+                        "label": "Arencia Vitamin C Booster Shot",
+                        "href": "\/product\/60?lang=en"
+                    }
+                ],
+                "guide_link": null
+            }
+        }
+    },
+    {
+        "key": 171,
+        "ar": {
+            "id": "review-171",
+            "sku": "KC0171",
+            "secondary_sku": "KC0164",
+            "product_id": 168,
+            "is_featured": false,
+            "kicker": "ترتيب الروتين",
+            "title": "سيرومان في وقتين مختلفين",
+            "brand": "COSRX",
+            "short_name": "Advanced The Vitamin C 23 Serum",
+            "product_name": "COSRX Advanced The Vitamin C 23 Serum",
+            "image": "pages\/about\/KC0171-cosrx.webp",
+            "secondary_image": null,
+            "image_alt": "",
+            "formula": null,
+            "summary": "هل تضع سيروم النياسيناميد بتركيز 15% مباشرةً بعد سيروم فيتامين C بتركيز 23%؟",
+            "details": [
+                "وجدنا النياسيناميد ضمن مكوّنات سيروم فيتامين C بتركيز 23% من كوسركس. أمّا نسبة 15% فتخصّ سيروم النياسيناميد المنفصل من العلامة نفسها.",
+                "يمكن أن يجتمع المكوّنان في تركيبة واحدة. لكن إذا كنت تستخدم هذين السيرومين المركّزين، فتوصي كوسركس بوضع كلّ منهما في وقت مختلف لتقليل احتمال التهيّج."
+            ],
+            "cta_label": "اقرأ التفاصيل",
+            "modal": {
+                "kicker": "ترتيب الروتين",
+                "title": "سيرومان في وقتين مختلفين",
+                "intro": [
+                    "وجدنا النياسيناميد ضمن مكوّنات سيروم فيتامين C بتركيز 23% من كوسركس. أمّا نسبة 15% فتخصّ سيروم النياسيناميد المنفصل من العلامة نفسها."
+                ],
+                "finding_title": "ماذا وجدنا في التركيبة؟",
+                "proof_label": null,
+                "proof_text": null,
+                "advice_title": "ماذا يعني ذلك لك؟",
+                "advice": [
+                    "يمكن أن يجتمع المكوّنان في تركيبة واحدة. لكن إذا كنت تستخدم هذين السيرومين المركّزين، فتوصي كوسركس بوضع كلّ منهما في وقت مختلف لتقليل احتمال التهيّج."
+                ],
+                "explain_items": [],
+                "duo": [],
+                "product_links": [
+                    {
+                        "sku": "KC0171",
+                        "label": "سيروم فيتامين C بتركيز 23%",
+                        "href": "\/product\/168?lang=ar"
+                    },
+                    {
+                        "sku": "KC0164",
+                        "label": "سيروم النياسيناميد بتركيز 15%",
+                        "href": "\/product\/161?lang=ar"
+                    }
+                ],
+                "guide_link": null
+            }
+        },
+        "en": {
+            "id": "review-171",
+            "sku": "KC0171",
+            "secondary_sku": "KC0164",
+            "product_id": 168,
+            "is_featured": false,
+            "kicker": "Pairing Products",
+            "title": "Two Serums to Use at Different Times",
+            "brand": "COSRX",
+            "short_name": "Advanced The Vitamin C 23 Serum",
+            "product_name": "COSRX Advanced The Vitamin C 23 Serum",
+            "image": "pages\/about\/KC0171-cosrx.webp",
+            "secondary_image": null,
+            "image_alt": "",
+            "formula": null,
+            "summary": "Should you apply the 15% niacinamide serum straight after the 23% vitamin C serum?",
+            "details": [
+                "The COSRX serum with 23% vitamin C already contains niacinamide. The 15% refers to a separate COSRX product, The Niacinamide 15 Serum.",
+                "COSRX recommends using these two concentrated serums at different times to reduce the risk of irritation. Vitamin C and niacinamide can still be combined in a single formula."
+            ],
+            "cta_label": "Read the review",
+            "modal": {
+                "kicker": "Pairing Products",
+                "title": "Should you use these serums together?",
+                "intro": [
+                    "The COSRX serum with 23% vitamin C already contains niacinamide. The 15% refers to a separate COSRX product, The Niacinamide 15 Serum."
+                ],
+                "finding_title": "What We Found",
+                "proof_label": null,
+                "proof_text": null,
+                "advice_title": "What This Means for You",
+                "advice": [
+                    "COSRX recommends using these two concentrated serums at different times to reduce the risk of irritation. Vitamin C and niacinamide can still be combined in a single formula."
+                ],
+                "explain_items": [],
+                "duo": [],
+                "product_links": [
+                    {
+                        "sku": "KC0171",
+                        "label": "Vitamin C 23 Serum",
+                        "href": "\/product\/168?lang=en"
+                    },
+                    {
+                        "sku": "KC0164",
+                        "label": "Niacinamide 15 Serum",
+                        "href": "\/product\/161?lang=en"
+                    }
+                ],
+                "guide_link": null
+            }
+        }
+    },
+    {
+        "key": 97,
+        "ar": {
+            "id": "review-97",
+            "sku": "KC0097",
+            "secondary_sku": null,
+            "product_id": 96,
+            "is_featured": false,
+            "kicker": "خطوات الروتين",
+            "title": "كريم البقع قد يغنيك عن مرطّب آخر",
+            "brand": "celimax",
+            "short_name": "Pore+Dark Spot Brightening Cream",
+            "product_name": "celimax Pore+Dark Spot Brightening Cream",
+            "image": "pages\/about\/KC0097-celimax.webp",
+            "secondary_image": null,
+            "image_alt": "",
+            "formula": null,
+            "summary": "كيف تعرف إن كان هذا الكريم وحده يمنح بشرتك ما يكفي من الترطيب؟",
+            "details": [
+                "إلى جانب مكوّنات العناية بالبقع، وجدنا الغليسرين الذي يساعد على جذب الماء إلى البشرة. ووجدنا أيضًا السيراميدات والكوليسترول، وهما يساعدان البشرة على الاحتفاظ بالرطوبة.",
+                "إذا بقيت بشرتك مرتاحة بعد وضع الكريم، من دون جفاف أو شعور بالشدّ، يمكنك الاكتفاء به. أمّا إذا استمرّ الجفاف، فقد تحتاج إلى مرطّب إضافي."
+            ],
+            "cta_label": "اقرأ التفاصيل",
+            "modal": {
+                "kicker": "خطوات الروتين",
+                "title": "كريم البقع قد يغنيك عن مرطّب آخر",
+                "intro": [
+                    "إلى جانب مكوّنات العناية بالبقع، وجدنا الغليسرين الذي يساعد على جذب الماء إلى البشرة. ووجدنا أيضًا السيراميدات والكوليسترول، وهما يساعدان البشرة على الاحتفاظ بالرطوبة."
+                ],
+                "finding_title": "ماذا وجدنا في التركيبة؟",
+                "proof_label": null,
+                "proof_text": null,
+                "advice_title": "ماذا يعني ذلك لك؟",
+                "advice": [
+                    "إذا بقيت بشرتك مرتاحة بعد وضع الكريم، من دون جفاف أو شعور بالشدّ، يمكنك الاكتفاء به. أمّا إذا استمرّ الجفاف، فقد تحتاج إلى مرطّب إضافي."
+                ],
+                "explain_items": [],
+                "duo": [],
+                "product_links": [
+                    {
+                        "sku": "KC0097",
+                        "label": "كريم سيليماكس",
+                        "href": "\/product\/96?lang=ar"
+                    }
+                ],
+                "guide_link": null
+            }
+        },
+        "en": {
+            "id": "review-97",
+            "sku": "KC0097",
+            "secondary_sku": null,
+            "product_id": 96,
+            "is_featured": false,
+            "kicker": "Your Daily Routine",
+            "title": "Do you need a separate moisturizer?",
+            "brand": "celimax",
+            "short_name": "Pore+Dark Spot Brightening Cream",
+            "product_name": "celimax Pore+Dark Spot Brightening Cream",
+            "image": "pages\/about\/KC0097-celimax.webp",
+            "secondary_image": null,
+            "image_alt": "",
+            "formula": null,
+            "summary": "Your dark spot cream may be enough on its own. Here’s how to tell.",
+            "details": [
+                "Alongside the ingredients that target dark spots, we found glycerin, which draws water into the skin. Ceramides and cholesterol help your skin hold on to that moisture.",
+                "If your skin stays comfortable after you apply the cream, with no dryness or tightness, you can skip a separate moisturizer. If your skin still feels dry, you may need one."
+            ],
+            "cta_label": "Read the review",
+            "modal": {
+                "kicker": "Your Daily Routine",
+                "title": "Can your dark spot cream double as a moisturizer?",
+                "intro": [
+                    "Alongside the ingredients that target dark spots, we found glycerin, which draws water into the skin. Ceramides and cholesterol help your skin hold on to that moisture."
+                ],
+                "finding_title": "What We Found",
+                "proof_label": null,
+                "proof_text": null,
+                "advice_title": "What This Means for You",
+                "advice": [
+                    "If your skin stays comfortable after you apply the cream, with no dryness or tightness, you can skip a separate moisturizer. If your skin still feels dry, you may need one."
+                ],
+                "explain_items": [],
+                "duo": [],
+                "product_links": [
+                    {
+                        "sku": "KC0097",
+                        "label": "Celimax brightening cream",
+                        "href": "\/product\/96?lang=en"
+                    }
+                ],
+                "guide_link": null
+            }
+        }
+    },
+    {
+        "key": 259,
+        "ar": {
+            "id": "review-259",
+            "sku": "KC0259",
+            "secondary_sku": null,
+            "product_id": 256,
+            "is_featured": false,
+            "kicker": "طريقة الاستخدام",
+            "title": "يمكنك تقشير الأنف وحده",
+            "brand": "ANUA",
+            "short_name": "BHA 2% Gentle Exfoliating Toner",
+            "product_name": "ANUA BHA 2% Gentle Exfoliating Toner",
+            "image": "pages\/about\/KC0259-anua.webp",
+            "secondary_image": null,
+            "image_alt": "",
+            "formula": null,
+            "summary": "إذا ظهرت الرؤوس السوداء على أنفك فقط، فهل تحتاج إلى وضع التونر على وجهك كلّه؟",
+            "details": [
+                "يحتوي هذا التونر على حمض الساليسيليك بتركيز 2%، وهو مقشّر يساعد على تقليل انسداد المسام. ورغم وجود مكوّنات مرطّبة، قد يسبّب التقشير جفافًا في بعض مناطق الوجه.",
+                "إذا كانت الرؤوس السوداء على أنفك فقط، يمكنك وضع التونر عليه وتجنّب خدّيك، خصوصًا إذا كانا جافّين. توصي أنوا باستخدامه في البداية مرّة كلّ يومين إلى ثلاثة أيام ومراقبة استجابة بشرتك."
+            ],
+            "cta_label": "اقرأ التفاصيل",
+            "modal": {
+                "kicker": "طريقة الاستخدام",
+                "title": "يمكنك تقشير الأنف وحده",
+                "intro": [
+                    "يحتوي هذا التونر على حمض الساليسيليك بتركيز 2%، وهو مقشّر يساعد على تقليل انسداد المسام. ورغم وجود مكوّنات مرطّبة، قد يسبّب التقشير جفافًا في بعض مناطق الوجه."
+                ],
+                "finding_title": "ماذا وجدنا في التركيبة؟",
+                "proof_label": null,
+                "proof_text": null,
+                "advice_title": "ماذا يعني ذلك لك؟",
+                "advice": [
+                    "إذا كانت الرؤوس السوداء على أنفك فقط، يمكنك وضع التونر عليه وتجنّب خدّيك، خصوصًا إذا كانا جافّين. توصي أنوا باستخدامه في البداية مرّة كلّ يومين إلى ثلاثة أيام ومراقبة استجابة بشرتك."
+                ],
+                "explain_items": [],
+                "duo": [],
+                "product_links": [
+                    {
+                        "sku": "KC0259",
+                        "label": "تونر أنوا",
+                        "href": "\/product\/256?lang=ar"
+                    }
+                ],
+                "guide_link": null
+            }
+        },
+        "en": {
+            "id": "review-259",
+            "sku": "KC0259",
+            "secondary_sku": null,
+            "product_id": 256,
+            "is_featured": false,
+            "kicker": "Where to Apply It",
+            "title": "You Can Exfoliate Just Your Nose",
+            "brand": "ANUA",
+            "short_name": "BHA 2% Gentle Exfoliating Toner",
+            "product_name": "ANUA BHA 2% Gentle Exfoliating Toner",
+            "image": "pages\/about\/KC0259-anua.webp",
+            "secondary_image": null,
+            "image_alt": "",
+            "formula": null,
+            "summary": "If that’s the only place you get blackheads, do you need toner on the rest of your face?",
+            "details": [
+                "This toner contains 2% salicylic acid, an exfoliant that helps keep pores clear. The formula also contains hydrating ingredients, but exfoliating can still leave some areas of your face feeling dry.",
+                "If you only get blackheads on your nose, you can use the toner there and skip your cheeks, especially if they’re dry. ANUA recommends using it once every two to three days at first. See how your skin responds."
+            ],
+            "cta_label": "Read the review",
+            "modal": {
+                "kicker": "Where to Apply It",
+                "title": "Can you use this toner just on your nose?",
+                "intro": [
+                    "This toner contains 2% salicylic acid, an exfoliant that helps keep pores clear. The formula also contains hydrating ingredients, but exfoliating can still leave some areas of your face feeling dry."
+                ],
+                "finding_title": "What We Found",
+                "proof_label": null,
+                "proof_text": null,
+                "advice_title": "What This Means for You",
+                "advice": [
+                    "If you only get blackheads on your nose, you can use the toner there and skip your cheeks, especially if they’re dry. ANUA recommends using it once every two to three days at first. See how your skin responds."
+                ],
+                "explain_items": [],
+                "duo": [],
+                "product_links": [
+                    {
+                        "sku": "KC0259",
+                        "label": "Anua BHA toner",
+                        "href": "\/product\/256?lang=en"
+                    }
+                ],
+                "guide_link": null
+            }
+        }
+    },
+    {
+        "key": 216,
+        "ar": {
+            "id": "review-216",
+            "sku": "KC0216",
+            "secondary_sku": null,
+            "product_id": 213,
+            "is_featured": false,
+            "kicker": "النتيجة المتوقّعة",
+            "title": "الفرق بين إخفاء التصبغات وتخفيفها",
+            "brand": "SKIN1004",
+            "short_name": "Madagascar Centella Tone Brightening Tone-Up Sunscreen",
+            "product_name": "SKIN1004 Madagascar Centella Tone Brightening Tone-Up Sunscreen",
+            "image": "pages\/about\/KC0216-skin1004.webp",
+            "secondary_image": null,
+            "image_alt": "",
+            "formula": null,
+            "summary": "قد تبدو بشرتك أفتح فور وضع هذا الواقي، لكن ما السبب؟",
+            "details": [
+                "وجدنا أصباغًا لونية تساعد على توحيد مظهر البشرة فور وضع الواقي، بتأثير يشبه المكياج الخفيف ويزول عند غسل الوجه.",
+                "تحتوي التركيبة أيضًا على النياسيناميد وحمض الترانيكساميك، وهما من المكوّنات المستخدمة للعناية بالتصبغات. لكن تحسّن مظهر البشرة فور الاستخدام لا يعني أن التصبغات نفسها قد خفّت."
+            ],
+            "cta_label": "اقرأ التفاصيل",
+            "modal": {
+                "kicker": "النتيجة المتوقّعة",
+                "title": "الفرق بين إخفاء التصبغات وتخفيفها",
+                "intro": [
+                    "وجدنا أصباغًا لونية تساعد على توحيد مظهر البشرة فور وضع الواقي، بتأثير يشبه المكياج الخفيف ويزول عند غسل الوجه."
+                ],
+                "finding_title": "ماذا وجدنا في التركيبة؟",
+                "proof_label": null,
+                "proof_text": null,
+                "advice_title": "ماذا يعني ذلك لك؟",
+                "advice": [
+                    "تحتوي التركيبة أيضًا على النياسيناميد وحمض الترانيكساميك، وهما من المكوّنات المستخدمة للعناية بالتصبغات. لكن تحسّن مظهر البشرة فور الاستخدام لا يعني أن التصبغات نفسها قد خفّت."
+                ],
+                "explain_items": [],
+                "duo": [],
+                "product_links": [
+                    {
+                        "sku": "KC0216",
+                        "label": "واقي الشمس من سكين 1004",
+                        "href": "\/product\/213?lang=ar"
+                    }
+                ],
+                "guide_link": null
+            }
+        },
+        "en": {
+            "id": "review-216",
+            "sku": "KC0216",
+            "secondary_sku": null,
+            "product_id": 213,
+            "is_featured": false,
+            "kicker": "What to Expect",
+            "title": "How a Tint Can Make Dark Spots Less Visible",
+            "brand": "SKIN1004",
+            "short_name": "Madagascar Centella Tone Brightening Tone-Up Sunscreen",
+            "product_name": "SKIN1004 Madagascar Centella Tone Brightening Tone-Up Sunscreen",
+            "image": "pages\/about\/KC0216-skin1004.webp",
+            "secondary_image": null,
+            "image_alt": "",
+            "formula": null,
+            "summary": "Your skin can look brighter as soon as you apply this sunscreen. What happens when you wash it off?",
+            "details": [
+                "The pigments in this sunscreen can make your skin tone look more even straight away. Like a light layer of makeup, the tint comes off when you wash your face.",
+                "The immediate change comes from the tint. It doesn’t mean your dark spots have faded. The formula also contains niacinamide and tranexamic acid, two ingredients used in skincare for dark spots."
+            ],
+            "cta_label": "Read the review",
+            "modal": {
+                "kicker": "What to Expect",
+                "title": "Have the dark spots actually faded?",
+                "intro": [
+                    "The pigments in this sunscreen can make your skin tone look more even straight away. Like a light layer of makeup, the tint comes off when you wash your face."
+                ],
+                "finding_title": "What We Found",
+                "proof_label": null,
+                "proof_text": null,
+                "advice_title": "What This Means for You",
+                "advice": [
+                    "The immediate change comes from the tint. It doesn’t mean your dark spots have faded. The formula also contains niacinamide and tranexamic acid, two ingredients used in skincare for dark spots."
+                ],
+                "explain_items": [],
+                "duo": [],
+                "product_links": [
+                    {
+                        "sku": "KC0216",
+                        "label": "SKIN1004 tone-up sunscreen",
+                        "href": "\/product\/213?lang=en"
+                    }
+                ],
+                "guide_link": null
+            }
+        }
+    },
+    {
+        "key": 77,
+        "ar": {
+            "id": "review-77",
+            "sku": "KC0077",
+            "secondary_sku": "KC0076",
+            "product_id": 76,
+            "is_featured": false,
+            "kicker": "المقارنة بين تركيبتين",
+            "title": "واقيان للشمس بدرجة الحماية نفسها",
+            "brand": "Beauty of Joseon",
+            "short_name": "Relief Sun & Relief Sun Aqua-Fresh",
+            "product_name": "Beauty of Joseon Relief Sun & Relief Sun Aqua-Fresh",
+            "image": "pages\/about\/KC0077-boj-relief-sun.webp",
+            "secondary_image": "pages\/about\/KC0076-boj-aqua-fresh.webp",
+            "image_alt": "",
+            "formula": null,
+            "summary": "تحتوي تركيبة ريليف صن الكريمية على النياسيناميد، ولا يظهر في قائمة مكوّنات أكوا فريش.",
+            "details": [
+                "من العلامة الكورية نفسها، Beauty of Joseon، ويحملان تصنيف الحماية نفسه SPF50+ PA++++.فكيف تختار بينهما؟ في KCODE، قارنّا تركيبتيهما مكوّنًا مكوّنًا، وراجعنا الاختلافات في القوام والترطيب ومدى ملاءمة كلّ منهما لأنواع البشرة المختلفة.وأحيانًا، قد يغيّر مكوّن واحد اختيارك بالكامل. وجدنا النياسيناميد في قائمة مكوّنات Relief Sun الكريمي، ولم نجده في قائمة Aqua-Fresh.",
+                "إذا كنت تتجنّب النياسيناميد، نرجّح لك Aqua-Fresh. أمّا إذا كان المكوّن يناسبك، فيمكنك الاختيار بحسب الملمس الذي تفضّله على بشرتك."
+            ],
+            "cta_label": "اقرأ التفاصيل",
+            "modal": {
+                "kicker": "المقارنة بين تركيبتين",
+                "title": "واقيان للشمس. أيّهما يناسبك أكثر؟",
+                "intro": [
+                    "من العلامة الكورية نفسها، Beauty of Joseon، ويحملان تصنيف الحماية نفسه SPF50+ PA++++.فكيف تختار بينهما؟",
+                    "في KCODE، قارنّا تركيبتيهما مكوّنًا مكوّنًا، وراجعنا الاختلافات في القوام والترطيب ومدى ملاءمة كلّ منهما لأنواع البشرة المختلفة.وأحيانًا، قد يغيّر مكوّن واحد اختيارك بالكامل.",
+                    "وجدنا النياسيناميد في قائمة مكوّنات Relief Sun الكريمي، ولم نجده في قائمة Aqua-Fresh."
+                ],
+                "finding_title": "ماذا وجدنا في التركيبتين؟",
+                "proof_label": null,
+                "proof_text": null,
+                "advice_title": "ماذا يعني ذلك لك؟",
+                "advice": [
+                    "إذا كنت تتجنّب النياسيناميد، نرجّح لك Aqua-Fresh. أمّا إذا كان المكوّن يناسبك، فيمكنك الاختيار بحسب الملمس الذي تفضّله على بشرتك."
+                ],
+                "explain_items": [],
+                "duo": [
+                    "Relief Sunقوام كريمي ولمعة خفيفة",
+                    "Aqua-Freshقوام أخفّ ومنعش"
+                ],
+                "product_links": [
+                    {
+                        "sku": "KC0077",
+                        "label": "ريليف صن",
+                        "href": "\/product\/76?lang=ar"
+                    },
+                    {
+                        "sku": "KC0076",
+                        "label": "أكوا فريش",
+                        "href": "\/product\/75?lang=ar"
+                    }
+                ],
+                "guide_link": {
+                    "article": "101",
+                    "label": "قارن بين الواقيين في دليل العناية",
+                    "href": "\/blog\/beauty-of-joseon-relief-sun-vs-aqua-fresh?lang=ar"
+                }
+            }
+        },
+        "en": {
+            "id": "review-77",
+            "sku": "KC0077",
+            "secondary_sku": "KC0076",
+            "product_id": 76,
+            "is_featured": false,
+            "kicker": "Comparing Formulas",
+            "title": "Two Sunscreens, the Same SPF",
+            "brand": "Beauty of Joseon",
+            "short_name": "Relief Sun & Relief Sun Aqua-Fresh",
+            "product_name": "Beauty of Joseon Relief Sun & Relief Sun Aqua-Fresh",
+            "image": "pages\/about\/KC0077-boj-relief-sun.webp",
+            "secondary_image": "pages\/about\/KC0076-boj-aqua-fresh.webp",
+            "image_alt": "",
+            "formula": null,
+            "summary": "The creamy Relief Sun lists niacinamide. Aqua-Fresh doesn’t.",
+            "details": [
+                "Both Beauty of Joseon sunscreens have the same SPF50+ PA++++ rating. We compared the formulas ingredient by ingredient, looking at texture, hydration and which skin types each might suit. Sometimes a single ingredient can change your choice. We found niacinamide on the ingredient list for the creamy version of Relief Sun. It isn’t listed for Aqua-Fresh.",
+                "If you avoid niacinamide, we’d recommend Aqua-Fresh. If niacinamide suits your skin, choose the texture you prefer."
+            ],
+            "cta_label": "Read the review",
+            "modal": {
+                "kicker": "Comparing Formulas",
+                "title": "Which sunscreen is right for you?",
+                "intro": [
+                    "Both Beauty of Joseon sunscreens have the same SPF50+ PA++++ rating.",
+                    "We compared the formulas ingredient by ingredient, looking at texture, hydration and which skin types each might suit. Sometimes a single ingredient can change your choice.",
+                    "We found niacinamide on the ingredient list for the creamy version of Relief Sun. It isn’t listed for Aqua-Fresh."
+                ],
+                "finding_title": "What sets the two formulas apart?",
+                "proof_label": null,
+                "proof_text": null,
+                "advice_title": "What This Means for You",
+                "advice": [
+                    "If you avoid niacinamide, we’d recommend Aqua-Fresh. If niacinamide suits your skin, choose the texture you prefer."
+                ],
+                "explain_items": [],
+                "duo": [
+                    "Relief SunCreamy with a soft glow",
+                    "Aqua-FreshA lighter, fresher feel"
+                ],
+                "product_links": [
+                    {
+                        "sku": "KC0077",
+                        "label": "Relief Sun",
+                        "href": "\/product\/76?lang=en"
+                    },
+                    {
+                        "sku": "KC0076",
+                        "label": "Aqua-Fresh",
+                        "href": "\/product\/75?lang=en"
+                    }
+                ],
+                "guide_link": {
+                    "article": "101",
+                    "label": "Compare both sunscreens in the guide",
+                    "href": "\/blog\/beauty-of-joseon-relief-sun-vs-aqua-fresh?lang=en"
+                }
+            }
+        }
+    }
+]

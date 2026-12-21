@@ -59,8 +59,12 @@ class UserResource extends Resource
                 Components\Section::make('👤 بيانات الملف الشخصي والحساب')
                     ->schema([
                         Forms\Components\TextInput::make('name')
-                            ->label('الاسم بالكامل')
+                            ->label('الاسم بالكامل (عربي / افتراضي)')
                             ->required(),
+
+                        Forms\Components\TextInput::make('name_en')
+                            ->label('Full Name (English)')
+                            ->nullable(),
 
                         Forms\Components\TextInput::make('email')
                             ->label('البريد الإلكتروني')
@@ -79,7 +83,11 @@ class UserResource extends Resource
                             ->label('تاريخ الميلاد'),
 
                         Forms\Components\TextInput::make('city')
-                            ->label('المدينة')
+                            ->label('المدينة (عربي)')
+                            ->nullable(),
+
+                        Forms\Components\TextInput::make('city_en')
+                            ->label('City (English)')
                             ->nullable(),
 
                         Forms\Components\Select::make('skin_type_id')

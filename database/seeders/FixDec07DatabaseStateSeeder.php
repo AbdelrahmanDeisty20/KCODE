@@ -211,10 +211,37 @@ class FixDec07DatabaseStateSeeder extends Seeder
 
             $snap = $snapshotBySku[$sku] ?? [];
             $subNameEn = trim((string) ($snap['Sub Category'] ?? 'Spot Treatment')) ?: 'Spot Treatment';
-            $subCategory = SubCategory::firstOrCreate(
-                ['name_en' => $subNameEn, 'category_id' => $spotCategory->id],
-                ['name_ar' => 'لصقات وعناية موضعية', 'image' => Str::slug($subNameEn) . '.webp']
-            );
+            $isHydrocolloid = strcasecmp($subNameEn, 'Hydrocolloid Patch') === 0;
+
+            $subCategory = null;
+            if ($isHydrocolloid) {
+                $subCategory = SubCategory::find(33)
+                    ?? SubCategory::whereIn('name_en', ['Hydrocolloid pimple patches', 'Hydrocolloid Patch'])->orderBy('id')->first()
+                    ?? SubCategory::whereIn('name_ar', ['لصقات هيدروكولويد للحبوب', 'فيها 18 لصقة بقطر 10 مم'])->orderBy('id')->first();
+
+                if ($subCategory) {
+                    if ($subCategory->category_id !== $spotCategory->id) {
+                        $subCategory->update(['category_id' => $spotCategory->id]);
+                    }
+                    // Merge any duplicate Hydrocolloid rows created earlier under another ID
+                    SubCategory::where('id', '!=', $subCategory->id)
+                        ->where(function ($q) {
+                            $q->whereIn('name_en', ['Hydrocolloid pimple patches', 'Hydrocolloid Patch'])
+                              ->orWhereIn('name_ar', ['لصقات هيدروكولويد للحبوب', 'فيها 18 لصقة بقطر 10 مم']);
+                        })
+                        ->each(function (SubCategory $dup) use ($subCategory) {
+                            Product::where('sub_category_id', $dup->id)->update(['sub_category_id' => $subCategory->id]);
+                            $dup->delete();
+                        });
+                }
+            }
+
+            if (!$subCategory) {
+                $subCategory = SubCategory::firstOrCreate(
+                    ['name_en' => $subNameEn, 'category_id' => $spotCategory->id],
+                    ['name_ar' => 'لصقات وعناية موضعية', 'image' => Str::slug($subNameEn) . '.webp']
+                );
+            }
 
             $product->update([
                 'category_id'     => $spotCategory->id,
@@ -306,6 +333,21 @@ class FixDec07DatabaseStateSeeder extends Seeder
                 }
             }
         });
+
+        // Remove any duplicate (product_id, concern_id) rows in pivot table (e.g. KC0029 concern_id=8)
+        $duplicates = DB::table('product_concerns')
+            ->select('product_id', 'concern_id', DB::raw('MIN(id) as keep_id'))
+            ->groupBy('product_id', 'concern_id')
+            ->havingRaw('COUNT(*) > 1')
+            ->get();
+
+        foreach ($duplicates as $dup) {
+            DB::table('product_concerns')
+                ->where('product_id', $dup->product_id)
+                ->where('concern_id', $dup->concern_id)
+                ->where('id', '!=', $dup->keep_id)
+                ->delete();
+        }
     }
 
     private function syncProductSpecsInciAndPunctuation(array $snapshotBySku, array $productsData, array $pagesData): void
@@ -335,15 +377,26 @@ class FixDec07DatabaseStateSeeder extends Seeder
         $kc0259 = Product::where('sku', 'KC0259')->first();
         $kc0259Json = $productsData['KC0259'] ?? null;
         if ($kc0259 && is_array($kc0259Json)) {
-            $tiles = $kc0259Json['usage_tiles'] ?? [];
+            $fixTypo = static fn (?string $text): ?string => $text !== null
+                ? str_replace('كبداية أقل عند الحاجة', 'كبداية أو أقل عند الحاجة', $text)
+                : null;
+
+            $tiles = array_map(function ($tile) use ($fixTypo) {
+                if (is_array($tile) && isset($tile['text'])) {
+                    $tile['text'] = $fixTypo($tile['text']);
+                }
+                return $tile;
+            }, $kc0259Json['usage_tiles'] ?? []);
+
             $existingUsage = is_array($kc0259->usage_instructions_json) ? $kc0259->usage_instructions_json : [];
 
-            $existingUsage['application_method'] = $tiles[2]['text'] ?? ($existingUsage['application_method'] ?? '');
-            $existingUsage['gradual_start'] = $tiles[3]['text'] ?? ($existingUsage['gradual_start'] ?? '');
+            $existingUsage['application_method'] = $fixTypo($tiles[2]['text'] ?? ($existingUsage['application_method'] ?? ''));
+            $existingUsage['gradual_start'] = $fixTypo($tiles[3]['text'] ?? ($existingUsage['gradual_start'] ?? ''));
             $existingUsage['tiles'] = $tiles;
 
             $kc0259->update([
-                'how_to_use_ar'           => $kc0259Json['usage'] ?? $kc0259->how_to_use_ar,
+                'how_to_use_ar'           => $fixTypo($kc0259Json['usage'] ?? $kc0259->how_to_use_ar),
+                'usage_frequency_ar'      => $fixTypo($kc0259->usage_frequency_ar),
                 'usage_instructions_json' => $existingUsage,
             ]);
         }
@@ -365,7 +418,8 @@ class FixDec07DatabaseStateSeeder extends Seeder
 
             $enriched = PresetRoutineEnglishBuilder::enrichWomenConfig($config);
             $routine->update([
-                'usage_guide_json' => $enriched['usage_guide_json'] ?? $routine->usage_guide_json,
+                'usage_guide_json'            => $enriched['usage_guide_json'] ?? $routine->usage_guide_json,
+                'complementary_products_json' => $enriched['complementary_products_json'] ?? $routine->complementary_products_json,
             ]);
 
             if ($slug === 'acne') {

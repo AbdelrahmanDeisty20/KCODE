@@ -16,11 +16,12 @@ class BlogAuthorSeeder extends Seeder
         User::updateOrCreate(
             ['email' => 'author@kcode.com'],
             [
-                'name' => 'فريق KCODE',
-                'password' => Hash::make('A11223344'),
-                'phone' => '01000000000',
-                'type' => 'blog_author',
-                'status' => 'active',
+                'name'              => 'فريق KCODE',
+                'name_en'           => 'By KCODE',
+                'password'          => Hash::make('A11223344'),
+                'phone'             => '01000000000',
+                'type'              => 'blog_author',
+                'status'            => 'active',
                 'email_verified_at' => now(),
             ]
         );

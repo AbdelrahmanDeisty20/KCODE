@@ -7,6 +7,54 @@ use App\Models\Setting;
 class SettingService
 {
     /**
+     * Canonical store assurances metadata mapped to bilingual Setting keys.
+     *
+     * @var array<int, array<string, string>>
+     */
+    private const ASSURANCE_DEFINITIONS = [
+        [
+            'id'        => 'authenticity',
+            'icon'      => 'shield',
+            'title_key' => 'authenticity_info_title_ar',
+            'text_key'  => 'authenticity_info_ar',
+            'ar_title'  => 'أصالة مضمونة',
+            'en_title'  => 'Guaranteed Authenticity',
+            'ar_text'   => 'نوفر منتجاتنا من العلامات التجارية ومن قنوات توريد موثوقة، ثم نفحص كل منتج وعبوته قبل اعتماده للبيع ولا نكتفي بالباركود وحده للتحقق من الأصالة.',
+            'en_text'   => 'We source our products directly from brands and trusted supply channels, inspecting each item and its packaging before approval—never relying on barcodes alone.',
+        ],
+        [
+            'id'        => 'delivery',
+            'icon'      => 'truck',
+            'title_key' => 'delivery_info_title_ar',
+            'text_key'  => 'delivery_info_ar',
+            'ar_title'  => 'توصيل خلال 24–48 ساعة',
+            'en_title'  => '24–48h Delivery',
+            'ar_text'   => 'نوصّل إلى جميع محافظات سلطنة عُمان خلال 24 إلى 48 ساعة من تأكيد الطلب، وشحن مجاني للطلبات بقيمة 25 ر.ع فأكثر.',
+            'en_text'   => 'We deliver across Oman 24–48 hours after order confirmation, with free shipping on orders of OMR 25 or more.',
+        ],
+        [
+            'id'        => 'payment',
+            'icon'      => 'card',
+            'title_key' => 'payment_info_title_ar',
+            'text_key'  => 'payment_info_ar',
+            'ar_title'  => 'دفع آمن ومرن',
+            'en_title'  => 'Flexible Payment',
+            'ar_text'   => 'الدفع نقدًا عند الاستلام متاح في جميع مناطق التوصيل داخل عُمان، والدفع بالبطاقة قريبًا.',
+            'en_text'   => 'Cash on delivery is available across Oman; card payment is coming soon.',
+        ],
+        [
+            'id'        => 'return_policy',
+            'icon'      => 'return',
+            'title_key' => 'return_policy_info_title_ar',
+            'text_key'  => 'return_policy_info_ar',
+            'ar_title'  => 'استبدال وإرجاع واضح',
+            'en_title'  => '7 & 15-Day Returns',
+            'ar_text'   => '7 أيام من الاستلام للاستبدال أو الإرجاع إذا غيّرت رأيك والمنتج مغلق في عبوته الأصلية، و15 يومًا للمنتج المعيب أو غير المطابق.',
+            'en_text'   => '7 days from delivery for unopened, unused items if you change your mind, and 15 days for faulty or non-matching items.',
+        ],
+    ];
+
+    /**
      * Get structured KCODE Philosophy settings section.
      */
     public function getPhilosophy(): array
@@ -76,34 +124,19 @@ class SettingService
     /**
      * Get assurances (Authenticity, Delivery, Payment, Return policies).
      */
-    public function getAssurances(): array
+    public function getAssurances(?string $locale = null): array
     {
-        $assurances = [
-            [
-                'id'    => 'authenticity',
-                'title' => Setting::get('authenticity_info_title_ar', 'أصالة مضمونة'),
-                'icon'  => 'shield',
-                'text'  => Setting::get('authenticity_info_ar', 'نوفر منتجاتنا من العلامات التجارية ومن قنوات توريد موثوقة، ثم نفحص كل منتج وعبوته قبل اعتماده للبيع ولا نكتفي بالباركود وحده للتحقق من الأصالة.')
-            ],
-            [
-                'id'    => 'delivery',
-                'title' => Setting::get('delivery_info_title_ar', 'توصيل سريع'),
-                'icon'  => 'truck',
-                'text'  => Setting::get('delivery_info_ar', 'نفس اليوم داخل مسقط للطلبات المؤكَّدة قبل الساعة الواحدة ظهرًا بتوقيت عُمان. من 24 إلى 48 ساعة لباقي عُمان.')
-            ],
-            [
-                'id'    => 'payment',
-                'title' => Setting::get('payment_info_title_ar', 'دفع مرن وآمن'),
-                'icon'  => 'card',
-                'text'  => Setting::get('payment_info_ar', 'ادفع بالبطاقة أو عند الاستلام.')
-            ],
-            [
-                'id'    => 'return_policy',
-                'title' => Setting::get('return_policy_info_title_ar', 'إرجاع خلال 7 أيام'),
-                'icon'  => 'return',
-                'text'  => Setting::get('return_policy_info_ar', 'يمكنك إرجاع المنتج خلال 7 أيام من استلامه، بشرط أن يكون غير مستخدم وغير مفتوح وفي عبوته الأصلية.')
-            ],
-        ];
+        $resolvedLocale = strtolower(substr((string) ($locale ?: app()->getLocale() ?: 'ar'), 0, 2));
+        $isAr = $resolvedLocale === 'ar';
+
+        $assurances = array_map(static function (array $def) use ($resolvedLocale, $isAr): array {
+            return [
+                'id'    => $def['id'],
+                'title' => Setting::getForLocale($def['title_key'], $resolvedLocale, $isAr ? $def['ar_title'] : $def['en_title']),
+                'icon'  => $def['icon'],
+                'text'  => Setting::getForLocale($def['text_key'], $resolvedLocale, $isAr ? $def['ar_text'] : $def['en_text']),
+            ];
+        }, self::ASSURANCE_DEFINITIONS);
 
         return [
             'status'  => true,

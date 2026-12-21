@@ -60,9 +60,26 @@ class PrivacyPolicyResource extends Resource
 
                 Components\Section::make('بنود سياسة الخصوصية (بالعربية)')
                     ->schema([
+                        Forms\Components\Toggle::make('content_ar.publish_approved')
+                            ->label('معتمد للنشر (Publish Approved)')
+                            ->default(false),
+
+                        Forms\Components\TextInput::make('content_ar.operator_notice')
+                            ->label('الشركة المشغلة (عربي)')
+                            ->maxLength(255)
+                            ->columnSpanFull(),
+
+                        Forms\Components\Textarea::make('content_ar.intro')
+                            ->label('المقدمة (عربي)')
+                            ->rows(2)
+                            ->columnSpanFull(),
+
                         Forms\Components\Repeater::make('content_ar.sections')
                             ->label('البنود والشروط')
                             ->schema([
+                                Forms\Components\TextInput::make('id')->label('المعرف (ID)'),
+                                Forms\Components\TextInput::make('section_id')->label('معرف المجموعة (section_id)'),
+                                Forms\Components\TextInput::make('group_title')->label('عنوان المجموعة (عربي)'),
                                 Forms\Components\TextInput::make('title')
                                     ->label('عنوان البند')
                                     ->required(),
@@ -78,9 +95,26 @@ class PrivacyPolicyResource extends Resource
 
                 Components\Section::make('Privacy Policy Sections (English)')
                     ->schema([
+                        Forms\Components\Toggle::make('content_en.publish_approved')
+                            ->label('Publish Approved (EN)')
+                            ->default(false),
+
+                        Forms\Components\TextInput::make('content_en.operator_notice')
+                            ->label('Operator Notice (EN)')
+                            ->maxLength(255)
+                            ->columnSpanFull(),
+
+                        Forms\Components\Textarea::make('content_en.intro')
+                            ->label('Intro (English)')
+                            ->rows(2)
+                            ->columnSpanFull(),
+
                         Forms\Components\Repeater::make('content_en.sections')
                             ->label('Privacy Policy Sections')
                             ->schema([
+                                Forms\Components\TextInput::make('id')->label('ID'),
+                                Forms\Components\TextInput::make('section_id')->label('Group ID (section_id)'),
+                                Forms\Components\TextInput::make('group_title')->label('Group Title (EN)'),
                                 Forms\Components\TextInput::make('title')
                                     ->label('Section Title')
                                     ->required(),
