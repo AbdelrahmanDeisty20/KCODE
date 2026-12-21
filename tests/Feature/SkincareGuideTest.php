@@ -133,6 +133,7 @@ class SkincareGuideTest extends TestCase
         $enRes->assertOk()
             ->assertJsonPath('status', true)
             ->assertJsonPath('data.guide.title', 'Skincare Guide')
+            ->assertJsonPath('data.guide.topics.3.label', 'Skin Concerns')
             ->assertJsonPath('data.featured.slug', 'dr-althea-345-cream-serum-mist')
             ->assertJsonPath('data.featured.featured.cta_text', 'Compare all three')
             ->assertJsonCount(5, 'data.guide.topics')

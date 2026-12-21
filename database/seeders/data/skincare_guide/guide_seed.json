@@ -32,7 +32,7 @@
                 "topic_id": 3,
                 "key": "skin_concerns",
                 "label_ar": "احتياجات البشرة",
-                "label_en": "Skin concerns",
+                "label_en": "Skin Concerns",
                 "sort_order": 3
             },
             {
@@ -554,7 +554,7 @@
             "topic_key": "skin_concerns",
             "topic_id": 3,
             "badge_ar": "احتياجات البشرة",
-            "badge_en": "Skin concerns",
+            "badge_en": "Skin Concerns",
             "home_section": "highlights",
             "sort_order": 3,
             "filter_order": 1,
@@ -785,7 +785,7 @@
             "topic_key": "skin_concerns",
             "topic_id": 3,
             "badge_ar": "احتياجات البشرة",
-            "badge_en": "Skin concerns",
+            "badge_en": "Skin Concerns",
             "home_section": "highlights",
             "sort_order": 4,
             "filter_order": 2,

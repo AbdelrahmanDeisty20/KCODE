@@ -101,7 +101,7 @@ class SyncSkincareGuideSeeder extends Seeder
             }
         });
 
-        StaticCache::forget('skincare_guide', 'sitemap');
+        StaticCache::flushAll();
         $this->command?->info('Seeded Skincare Guide settings and ' . count($payload['articles']) . ' bilingual articles cleanly.');
     }
 
