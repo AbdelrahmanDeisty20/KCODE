@@ -2,10 +2,13 @@
 
 namespace App\Models;
 
+use App\Traits\PreservesPolicyContentMetadata;
 use Illuminate\Database\Eloquent\Model;
 
 class CookiePolicy extends Model
 {
+    use PreservesPolicyContentMetadata;
+
     protected $table = 'cookie_policies';
 
     protected $fillable = [

@@ -543,6 +543,46 @@ class LiveAuditBackendFixesTest extends TestCase
         $this->assertSame('فريق KCODE', $arList[0]['author']['name'] ?? null);
     }
 
+    public function test_policy_models_preserve_metadata_and_sync_section_groups_on_partial_filament_save(): void
+    {
+        $this->seed(FaqSeeder::class);
+        $this->seed(ShippingPolicySeeder::class);
+        $this->seed(ReturnPolicySeeder::class);
+        $this->seed(PrivacyPolicySeeder::class);
+        $this->seed(TermsOfUseSeeder::class);
+        $this->seed(PageSeeder::class);
+        $this->seed(SyncOmanCorePagesAndPoliciesSeeder::class);
+
+        $privacy = \App\Models\PrivacyPolicy::where('is_active', true)->firstOrFail();
+        $origMeta = $privacy->content_en['meta'] ?? [];
+        $origDaysMax = $privacy->content_en['days_max'] ?? 45;
+        $this->assertNotEmpty($origMeta);
+
+        // Simulate partial Filament form update omitting meta, days_max, section_groups, and operator_notice
+        $sections = $privacy->content_en['sections'];
+        $sections[0]['group_title'] = 'Skin Analysis Updated';
+
+        $privacy->update([
+            'content_en' => [
+                'publish_approved' => true,
+                'intro'            => 'Updated intro from Dashboard.',
+                'sections'         => $sections,
+            ],
+        ]);
+
+        $resEn = $this->withHeaders(['Accept-Language' => 'en'])
+            ->getJson('/api/policies/privacy')
+            ->assertOk()
+            ->json('data.content');
+
+        $this->assertTrue((bool) ($resEn['publish_approved'] ?? false));
+        $this->assertSame('Updated intro from Dashboard.', $resEn['intro'] ?? null);
+        $this->assertSame($origMeta, $resEn['meta'] ?? null);
+        $this->assertSame($origDaysMax, $resEn['days_max'] ?? null);
+        $this->assertStringContainsString('KOR CODE COSMETICS TRADING L.L.C', $resEn['operator_notice'] ?? '');
+        $this->assertSame('Skin Analysis Updated', $resEn['section_groups'][0]['title'] ?? null);
+    }
+
     private function createProduct(array $overrides): Product
     {
         return Product::create(array_merge([

@@ -2,10 +2,13 @@
 
 namespace App\Models;
 
+use App\Traits\PreservesPolicyContentMetadata;
 use Illuminate\Database\Eloquent\Model;
 
 class TermsOfUse extends Model
 {
+    use PreservesPolicyContentMetadata;
+
     protected $table = 'terms_of_use';
 
     protected $fillable = [

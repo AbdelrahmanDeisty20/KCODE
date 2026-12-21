@@ -2,10 +2,13 @@
 
 namespace App\Models;
 
+use App\Traits\PreservesPolicyContentMetadata;
 use Illuminate\Database\Eloquent\Model;
 
 class ReturnPolicy extends Model
 {
+    use PreservesPolicyContentMetadata;
+
     protected $table = 'return_policies';
 
     protected $fillable = [

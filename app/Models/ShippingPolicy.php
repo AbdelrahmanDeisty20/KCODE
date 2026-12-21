@@ -2,10 +2,13 @@
 
 namespace App\Models;
 
+use App\Traits\PreservesPolicyContentMetadata;
 use Illuminate\Database\Eloquent\Model;
 
 class ShippingPolicy extends Model
 {
+    use PreservesPolicyContentMetadata;
+
     protected $table = 'shipping_policies';
 
     protected $fillable = [

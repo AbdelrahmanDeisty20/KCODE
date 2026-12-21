@@ -2,10 +2,13 @@
 
 namespace App\Models;
 
+use App\Traits\PreservesPolicyContentMetadata;
 use Illuminate\Database\Eloquent\Model;
 
 class PrivacyPolicy extends Model
 {
+    use PreservesPolicyContentMetadata;
+
     protected $table = 'privacy_policies';
 
     protected $fillable = [
