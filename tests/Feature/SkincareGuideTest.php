@@ -194,16 +194,33 @@ class SkincareGuideTest extends TestCase
             ->assertJsonPath('data.sections.1.chart.bars.0.percent', 59.3)
             ->assertJsonPath('data.sections.1.chart.bars.2.percent', 5.8);
 
-        // 3. Calculator article (ppm)
+        // 3. Calculator article (ppm) — verifies EN '55 g' and AR 'فريق KCODE' + '55 غ'
         $res103 = $this->withHeaders(['Accept-Language' => 'en'])
             ->getJson('/api/skincare-guide/skincare-ppm-to-percent');
 
         $res103->assertOk()
+            ->assertJsonPath('data.byline', 'By KCODE')
             ->assertJsonPath('data.has_calculator', true)
             ->assertJsonPath('data.calculator.default_value', '50,000')
             ->assertJsonPath('data.calculator.default_output', '5%')
             ->assertJsonPath('data.sections.0.formula.percent', '5%')
-            ->assertJsonPath('data.sections.2.products.0.sku', 'KC0060');
+            ->assertJsonPath('data.sections.2.products.0.sku', 'KC0060')
+            ->assertJsonPath('data.sections.2.products.0.size', '55 g');
+
+        $res103Ar = $this->withHeaders(['Accept-Language' => 'ar'])
+            ->getJson('/api/skincare-guide/skincare-ppm-to-percent')
+            ->assertOk();
+        $res103Ar->assertJsonPath('data.byline', 'فريق KCODE')
+            ->assertJsonPath('data.sections.2.products.0.size', '55 غ');
+
+        // Verify AR size localization across comparison article overrides (50 مل, 30 مل, 60 مل)
+        $res102Ar = $this->withHeaders(['Accept-Language' => 'ar'])
+            ->getJson('/api/skincare-guide/dr-althea-345-cream-serum-mist')
+            ->assertOk();
+        $res102Ar->assertJsonPath('data.byline', 'فريق KCODE')
+            ->assertJsonPath('data.sections.1.products.0.size', '50 مل')
+            ->assertJsonPath('data.sections.1.products.1.size', '30 مل')
+            ->assertJsonPath('data.sections.1.products.2.size', '60 مل');
 
         // 4. Examples drawer article
         $res9 = $this->withHeaders(['Accept-Language' => 'en'])
@@ -242,16 +259,18 @@ class SkincareGuideTest extends TestCase
             ->assertJsonCount(1, 'data.sections.2.products')
             ->assertJsonPath('data.sections.2.products.0.sku', 'KC0252')
             ->assertJsonPath('data.sections.2.heading', 'A Lightweight Moisturizer for Oily Skin')
+            ->assertJsonPath('data.answer_jump.label', 'See our available moisturizer pick')
             ->assertJsonPath('data.sections.2.shop_cta.category_id', 5)
             ->assertJsonPath('data.sections.2.shop_cta.skin_type_id', 1);
 
-        // Both out of stock -> editorial sections & shop CTA remain intact while purchase choices are hidden
+        // Both out of stock -> editorial sections & shop CTA remain intact while purchase choices and answer_jump are null/hidden
         Product::where('sku', 'KC0252')->update(['stock' => 0]);
 
         $this->withHeaders(['Accept-Language' => 'ar'])
             ->getJson('/api/skincare-guide/oily-skin-moisturizer')
             ->assertOk()
             ->assertJsonPath('data.picks_availability.available_count', 0)
+            ->assertJsonPath('data.answer_jump', null)
             ->assertJsonCount(0, 'data.sections.2.products')
             ->assertJsonPath('data.sections.2.shop_cta.url', '/shop?lang=ar&category_id=5&skin_type_id=1&in_stock=1');
     }
@@ -275,6 +294,26 @@ class SkincareGuideTest extends TestCase
             ->getJson('/api/skincare-guide/search?q=' . urlencode('dralthea mist'))
             ->assertOk()
             ->assertJsonPath('data.results.0.slug', 'dr-althea-345-cream-serum-mist');
+
+        $this->withHeaders(['Accept-Language' => 'ar'])
+            ->getJson('/api/skincare-guide/search?q=5')
+            ->assertOk()
+            ->assertJsonPath('data.results.0.slug', 'skincare-ppm-to-percent');
+
+        $this->withHeaders(['Accept-Language' => 'en'])
+            ->getJson('/api/skincare-guide/search?q=' . urlencode('50000 ppm'))
+            ->assertOk()
+            ->assertJsonPath('data.results.0.slug', 'skincare-ppm-to-percent');
+
+        $this->withHeaders(['Accept-Language' => 'ar'])
+            ->getJson('/api/skincare-guide/search?q=' . urlencode('دبل كلينز'))
+            ->assertOk()
+            ->assertJsonPath('data.results.0.slug', 'double-cleansing-at-night');
+
+        $this->withHeaders(['Accept-Language' => 'ar'])
+            ->getJson('/api/skincare-guide/search?q=' . urlencode('ريليف صن'))
+            ->assertOk()
+            ->assertJsonPath('data.results.0.slug', 'beauty-of-joseon-relief-sun-vs-aqua-fresh');
 
         $this->getJson('/api/skincare-guide/search?q=the')
             ->assertOk()

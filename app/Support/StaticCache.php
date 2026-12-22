@@ -53,7 +53,7 @@ class StaticCache
      * @var array<class-string, list<string>>
      */
     public const MODEL_GROUPS = [
-        \App\Models\Setting::class                  => ['settings'],
+        \App\Models\Setting::class                  => ['settings', 'products_meta'],
         \App\Models\Faq::class                      => ['faqs'],
         \App\Models\Page::class                     => ['pages'],
         \App\Models\ShippingPolicy::class           => ['policies'],
@@ -69,6 +69,7 @@ class StaticCache
         \App\Models\Category::class                 => ['categories', 'sub_categories'],
         \App\Models\SubCategory::class              => ['sub_categories', 'categories'],
         \App\Models\Brand::class                    => ['brands', 'preset_routines'],
+        \App\Models\Ingredient::class               => ['ingredients'],
         \App\Models\SkinType::class                 => ['skin_types'],
         \App\Models\Concern::class                  => ['concerns'],
         \App\Models\RoutineGoal::class              => ['routine_goals'],
@@ -85,7 +86,7 @@ class StaticCache
         \App\Models\BlogCategory::class             => ['blog_categories', 'sitemap'],
         \App\Models\BlogTag::class                  => ['blog_tags'],
         \App\Models\Blog::class                     => ['blog_categories', 'sitemap'],
-        \App\Models\Product::class                  => ['sitemap', 'preset_routines', 'skincare_guide', 'sub_categories', 'categories'],
+        \App\Models\Product::class                  => ['sitemap', 'preset_routines', 'skincare_guide', 'sub_categories', 'categories', 'products_meta'],
         \App\Models\PresetRoutine::class            => ['sitemap', 'preset_routines'],
         \App\Models\PresetRoutineProduct::class     => ['preset_routines'],
         \App\Models\Review::class                   => ['preset_routines'],

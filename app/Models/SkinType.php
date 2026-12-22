@@ -13,7 +13,14 @@ class SkinType extends Model
         'description_ar',
         'description_en',
         'image',
+        'recommended_skus_json',
+        'sensitive_recommended_skus_json',
         'status',
+    ];
+
+    protected $casts = [
+        'recommended_skus_json'           => 'array',
+        'sensitive_recommended_skus_json' => 'array',
     ];
 
     public function getNameAttribute($value)

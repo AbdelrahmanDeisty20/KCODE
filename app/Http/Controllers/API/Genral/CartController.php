@@ -83,10 +83,11 @@ class CartController extends Controller
             return $this->error($result['message'], $code);
         }
 
-        return $this->success(
-            new CartResource($result['data']),
-            $result['message']
-        );
+        $payload = $result['data'] === null
+            ? CartResource::emptyPayload()
+            : new CartResource($result['data']);
+
+        return $this->success($payload, $result['message']);
     }
 
     /**
@@ -106,10 +107,11 @@ class CartController extends Controller
             return $this->error($result['message'], $code);
         }
 
-        return $this->success(
-            new CartResource($result['data']),
-            $result['message']
-        );
+        $payload = $result['data'] === null
+            ? CartResource::emptyPayload()
+            : new CartResource($result['data']);
+
+        return $this->success($payload, $result['message']);
     }
 
     /**

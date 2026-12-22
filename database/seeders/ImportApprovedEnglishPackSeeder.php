@@ -151,6 +151,8 @@ class ImportApprovedEnglishPackSeeder extends Seeder
     {
         $productsMeta = $enPack['products'] ?? [];
         $bindings = $enPack['bindings'] ?? [];
+        $r479Path = base_path('database/seeders/data/r479_products.json');
+        $r479Products = File::exists($r479Path) ? (json_decode(File::get($r479Path), true) ?? []) : [];
         $count = 0;
 
         foreach ($productsMeta as $sku => $meta) {
@@ -160,7 +162,8 @@ class ImportApprovedEnglishPackSeeder extends Seeder
             }
 
             $binding = $bindings[$sku] ?? [];
-            $this->applyProductTranslations($product, $sku, $meta, $binding, $enPack);
+            $r479TimingAr = $r479Products[$sku]['usage_tiles'][0]['text'] ?? null;
+            $this->applyProductTranslations($product, $sku, $meta, $binding, $enPack, is_string($r479TimingAr) ? trim($r479TimingAr) : null);
             $product->save();
             $count++;
         }
@@ -168,7 +171,7 @@ class ImportApprovedEnglishPackSeeder extends Seeder
         return $count;
     }
 
-    private function applyProductTranslations(Product $product, string $sku, array $meta, array $binding, array $enPack): void
+    private function applyProductTranslations(Product $product, string $sku, array $meta, array $binding, array $enPack, ?string $r479TimingAr = null): void
     {
         $shortDesc = $this->resolvePackString($enPack, "product.{$sku}.short_description_en");
         $description = $this->resolvePackString($enPack, $binding['summary'] ?? "product.{$sku}.description_en")
@@ -237,9 +240,24 @@ class ImportApprovedEnglishPackSeeder extends Seeder
             $product->og_title_ar = "{$fullTitle} | KCODE";
             $arSize = trim((string) ($product->size ?? ''));
             $product->image_alt_ar = $arSize !== '' ? "{$fullTitle}, {$arSize}" : $fullTitle;
+
+            // Only clean name_ar / short_name_ar if they still carry the stale English/Panthenol/(4EA) strings
+            if ($sku === 'KC0029') {
+                foreach (['name_ar', 'short_name_ar'] as $arCol) {
+                    if (is_string($product->{$arCol}) && str_contains($product->{$arCol}, '(4EA)')) {
+                        $product->{$arCol} = $displayName;
+                    }
+                }
+            } elseif ($sku === 'KC0076') {
+                foreach (['name_ar', 'short_name_ar'] as $arCol) {
+                    if (is_string($product->{$arCol}) && str_contains($product->{$arCol}, 'Panthenol')) {
+                        $product->{$arCol} = $displayName;
+                    }
+                }
+            }
         }
 
-        $this->applyProductBenefitsAndUsageJson($product, $sku, $meta, $binding, $enPack, $description, $caution);
+        $this->applyProductBenefitsAndUsageJson($product, $sku, $meta, $binding, $enPack, $description, $caution, $r479TimingAr);
         $this->applyProductFaqsJson($product, $binding, $enPack);
         $this->applyProductRoutineStepsJson($product, $sku, $binding, $enPack);
     }
@@ -251,7 +269,8 @@ class ImportApprovedEnglishPackSeeder extends Seeder
         array $binding,
         array $enPack,
         ?string $description,
-        ?string $caution
+        ?string $caution,
+        ?string $r479TimingAr = null
     ): void {
         $benefits = [];
         for ($i = 1; $i <= 3; $i++) {
@@ -331,18 +350,22 @@ class ImportApprovedEnglishPackSeeder extends Seeder
             unset($usageJson['timing_icon_override']);
         }
 
-        if (in_array($sku, ['KC0029', 'KC0076'], true) && !empty($meta['size_display_en'])) {
+        if (!empty($meta['size_display_en'])) {
             $usageJson['size_display_en'] = trim((string) $meta['size_display_en']);
         }
 
-        // Guard against English leaking into usage_frequency_ar column in DB (e.g. KC0076 on Live)
-        $hasArabicFreq = is_string($product->usage_frequency_ar)
-            && preg_match('/[\x{0600}-\x{06FF}]/u', $product->usage_frequency_ar) === 1;
-        if (!$hasArabicFreq) {
-            $arTiming = $usageJson['timing'] ?? ($existingTiles[0]['text'] ?? null);
-            $product->usage_frequency_ar = (is_string($arTiming) && preg_match('/[\x{0600}-\x{06FF}]/u', $arTiming) === 1)
-                ? $arTiming
-                : 'صباحًا ومساءً';
+        // Guard against English leaking into usage_frequency_ar or usageJson['timing'] in DB (e.g. KC0076 on Live)
+        $hasArabicText = static fn (?string $val): bool => is_string($val) && preg_match('/[\x{0600}-\x{06FF}]/u', $val) === 1;
+        $arTimingFromJson = $hasArabicText($usageJson['timing'] ?? null)
+            ? $usageJson['timing']
+            : ($hasArabicText($existingTiles[0]['text'] ?? null) ? $existingTiles[0]['text'] : null);
+        $canonicalTimingAr = $arTimingFromJson ?: ($hasArabicText($r479TimingAr) ? $r479TimingAr : 'صباحًا ومساءً');
+
+        if (!$hasArabicText($product->usage_frequency_ar)) {
+            $product->usage_frequency_ar = $canonicalTimingAr;
+        }
+        if (!$hasArabicText($usageJson['timing'] ?? null)) {
+            $usageJson['timing'] = $canonicalTimingAr;
         }
 
         $extraSpecs = [];

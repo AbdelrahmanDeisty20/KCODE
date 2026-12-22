@@ -3,7 +3,9 @@
 namespace App\Services;
 
 use App\Models\Product;
+use App\Models\Setting;
 use App\Services\ActivityLogger;
+use App\Support\StaticCache;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\Cache;
 
@@ -789,6 +791,68 @@ class ProductService
 
         $queryBuilder->orderByRaw($caseSql, $bindings)
             ->orderBy('products.id', 'asc');
+    }
+
+    /**
+     * Get live OMR price ranges (DB bounds + Setting-configured buckets with active product counts).
+     */
+    public function priceRanges(): array
+    {
+        $payload = StaticCache::remember('products_meta', 'price_ranges', function () {
+            $activeBase = Product::query()
+                ->where('status', 'active')
+                ->where('stock', '>', 0);
+
+            $stats = (clone $activeBase)
+                ->selectRaw('MIN(price) as min_price, MAX(price) as max_price, COUNT(*) as total_products')
+                ->first();
+
+            $defaultBuckets = [
+                ['key' => 'under_7', 'min' => 0.0, 'max' => 7.0, 'label_ar' => 'أقل من 7 ر.ع', 'label_en' => 'Under 7 OMR'],
+                ['key' => '7_to_10', 'min' => 7.0, 'max' => 10.0, 'label_ar' => '7 – 10 ر.ع', 'label_en' => '7 – 10 OMR'],
+                ['key' => '10_to_13', 'min' => 10.0, 'max' => 13.0, 'label_ar' => '10 – 13 ر.ع', 'label_en' => '10 – 13 OMR'],
+                ['key' => 'over_13', 'min' => 13.0, 'max' => null, 'label_ar' => 'أكثر من 13 ر.ع', 'label_en' => 'Over 13 OMR'],
+            ];
+
+            $configuredRaw = Setting::get('shop_price_ranges_json');
+            $decoded = is_string($configuredRaw) ? json_decode($configuredRaw, true) : null;
+            $buckets = (is_array($decoded) && $decoded !== []) ? $decoded : $defaultBuckets;
+
+            $ranges = array_values(array_map(static function (array $bucket) use ($activeBase): array {
+                $min = isset($bucket['min']) && $bucket['min'] !== '' ? (float) $bucket['min'] : 0.0;
+                $max = array_key_exists('max', $bucket) && $bucket['max'] !== null && $bucket['max'] !== ''
+                    ? (float) $bucket['max']
+                    : null;
+
+                $countQuery = (clone $activeBase)->where('price', '>=', $min);
+                if ($max !== null) {
+                    $countQuery->where('price', '<=', $max);
+                }
+
+                return [
+                    'key'      => (string) ($bucket['key'] ?? 'range'),
+                    'label_ar' => (string) ($bucket['label_ar'] ?? ''),
+                    'label_en' => (string) ($bucket['label_en'] ?? ''),
+                    'min'      => $min,
+                    'max'      => $max,
+                    'count'    => (int) $countQuery->count(),
+                ];
+            }, $buckets));
+
+            return [
+                'currency'       => 'OMR',
+                'min_price'      => $stats?->min_price !== null ? round((float) $stats->min_price, 3) : 0.0,
+                'max_price'      => $stats?->max_price !== null ? round((float) $stats->max_price, 3) : 0.0,
+                'total_products' => (int) ($stats?->total_products ?? 0),
+                'ranges'         => $ranges,
+            ];
+        });
+
+        return [
+            'status'  => true,
+            'message' => __('messages.price_ranges_retrieved_successfully'),
+            'data'    => $payload,
+        ];
     }
 
     /**

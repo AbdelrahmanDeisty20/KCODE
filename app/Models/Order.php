@@ -74,4 +74,16 @@ class Order extends Model
 
         $this->total = max(0.000, round($this->subtotal - (float) $this->discount_amount + (float) $this->shipping_fee, 3));
     }
+
+    /**
+     * Localized estimated delivery window for order confirmation and invoice responses.
+     */
+    public static function estimatedDeliveryLabel(?string $locale = null): string
+    {
+        $isAr = str_starts_with(strtolower($locale ?: app()->getLocale()), 'ar');
+
+        return $isAr
+            ? '24–48 ساعة بعد تأكيد الطلب'
+            : '24–48 hours after order confirmation';
+    }
 }

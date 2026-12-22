@@ -8,12 +8,14 @@ use App\Models\Concern;
 use App\Models\Country;
 use App\Models\City;
 use App\Models\CouponPolicy;
+use App\Models\Ingredient;
 use App\Models\PointsProgramPolicy;
 use App\Models\PresetRoutine;
 use App\Models\Product;
 use App\Models\ProductConcern;
 use App\Models\Review;
 use App\Models\Setting;
+use App\Models\SkinType;
 use App\Models\State;
 use App\Models\SubCategory;
 use App\Models\User;
@@ -21,12 +23,14 @@ use App\Support\StaticCache;
 use Database\Seeders\CustomerTestimonialsSeeder;
 use Database\Seeders\FaqSeeder;
 use Database\Seeders\FixDec07DatabaseStateSeeder;
+use Database\Seeders\IngredientSeeder;
 use Database\Seeders\PageSeeder;
 use Database\Seeders\PrivacyPolicySeeder;
 use Database\Seeders\ReturnPolicySeeder;
 use Database\Seeders\ReviewSeeder;
 use Database\Seeders\SettingSeeder;
 use Database\Seeders\ShippingPolicySeeder;
+use Database\Seeders\SkinTypeRecommendationSeeder;
 use Database\Seeders\Support\PresetRoutineEnglishBuilder;
 use Database\Seeders\SyncOmanCorePagesAndPoliciesSeeder;
 use Database\Seeders\TermsOfUseSeeder;
@@ -781,12 +785,24 @@ class LiveAuditBackendFixesTest extends TestCase
         $kc0076 = $this->createProduct([
             'sku' => 'KC0076',
             'name_en' => 'Relief Sun Aqua-Fresh: Rice + Panthenol SPF50+ PA++++',
-            'name_ar' => 'ريليف صن',
+            'name_ar' => 'Relief Sun Aqua-Fresh: Rice + Panthenol SPF50+ PA++++',
+            'short_name_ar' => 'Relief Sun Aqua-Fresh: Rice + Panthenol SPF50+ PA++++',
             'size' => '50ml',
             'price' => 9.9,
             'usage_frequency_ar' => 'Apply every morning after moisturizer.',
-            'usage_instructions_json' => ['timing' => 'ضعه كل صباح بعد المرطب.'],
+            'usage_instructions_json' => ['timing' => 'Apply every morning after moisturizer.'],
             'category_id' => $tonerCat->id,
+            'sub_category_id' => $neckSub->id,
+            'brand_id' => $brand->id,
+        ]);
+
+        $kc0189 = $this->createProduct([
+            'sku' => 'KC0189',
+            'name_en' => 'Radiant Vita Niacinamide Real Deep Mask',
+            'name_ar' => 'ماسك بيودانس الوردي',
+            'size' => '34g (4EA)',
+            'price' => 8.8,
+            'category_id' => $maskCat->id,
             'sub_category_id' => $neckSub->id,
             'brand_id' => $brand->id,
         ]);
@@ -803,12 +819,256 @@ class LiveAuditBackendFixesTest extends TestCase
         $this->assertSame('Toner pads', SubCategory::findOrFail(8)->name_en);
         $this->assertSame('Hydrocolloid pimple patches', SubCategory::findOrFail(33)->name_en);
 
-        // KC0076 usage_frequency_ar and AR SEO updated cleanly while keeping size=50ml in AR
+        // KC0076 usage_frequency_ar & corrupted English timing repaired from r479_products.json, Panthenol cleaned
         $kc0076Fresh = $kc0076->fresh();
-        $this->assertSame('ضعه كل صباح بعد المرطب.', $kc0076Fresh->usage_frequency_ar);
+        $this->assertStringContainsString('ضعه كل صباح بعد المرطب', (string) $kc0076Fresh->usage_frequency_ar);
         $this->assertSame('50ml', $kc0076Fresh->size);
+        $this->assertSame('Relief Sun Aqua-Fresh: Rice + B5 SPF50+ PA++++', $kc0076Fresh->name_ar);
+        $this->assertSame('Relief Sun Aqua-Fresh: Rice + B5 SPF50+ PA++++', $kc0076Fresh->short_name_ar);
         $this->assertStringContainsString('Rice + B5', $kc0076Fresh->seo_meta_title_ar);
         $this->assertStringNotContainsString('Panthenol', $kc0076Fresh->seo_meta_title_ar);
+
+        // ALL products (including BIODANCE KC0189) get size_display_en in EN while preserving AR size
+        $kc0189En = $this->withHeaders(['Accept-Language' => 'en'])->getJson("/api/products/{$kc0189->id}")->assertOk()->json('data');
+        $kc0189Ar = $this->withHeaders(['Accept-Language' => 'ar'])->getJson("/api/products/{$kc0189->id}")->assertOk()->json('data');
+        $this->assertSame('34 g (4 masks)', $kc0189En['size'] ?? null);
+        $this->assertSame('34g (4EA)', $kc0189Ar['size'] ?? null);
+    }
+
+    public function test_empty_cart_returns_http_200_clean_payload_instead_of_404(): void
+    {
+        $guestNoSession = $this->getJson('/api/cart')->assertOk()->json();
+        $this->assertTrue($guestNoSession['status']);
+        $this->assertSame([], $guestNoSession['data']['items'] ?? null);
+        $this->assertSame(0, $guestNoSession['data']['summary']['items_count'] ?? null);
+        $this->assertSame(25, (int) ($guestNoSession['data']['summary']['free_shipping_threshold'] ?? 0));
+
+        $guestMissingCart = $this->getJson('/api/cart?session_id=non-existent-session')->assertOk()->json();
+        $this->assertTrue($guestMissingCart['status']);
+        $this->assertSame([], $guestMissingCart['data']['items'] ?? null);
+    }
+
+    public function test_terms_soldout_includes_three_solutions_and_order_includes_estimated_delivery(): void
+    {
+        $this->seed(FaqSeeder::class);
+        $this->seed(ShippingPolicySeeder::class);
+        $this->seed(ReturnPolicySeeder::class);
+        $this->seed(PrivacyPolicySeeder::class);
+        $this->seed(TermsOfUseSeeder::class);
+        $this->seed(PageSeeder::class);
+        $this->seed(SyncOmanCorePagesAndPoliciesSeeder::class);
+
+        $termsAr = $this->withHeaders(['Accept-Language' => 'ar'])->getJson('/api/policies/terms')->assertOk()->json('data.content.sections');
+        $termsEn = $this->withHeaders(['Accept-Language' => 'en'])->getJson('/api/policies/terms')->assertOk()->json('data.content.sections');
+
+        $soldoutAr = collect($termsAr)->firstWhere('id', 'soldout');
+        $soldoutEn = collect($termsEn)->firstWhere('id', 'soldout');
+
+        $this->assertStringContainsString('استلام المنتجات المتوفّرة واسترداد ما دفعته', $soldoutAr['paragraph'] ?? '');
+        $this->assertStringContainsString('اختيار بديل', $soldoutAr['paragraph'] ?? '');
+        $this->assertStringContainsString('إلغاء الطلب كاملًا', $soldoutAr['paragraph'] ?? '');
+
+        $this->assertStringContainsString('Receive the available items and get back what you paid', $soldoutEn['paragraph'] ?? '');
+        $this->assertStringContainsString('Choose a replacement once we’ve explained', $soldoutEn['paragraph'] ?? '');
+        $this->assertStringContainsString('Cancel the entire order for a full refund.', $soldoutEn['paragraph'] ?? '');
+
+        $this->assertSame('24–48 ساعة بعد تأكيد الطلب', \App\Models\Order::estimatedDeliveryLabel('ar'));
+        $this->assertSame('24–48 hours after order confirmation', \App\Models\Order::estimatedDeliveryLabel('en'));
+    }
+
+    public function test_ingredients_endpoint_follows_brand_architecture_returns_list_and_invalidates_cache(): void
+    {
+        $this->withHeaders(['Accept-Language' => 'en'])
+            ->getJson('/api/ingredients')
+            ->assertOk()
+            ->assertJsonPath('status', true)
+            ->assertJsonPath('data', []);
+
+        $this->seed(IngredientSeeder::class);
+
+        $enList = $this->withHeaders(['Accept-Language' => 'en'])
+            ->getJson('/api/ingredients')
+            ->assertOk()
+            ->json('data');
+
+        $this->assertCount(14, $enList);
+        $this->assertSame('Centella Asiatica (Cica)', $enList[0]['name']);
+        $this->assertSame('centella-asiatica', $enList[0]['slug']);
+
+        $arList = $this->withHeaders(['Accept-Language' => 'ar'])
+            ->getJson('/api/ingredients')
+            ->assertOk()
+            ->json('data');
+
+        $this->assertSame('سنتيلا أسياتيكا (سيكا)', $arList[0]['name']);
+
+        $id = $enList[0]['id'];
+        $this->withHeaders(['Accept-Language' => 'en'])
+            ->getJson("/api/ingredients/{$id}")
+            ->assertOk()
+            ->assertJsonPath('data.slug', 'centella-asiatica');
+
+        $this->withHeaders(['Accept-Language' => 'en'])
+            ->getJson('/api/ingredients/niacinamide')
+            ->assertOk()
+            ->assertJsonPath('data.name', 'Niacinamide');
+
+        $this->getJson('/api/ingredients/non-existent-slug')->assertStatus(404);
+
+        // Creating/updating an Ingredient invalidates ingredients cache automatically
+        Ingredient::where('slug', 'niacinamide')->firstOrFail()->update(['name_en' => 'Niacinamide Updated']);
+        $updated = $this->withHeaders(['Accept-Language' => 'en'])
+            ->getJson('/api/ingredients/niacinamide')
+            ->assertOk()
+            ->json('data');
+
+        $this->assertSame('Niacinamide Updated', $updated['name']);
+    }
+
+    public function test_skin_type_recommendations_endpoint_returns_live_products_and_sensitivity_presets(): void
+    {
+        $oily = SkinType::create(['name_ar' => 'البشرة الدهنية', 'name_en' => 'Oily']);
+        SkinType::create(['name_ar' => 'البشرة المختلطة', 'name_en' => 'Combination']);
+        SkinType::create(['name_ar' => 'البشرة العادية', 'name_en' => 'Normal']);
+        SkinType::create(['name_ar' => 'البشرة الجافة', 'name_en' => 'Dry']);
+
+        $brand = Brand::create(['name_en' => 'Torriden', 'name_ar' => 'توريدن']);
+        $cat = Category::create(['name_en' => 'Serums & ampoules', 'name_ar' => 'السيروم والأمبولات']);
+        $sub = SubCategory::create(['name_en' => 'Serum', 'name_ar' => 'سيروم', 'category_id' => $cat->id]);
+
+        $this->createProduct(['sku' => 'KC0164', 'name_en' => 'Oil Cleanser', 'name_ar' => 'غسول زيتي', 'price' => 8.0, 'category_id' => $cat->id, 'sub_category_id' => $sub->id, 'brand_id' => $brand->id]);
+        $this->createProduct(['sku' => 'KC0088', 'name_en' => 'Oily Gel Cream', 'name_ar' => 'جل كريم', 'price' => 9.5, 'category_id' => $cat->id, 'sub_category_id' => $sub->id, 'brand_id' => $brand->id]);
+        $this->createProduct(['sku' => 'KC0012', 'name_en' => 'BHA Toner', 'name_ar' => 'تونر', 'price' => 8.5, 'category_id' => $cat->id, 'sub_category_id' => $sub->id, 'brand_id' => $brand->id]);
+        $this->createProduct(['sku' => 'KC0123', 'name_en' => 'Soothing Serum', 'name_ar' => 'سيروم مهدئ', 'price' => 9.9, 'category_id' => $cat->id, 'sub_category_id' => $sub->id, 'brand_id' => $brand->id]);
+        // Out of stock SKU should automatically be filtered out from live recommendations
+        $this->createProduct(['sku' => 'KC0047', 'name_en' => 'Out of stock cream', 'name_ar' => 'نفد', 'price' => 9.9, 'stock' => 0, 'category_id' => $cat->id, 'sub_category_id' => $sub->id, 'brand_id' => $brand->id]);
+
+        $this->seed(SettingSeeder::class);
+        $this->seed(SkinTypeRecommendationSeeder::class);
+
+        $enOily = $this->withHeaders(['Accept-Language' => 'en'])
+            ->getJson('/api/skin-types/recommendations?skin_type=oily&sensitive=0')
+            ->assertOk()
+            ->json('data');
+
+        $this->assertSame('oily', $enOily['skin_type']);
+        $this->assertSame($oily->id, $enOily['skin_type_id']);
+        $this->assertFalse($enOily['sensitive']);
+        $this->assertStringContainsStringIgnoringCase('oily skin', $enOily['confirm_message']);
+        $skusReturned = array_column($enOily['products'] ?? [], 'sku');
+        $this->assertContains('KC0164', $skusReturned);
+        $this->assertContains('KC0088', $skusReturned);
+        $this->assertContains('KC0012', $skusReturned);
+        $this->assertNotContains('KC0047', $skusReturned);
+        $this->assertArrayHasKey('oily_sensitive', $enOily['presets'] ?? []);
+
+        $arSens = $this->withHeaders(['Accept-Language' => 'ar'])
+            ->getJson('/api/skin-types/recommendations?skin_type=oily&sensitive=1')
+            ->assertOk()
+            ->json('data');
+
+        $this->assertTrue($arSens['sensitive']);
+        $this->assertStringContainsString('الحساسة', $arSens['confirm_message']);
+        $sensSkus = array_column($arSens['products'] ?? [], 'sku');
+        $this->assertContains('KC0123', $sensSkus);
+    }
+
+    public function test_price_ranges_and_contact_info_and_payment_consistency_across_faq_and_terms(): void
+    {
+        $brand = Brand::create(['name_en' => 'Anua', 'name_ar' => 'أنوا']);
+        $cat = Category::create(['name_en' => 'Cleansers', 'name_ar' => 'غسول']);
+        $sub = SubCategory::create(['name_en' => 'Foam', 'name_ar' => 'رغوة', 'category_id' => $cat->id]);
+
+        $this->createProduct(['sku' => 'PR001', 'name_en' => 'P1', 'name_ar' => '1', 'price' => 5.5, 'category_id' => $cat->id, 'sub_category_id' => $sub->id, 'brand_id' => $brand->id]);
+        $this->createProduct(['sku' => 'PR002', 'name_en' => 'P2', 'name_ar' => '2', 'price' => 8.5, 'category_id' => $cat->id, 'sub_category_id' => $sub->id, 'brand_id' => $brand->id]);
+        $this->createProduct(['sku' => 'PR003', 'name_en' => 'P3', 'name_ar' => '3', 'price' => 11.0, 'category_id' => $cat->id, 'sub_category_id' => $sub->id, 'brand_id' => $brand->id]);
+        $this->createProduct(['sku' => 'PR004', 'name_en' => 'P4', 'name_ar' => '4', 'price' => 14.5, 'category_id' => $cat->id, 'sub_category_id' => $sub->id, 'brand_id' => $brand->id]);
+        // Zero stock product must not affect bounds or counts
+        $this->createProduct(['sku' => 'PR005', 'name_en' => 'P5', 'name_ar' => '5', 'price' => 99.0, 'stock' => 0, 'category_id' => $cat->id, 'sub_category_id' => $sub->id, 'brand_id' => $brand->id]);
+
+        $this->seed(SettingSeeder::class);
+        $this->seed(FaqSeeder::class);
+        $this->seed(ShippingPolicySeeder::class);
+        $this->seed(ReturnPolicySeeder::class);
+        $this->seed(PrivacyPolicySeeder::class);
+        $this->seed(TermsOfUseSeeder::class);
+        $this->seed(PageSeeder::class);
+        $this->seed(SyncOmanCorePagesAndPoliciesSeeder::class);
+
+        $rangesEn = $this->withHeaders(['Accept-Language' => 'en'])
+            ->getJson('/api/products/price-ranges')
+            ->assertOk()
+            ->json('data');
+
+        $this->assertSame('OMR', $rangesEn['currency']);
+        $this->assertEquals(5.5, $rangesEn['min_price']);
+        $this->assertEquals(14.5, $rangesEn['max_price']);
+        $this->assertSame(4, $rangesEn['total_products']);
+        $this->assertCount(4, $rangesEn['ranges']);
+        $this->assertSame('Under 7 OMR', $rangesEn['ranges'][0]['label']);
+        $this->assertSame(1, $rangesEn['ranges'][0]['count']);
+
+        $rangesAr = $this->withHeaders(['Accept-Language' => 'ar'])
+            ->getJson('/api/products/price-ranges')
+            ->assertOk()
+            ->json('data');
+
+        $this->assertSame('أقل من 7 ر.ع', $rangesAr['ranges'][0]['label']);
+
+        $contactEn = $this->withHeaders(['Accept-Language' => 'en'])
+            ->getJson('/api/contact/info')
+            ->assertOk()
+            ->json('data');
+
+        $this->assertSame('hello@kcodeskin.com', $contactEn['email']);
+        $this->assertStringContainsString('Muscat Time', $contactEn['working_hours']);
+
+        $contactAr = $this->withHeaders(['Accept-Language' => 'ar'])
+            ->getJson('/api/contact/info')
+            ->assertOk()
+            ->json('data');
+
+        $this->assertStringContainsString('بتوقيت مسقط', $contactAr['working_hours']);
+
+        // FAQ #methods and Terms #payment consistently communicate COD active + Card coming soon
+        $faqsEn = $this->withHeaders(['Accept-Language' => 'en'])->getJson('/api/faqs')->assertOk()->json('data');
+        $methodsEn = collect($faqsEn)->firstWhere('id', 'methods') ?? collect($faqsEn)->first(fn ($f) => str_contains((string) ($f['question'] ?? ''), 'How can I pay for my order in Oman?'));
+        $this->assertStringContainsString('coming soon', strtolower((string) ($methodsEn['answer'] ?? '')));
+
+        $faqsAr = $this->withHeaders(['Accept-Language' => 'ar'])->getJson('/api/faqs')->assertOk()->json('data');
+        $methodsAr = collect($faqsAr)->first(fn ($f) => str_contains((string) ($f['question'] ?? ''), 'طرق الدفع'));
+        $this->assertStringContainsString('قريبًا', (string) ($methodsAr['answer'] ?? ''));
+
+        $termsEn = $this->withHeaders(['Accept-Language' => 'en'])->getJson('/api/policies/terms')->assertOk()->json('data.content.sections');
+        $paymentEn = collect($termsEn)->firstWhere('id', 'payment');
+        $this->assertStringContainsString('coming soon', strtolower((string) ($paymentEn['paragraph'] ?? '')));
+
+        $termsAr = $this->withHeaders(['Accept-Language' => 'ar'])->getJson('/api/policies/terms')->assertOk()->json('data.content.sections');
+        $paymentAr = collect($termsAr)->firstWhere('id', 'payment');
+        $this->assertStringContainsString('قريبًا', (string) ($paymentAr['paragraph'] ?? ''));
+    }
+
+    public function test_filament_admin_ingredients_and_skin_types_pages_render_cleanly(): void
+    {
+        $this->seed(IngredientSeeder::class);
+        $skinType = SkinType::create(['name_ar' => 'البشرة الدهنية', 'name_en' => 'Oily']);
+        $ingredient = Ingredient::firstOrFail();
+
+        $admin = User::create([
+            'name'     => 'Admin Tester',
+            'email'    => 'admin-arch@kcode.test',
+            'password' => bcrypt('secret123'),
+            'type'     => 'admin',
+            'status'   => 'active',
+        ]);
+
+        $this->actingAs($admin)->get('/admin/ingredients')->assertOk()->assertSee($ingredient->name_en);
+        $this->actingAs($admin)->get('/admin/ingredients/create')->assertOk();
+        $this->actingAs($admin)->get("/admin/ingredients/{$ingredient->id}/edit")->assertOk();
+
+        $this->actingAs($admin)->get('/admin/skin-types')->assertOk()->assertSee($skinType->name_en);
+        $this->actingAs($admin)->get('/admin/skin-types/create')->assertOk();
+        $this->actingAs($admin)->get("/admin/skin-types/{$skinType->id}/edit")->assertOk();
     }
 
     private function createProduct(array $overrides): Product

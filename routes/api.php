@@ -18,6 +18,7 @@ use App\Http\Controllers\API\Genral\CookieConsentController;
 use App\Http\Controllers\API\Genral\CouponController;
 use App\Http\Controllers\API\Genral\FaqController;
 use App\Http\Controllers\API\Genral\FavouriteController;
+use App\Http\Controllers\API\Genral\IngredientController;
 use App\Http\Controllers\API\Genral\LocationController;
 use App\Http\Controllers\API\Genral\LoyaltyController;
 use App\Http\Controllers\API\Genral\NewsletterController;
@@ -73,6 +74,12 @@ Route::middleware([SetLang::class, 'throttle:api-general'])->group(function () {
         Route::get('/brands/{id}', 'show');
     });
 
+    // Ingredients Routes
+    Route::controller(IngredientController::class)->group(function () {
+        Route::get('/ingredients', 'index');
+        Route::get('/ingredients/{id}', 'show');
+    });
+
     // Categories Routes
     Route::controller(CategoryController::class)->group(function () {
         Route::get('/categories', 'index');
@@ -81,6 +88,7 @@ Route::middleware([SetLang::class, 'throttle:api-general'])->group(function () {
     // Skins Routes
     Route::controller(SkinController::class)->group(function () {
         Route::get('/skin-types', 'SkinTypes');
+        Route::get('/skin-types/recommendations', 'recommendations');
         Route::get('/skin-type/{id}', 'show');
     });
     // Sub Categories Routes
@@ -90,6 +98,7 @@ Route::middleware([SetLang::class, 'throttle:api-general'])->group(function () {
     Route::controller(ProductController::class)->group(function () {
         Route::get('/products', 'index');
         Route::get('/products/filter', 'filter');
+        Route::get('/products/price-ranges', 'priceRanges');
         Route::get('/products/best-sellers', 'bestSellers');
         Route::get('/products/by-skin-type/{skin_type_id}', 'bySkinType');
         Route::get('/products/by-goal/{goal_id}', 'byGoal');
@@ -138,6 +147,7 @@ Route::middleware([SetLang::class, 'throttle:api-general'])->group(function () {
         Route::post('/routine/delete', 'deleteRoutine')->middleware('auth:sanctum');
     });
     Route::controller(ContactController::class)->group(function () {
+        Route::get('/contact/info', 'info');
         Route::post('/contact', 'store')->middleware('throttle:api-sensitive');
         Route::get('/contacts', 'index');
     });

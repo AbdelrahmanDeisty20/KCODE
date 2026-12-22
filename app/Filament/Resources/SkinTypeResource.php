@@ -78,6 +78,16 @@ class SkinTypeResource extends Resource
                             ->directory('skin_types')
                             ->nullable(),
 
+                        Forms\Components\TagsInput::make('recommended_skus_json')
+                            ->label('أكواد المنتجات المرشّحة للرئيسية (SKUs)')
+                            ->placeholder('مثال: KC0164')
+                            ->columnSpanFull(),
+
+                        Forms\Components\TagsInput::make('sensitive_recommended_skus_json')
+                            ->label('أكواد المنتجات المرشّحة للبشرة الحساسة (SKUs)')
+                            ->placeholder('مثال: KC0088')
+                            ->columnSpanFull(),
+
                         Forms\Components\Select::make('status')
                             ->label('الحالة')
                             ->options([

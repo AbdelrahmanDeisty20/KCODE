@@ -31,13 +31,57 @@ class CartResource extends JsonResource
         }
 
         // Read Free Shipping Threshold dynamically from Settings table (Filament Admin managed)
-        $minSetting = Setting::where('key_en', 'free_shipping_min_amount')->first();
-        $freeShippingThreshold = $minSetting ? (float) ($minSetting->value_en ?? 25.00) : 25.00;
+        $freeShippingThreshold = (float) Setting::get('free_shipping_min_amount', 25.00);
+        if ($freeShippingThreshold <= 0) {
+            $freeShippingThreshold = 25.00;
+        }
 
+        return self::buildPayload(
+            $this->id,
+            new UserResource($this->whenLoaded('user')),
+            CartItemResource::collection($items),
+            $subtotal,
+            $itemsCount,
+            (string) ($this->coupon_code ?? '') ?: null,
+            (float) ($this->coupon_discount ?? 0.0),
+            $freeShippingThreshold,
+            $hasBlockedItems
+        );
+    }
+
+    /**
+     * Build a canonical empty cart payload so unauthenticated or empty-cart requests return HTTP 200 cleanly.
+     *
+     * @return array<string, mixed>
+     */
+    public static function emptyPayload(): array
+    {
+        $freeShippingThreshold = (float) Setting::get('free_shipping_min_amount', 25.00);
+        if ($freeShippingThreshold <= 0) {
+            $freeShippingThreshold = 25.00;
+        }
+
+        return self::buildPayload(null, null, [], 0.0, 0, null, 0.0, $freeShippingThreshold, false);
+    }
+
+    /**
+     * Format cart payload uniformly for both empty and populated carts.
+     *
+     * @return array<string, mixed>
+     */
+    private static function buildPayload(
+        mixed $id,
+        mixed $user,
+        mixed $items,
+        float $subtotal,
+        int $itemsCount,
+        ?string $couponCode,
+        float $couponDiscount,
+        float $freeShippingThreshold,
+        bool $hasBlockedItems
+    ): array {
         $isFreeShipping = $subtotal >= $freeShippingThreshold;
         $remainingForFreeShipping = max(0, round($freeShippingThreshold - $subtotal, 3));
-
-        $couponDiscount = (float) ($this->coupon_discount ?? 0.0);
         $grandTotal = max(0, round($subtotal - $couponDiscount, 3));
 
         $shippingMessageAr = $isFreeShipping
@@ -45,13 +89,13 @@ class CartResource extends JsonResource
             : 'أنت على بُعد ' . number_format($remainingForFreeShipping, 3) . ' ر.ع من الشحن المجاني';
 
         return [
-            'id'                          => $this->id,
-            'user'                        => new UserResource($this->whenLoaded('user')),
-            'items'                       => CartItemResource::collection($items),
-            'summary'                     => [
+            'id'      => $id,
+            'user'    => $user,
+            'items'   => $items,
+            'summary' => [
                 'items_count'                 => $itemsCount,
                 'subtotal'                    => round($subtotal, 3),
-                'coupon_code'                 => $this->coupon_code ?? null,
+                'coupon_code'                 => $couponCode,
                 'coupon_discount'             => round($couponDiscount, 3),
                 'free_shipping_threshold'     => $freeShippingThreshold,
                 'is_free_shipping'            => $isFreeShipping,

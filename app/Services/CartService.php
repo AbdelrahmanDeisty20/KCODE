@@ -340,9 +340,9 @@ class CartService
             $query->where('session_id', $sessionId);
         } else {
             return [
-                'status'  => false,
+                'status'  => true,
                 'message' => __('messages.cart_is_empty'),
-                'code'    => 404,
+                'data'    => null,
             ];
         }
 
@@ -355,9 +355,9 @@ class CartService
             }
 
             return [
-                'status'  => false,
+                'status'  => true,
                 'message' => __('messages.cart_is_empty'),
-                'code'    => 404,
+                'data'    => null,
             ];
         }
 

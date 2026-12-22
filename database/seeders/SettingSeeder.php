@@ -408,6 +408,34 @@ class SettingSeeder extends Seeder
                 'value_ar' => 'للحبة السطحية المناسبة ذات الإفرازات؛ ليس للآثار أو الرؤوس السوداء',
                 'value_en' => 'For suitable surface whitehead blemishes; not for post-acne marks or blackheads',
             ],
+            [
+                'key_ar' => 'ساعات عمل خدمة العملاء',
+                'key_en' => 'contact_working_hours',
+                'value_ar' => 'الأحد – الخميس، 9:00 صباحًا – 6:00 مساءً (بتوقيت مسقط)',
+                'value_en' => 'Sunday – Thursday, 9:00 AM – 6:00 PM (Muscat Time)',
+            ],
+            [
+                'key_ar' => 'مدة الرد المتوقعة للتواصل',
+                'key_en' => 'contact_response_time',
+                'value_ar' => 'نرد عادةً خلال يوم عمل واحد عبر البريد الإلكتروني.',
+                'value_en' => 'We usually reply within one business day by email.',
+            ],
+            [
+                'key_ar' => 'نطاقات أسعار المتجر (JSON)',
+                'key_en' => 'shop_price_ranges_json',
+                'value_ar' => json_encode([
+                    ['key' => 'under_7', 'min' => 0, 'max' => 7, 'label_ar' => 'أقل من 7 ر.ع', 'label_en' => 'Under 7 OMR'],
+                    ['key' => '7_to_10', 'min' => 7, 'max' => 10, 'label_ar' => '7 – 10 ر.ع', 'label_en' => '7 – 10 OMR'],
+                    ['key' => '10_to_13', 'min' => 10, 'max' => 13, 'label_ar' => '10 – 13 ر.ع', 'label_en' => '10 – 13 OMR'],
+                    ['key' => 'over_13', 'min' => 13, 'max' => null, 'label_ar' => 'أكثر من 13 ر.ع', 'label_en' => 'Over 13 OMR'],
+                ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES),
+                'value_en' => json_encode([
+                    ['key' => 'under_7', 'min' => 0, 'max' => 7, 'label_ar' => 'أقل من 7 ر.ع', 'label_en' => 'Under 7 OMR'],
+                    ['key' => '7_to_10', 'min' => 7, 'max' => 10, 'label_ar' => '7 – 10 ر.ع', 'label_en' => '7 – 10 OMR'],
+                    ['key' => '10_to_13', 'min' => 10, 'max' => 13, 'label_ar' => '10 – 13 ر.ع', 'label_en' => '10 – 13 OMR'],
+                    ['key' => 'over_13', 'min' => 13, 'max' => null, 'label_ar' => 'أكثر من 13 ر.ع', 'label_en' => 'Over 13 OMR'],
+                ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES),
+            ],
         ];
     }
 }

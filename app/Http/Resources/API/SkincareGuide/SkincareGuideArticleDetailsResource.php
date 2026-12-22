@@ -120,10 +120,7 @@ class SkincareGuideArticleDetailsResource extends JsonResource
             'card_title'           => $this->localized('card_title', $lang) ?: $this->localized('title', $lang),
             'summary'              => $this->localized('summary', $lang),
             'answer'               => $this->localized('answer', $lang),
-            'answer_jump'          => $this->answer_jump_target ? [
-                'target' => $this->answer_jump_target,
-                'label'  => $this->localized('answer_jump_label', $lang),
-            ] : null,
+            'answer_jump'          => $this->resolveAnswerJump($lang, $allPicks->count(), $visiblePicks->count()),
             'cover_image'          => $this->cover_image_url,
             'cover_variant'        => $this->cover_variant,
             'image_alt'            => $this->localized('image_alt', $lang),
@@ -166,6 +163,60 @@ class SkincareGuideArticleDetailsResource extends JsonResource
     }
 
     /**
+     * Resolve count-aware answer_jump CTA (switches to singular at 1 left, null at 0 picks available).
+     *
+     * @return array{target: string, label: string}|null
+     */
+    private function resolveAnswerJump(string $lang, int $totalPicksCount, int $availablePicksCount): ?array
+    {
+        if (!$this->answer_jump_target) {
+            return null;
+        }
+
+        if ($this->answer_jump_target === 'picks' && $totalPicksCount > 0) {
+            if ($availablePicksCount === 0) {
+                return null;
+            }
+            if ($totalPicksCount > 1 && $availablePicksCount === 1) {
+                return [
+                    'target' => $this->answer_jump_target,
+                    'label'  => $lang === 'ar'
+                        ? 'شاهد المرطّب المتوفّر في اختيارات KCODE'
+                        : 'See our available moisturizer pick',
+                ];
+            }
+        }
+
+        return [
+            'target' => $this->answer_jump_target,
+            'label'  => $this->localized('answer_jump_label', $lang),
+        ];
+    }
+
+    /**
+     * Format product size in the active language (e.g. Arabic مل / غ, English mL / g).
+     */
+    private function localizeGuideSize(?string $rawSize, string $lang): ?string
+    {
+        if ($rawSize === null || trim($rawSize) === '') {
+            return null;
+        }
+
+        $size = trim($rawSize);
+        if ($lang === 'ar') {
+            $size = preg_replace('/(\d)\s*mL\b/i', '$1 مل', $size) ?? $size;
+            $size = preg_replace('/(\d)\s*g\b/i', '$1 غ', $size) ?? $size;
+
+            return $size;
+        }
+
+        $size = preg_replace('/(\d)\s*ml\b/i', '$1 mL', $size) ?? $size;
+        $size = preg_replace('/(\d)g\b/i', '$1 g', $size) ?? $size;
+
+        return $size;
+    }
+
+    /**
      * Format one article-linked product with live stock and store metadata.
      *
      * @return array<string, mixed>
@@ -190,7 +241,7 @@ class SkincareGuideArticleDetailsResource extends JsonResource
             'can_purchase'           => $inStock,
             'badge'                  => $pivot->localized('badge', $lang),
             'title'                  => $pivot->localized('title_override', $lang) ?: ($product?->fixedFullName() ?? null),
-            'size'                   => $pivot->size_override ?: ($product?->localizedSize() ?? null),
+            'size'                   => $this->localizeGuideSize($pivot->size_override ?: ($product?->localizedSize() ?? null), $lang),
             'pick_for'               => $pivot->localized('pick_for', $lang),
             'reason'                 => $pivot->localized('reason', $lang),
             'caution'                => $pivot->localized('caution', $lang),

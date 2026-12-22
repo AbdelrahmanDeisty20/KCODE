@@ -3,10 +3,12 @@
 namespace App\Http\Controllers\API\Genral;
 
 use App\Http\Controllers\Controller;
+use App\Http\Resources\API\PRODUCT\PriceRangeResource;
 use App\Http\Resources\API\PRODUCT\ProductListResource;
 use App\Http\Resources\API\PRODUCT\ProductResource;
 use App\Services\ProductService;
 use App\Traits\ApiResponse;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use App\Http\Requests\API\GENERAL\ProductFilterRequest;
 use App\Http\Requests\API\GENERAL\ProductSearchRequest;
@@ -77,5 +79,22 @@ class ProductController extends Controller
             return $this->error($products['message']);
         }
         return $this->paginated(ProductListResource::class, $products['data'], $products['message']);
+    }
+
+    /**
+     * Get live OMR price ranges and catalog bounds for shop filtering.
+     */
+    public function priceRanges(): JsonResponse
+    {
+        $result = $this->productService->priceRanges();
+        $payload = $result['data'];
+
+        return $this->success([
+            'currency'       => $payload['currency'],
+            'min_price'      => $payload['min_price'],
+            'max_price'      => $payload['max_price'],
+            'total_products' => $payload['total_products'],
+            'ranges'         => PriceRangeResource::collection($payload['ranges']),
+        ], $result['message']);
     }
 }

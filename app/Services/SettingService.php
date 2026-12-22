@@ -144,4 +144,29 @@ class SettingService
             'data'    => $assurances,
         ];
     }
+
+    /**
+     * Get Dashboard-managed contact details, working hours, response expectations, and social links.
+     */
+    public function getContactInfo(?string $locale = null): array
+    {
+        $resolvedLocale = in_array($locale, ['ar', 'en'], true) ? $locale : app()->getLocale();
+        app()->setLocale($resolvedLocale);
+
+        return [
+            'status'  => true,
+            'message' => __('messages.contact_info_retrieved_successfully'),
+            'data'    => [
+                'email'            => Setting::getForLocale('support_email', 'en', 'hello@kcodeskin.com'),
+                'whatsapp_number'  => Setting::get('whatsapp_number') ?: null,
+                'support_phone'    => Setting::get('support_phone') ?: null,
+                'working_hours_ar' => Setting::getForLocale('contact_working_hours', 'ar', 'الأحد – الخميس، 9:00 صباحًا – 6:00 مساءً (بتوقيت مسقط)'),
+                'working_hours_en' => Setting::getForLocale('contact_working_hours', 'en', 'Sunday – Thursday, 9:00 AM – 6:00 PM (Muscat Time)'),
+                'response_time_ar' => Setting::getForLocale('contact_response_time', 'ar', 'نرد عادةً خلال يوم عمل واحد عبر البريد الإلكتروني.'),
+                'response_time_en' => Setting::getForLocale('contact_response_time', 'en', 'We usually reply within one business day by email.'),
+                'instagram_url'    => Setting::get('instagram_url') ?: null,
+                'tiktok_url'       => Setting::get('tiktok_url') ?: null,
+            ],
+        ];
+    }
 }
