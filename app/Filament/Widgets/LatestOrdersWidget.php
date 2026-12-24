@@ -43,7 +43,7 @@ class LatestOrdersWidget extends BaseWidget
                     ->badge()
                     ->color(fn (string $state): string => match ($state) {
                         'pending' => 'warning',
-                        'processing' => 'info',
+                        'accepted', 'processing' => 'info',
                         'shipped' => 'primary',
                         'delivered' => 'success',
                         'cancelled' => 'danger',
@@ -51,6 +51,7 @@ class LatestOrdersWidget extends BaseWidget
                     })
                     ->formatStateUsing(fn (string $state): string => match ($state) {
                         'pending' => $isEn ? 'Pending' : 'قيد الانتظار',
+                        'accepted' => $isEn ? 'Accepted' : 'مقبول',
                         'processing' => $isEn ? 'Processing' : 'جاري التحضير',
                         'shipped' => $isEn ? 'Shipped' : 'تم الشحن',
                         'delivered' => $isEn ? 'Delivered' : 'تم التسليم',
@@ -60,7 +61,7 @@ class LatestOrdersWidget extends BaseWidget
 
                 Tables\Columns\TextColumn::make('total')
                     ->label($isEn ? 'Total' : 'الإجمالي')
-                    ->money('EGP')
+                    ->money('OMR')
                     ->sortable()
                     ->weight('bold'),
 

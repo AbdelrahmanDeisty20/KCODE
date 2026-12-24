@@ -1200,6 +1200,8 @@ class LiveAuditBackendFixesTest extends TestCase
             ->assertDontSee('Ø¥');
         $this->actingAs($admin)->get('/admin/products/create')->assertOk();
         $this->actingAs($admin)->get('/admin/skincare-guide-articles')->assertOk();
+        $this->actingAs($admin)->get('/admin')->assertOk()->assertDontSee('EGP');
+        $this->actingAs($admin)->get('/admin/product-reports')->assertOk();
     }
 
     public function test_excel_xlsx_and_csv_product_import_creates_safely_and_updates_without_wiping_fields(): void
