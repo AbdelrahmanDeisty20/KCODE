@@ -1193,9 +1193,60 @@ class LiveAuditBackendFixesTest extends TestCase
             'status'   => 'active',
         ]);
 
-        $this->actingAs($admin)->get('/admin/products')->assertOk();
+        $this->actingAs($admin)->get('/admin/products')->assertOk()->assertSee('Users & Permissions');
+        $this->actingAs($admin)->withSession(['locale' => 'ar'])->get('/admin/products')->assertOk()
+            ->assertSee('إدارة المستخدمين والصلاحيات')
+            ->assertSee('تعديل الحساب')
+            ->assertDontSee('Ø¥');
         $this->actingAs($admin)->get('/admin/products/create')->assertOk();
         $this->actingAs($admin)->get('/admin/skincare-guide-articles')->assertOk();
+    }
+
+    public function test_excel_xlsx_and_csv_product_import_creates_safely_and_updates_without_wiping_fields(): void
+    {
+        $fields = \App\Helpers\FilamentExportHelper::getResourceFields('products');
+
+        // 1. Build a real .xlsx ZIP workbook (sharedStrings + inline numbers + Arabic strings)
+        $xlsxPath = sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'kcode_import_test_' . uniqid() . '.xlsx';
+        $zip = new \ZipArchive();
+        $this->assertTrue($zip->open($xlsxPath, \ZipArchive::CREATE | \ZipArchive::OVERWRITE));
+        $zip->addFromString('[Content_Types].xml', '<?xml version="1.0" encoding="UTF-8"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="xml" ContentType="application/xml"/><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/></Types>');
+        $zip->addFromString('xl/sharedStrings.xml', '<?xml version="1.0" encoding="UTF-8"?><sst xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><si><t>sku</t></si><si><t>name_ar</t></si><si><t>price</t></si><si><t>stock</t></si><si><t>size</t></si><si><t>category_name</t></si><si><t>brand_name</t></si><si><t>XLS001</t></si><si><t>كريم اختبار إكسيل</t></si><si><t>50ml</t></si><si><t>Moisturizers</t></si><si><t>COSRX</t></si></sst>');
+        $zip->addFromString('xl/worksheets/sheet1.xml', '<?xml version="1.0" encoding="UTF-8"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData><row r="1"><c r="A1" t="s"><v>0</v></c><c r="B1" t="s"><v>1</v></c><c r="C1" t="s"><v>2</v></c><c r="D1" t="s"><v>3</v></c><c r="E1" t="s"><v>4</v></c><c r="F1" t="s"><v>5</v></c><c r="G1" t="s"><v>6</v></c></row><row r="2"><c r="A2" t="s"><v>7</v></c><c r="B2" t="s"><v>8</v></c><c r="C2"><v>9.75</v></c><c r="D2"><v>15</v></c><c r="E2" t="s"><v>9</v></c><c r="F2" t="s"><v>10</v></c><c r="G2" t="s"><v>11</v></c></row></sheetData></worksheet>');
+        $zip->close();
+
+        $headers = \App\Helpers\FilamentExportHelper::extractFileHeaders($xlsxPath);
+        $this->assertSame(['sku', 'name_ar', 'price', 'stock', 'size', 'category_name', 'brand_name'], $headers);
+
+        $rows = \App\Helpers\FilamentExportHelper::readRowsWithMapping($xlsxPath, [], $fields);
+        @unlink($xlsxPath);
+        $this->assertCount(1, $rows);
+
+        // Minimal create succeeds despite missing description/ingredients/how_to_use NOT NULL fields
+        $created = \App\Filament\Resources\ProductResource\Schemas\ProductTableSchema::importProductRow($rows[0]);
+        $this->assertSame('XLS001', $created->sku);
+        $this->assertSame('كريم اختبار إكسيل', $created->name_ar);
+        $this->assertSame('كريم اختبار إكسيل', $created->name_en);
+        $this->assertEquals(9.75, (float) $created->price);
+        $this->assertSame(15, (int) $created->stock);
+        $this->assertSame('50ml', $created->size);
+        $this->assertSame('COSRX', $created->brand?->name_en);
+        $this->assertSame('Moisturizers', $created->category?->name_en);
+
+        // 2. Partial CSV update (price & stock only via Arabic headers) preserves existing names & size
+        $csvPath = sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'kcode_partial_update_' . uniqid() . '.csv';
+        file_put_contents($csvPath, "\xEF\xBB\xBFكود,السعر,الكمية\nXLS001,11.250,4\n");
+
+        $csvRows = \App\Helpers\FilamentExportHelper::readRowsWithMapping($csvPath, [], $fields);
+        @unlink($csvPath);
+        $this->assertCount(1, $csvRows);
+
+        $updated = \App\Filament\Resources\ProductResource\Schemas\ProductTableSchema::importProductRow($csvRows[0]);
+        $this->assertSame($created->id, $updated->id);
+        $this->assertSame('كريم اختبار إكسيل', $updated->name_ar);
+        $this->assertSame('50ml', $updated->size);
+        $this->assertEquals(11.25, (float) $updated->price);
+        $this->assertSame(4, (int) $updated->stock);
     }
 
     private function createProduct(array $overrides): Product

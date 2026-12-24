@@ -24,24 +24,35 @@ class FilamentExportHelper
     {
         return match ($resourceName) {
             'products' => [
-                'sku'                   => ['label_ar' => 'رمز المنتج (SKU)', 'label_en' => 'Product SKU', 'required' => false, 'aliases' => ['sku', 'كود', 'الرمز', 'code', 'barcode']],
+                'sku'                   => ['label_ar' => 'رمز المنتج (SKU)', 'label_en' => 'Product SKU', 'required' => false, 'aliases' => ['sku', 'كود', 'الرمز', 'code', 'barcode', 'رمز_المنتج']],
                 'name_ar'               => ['label_ar' => 'الاسم بالعربي', 'label_en' => 'Arabic Name', 'required' => true, 'aliases' => ['name_ar', 'namear', 'arabic_name', 'الاسم_بالعربي', 'الاسم', 'اسم_المنتج', 'name']],
                 'name_en'               => ['label_ar' => 'الاسم بالإنجليزي', 'label_en' => 'English Name', 'required' => false, 'aliases' => ['name_en', 'nameen', 'english_name', 'الاسم_بالإنجليزي', 'title_en']],
-                'price'                 => ['label_ar' => 'السعر', 'label_en' => 'Price', 'required' => true, 'aliases' => ['price', 'السعر', 'سعر', 'cost', 'unit_price', 'amount']],
+                'price'                 => ['label_ar' => 'السعر (OMR)', 'label_en' => 'Price (OMR)', 'required' => true, 'aliases' => ['price', 'السعر', 'سعر', 'cost', 'unit_price', 'amount']],
                 'stock'                 => ['label_ar' => 'المخزون / الكمية', 'label_en' => 'Stock Quantity', 'required' => false, 'aliases' => ['stock', 'qty', 'quantity', 'المخزون', 'الكمية', 'count']],
+                'size'                  => ['label_ar' => 'الحجم / السعة (مثل 50ml)', 'label_en' => 'Size / Volume (e.g. 50ml)', 'required' => false, 'aliases' => ['size', 'الحجم', 'السعة', 'المقاس', 'volume']],
                 'image'                 => ['label_ar' => 'رابط/مسار الصورة الرئيسية', 'label_en' => 'Main Image URL/Path', 'required' => false, 'aliases' => ['image', 'img', 'picture', 'photo', 'الصورة', 'رابط_الصورة', 'image_url']],
-                'category_name'         => ['label_ar' => 'اسم القسم / التصنيف', 'label_en' => 'Category Name', 'required' => false, 'aliases' => ['category_name', 'category', 'cat', 'القسم', 'التصنيف', 'قسم']],
+                'category_name'         => ['label_ar' => 'القسم الرئيسي', 'label_en' => 'Category Name', 'required' => false, 'aliases' => ['category_name', 'category', 'cat', 'القسم', 'التصنيف', 'قسم', 'القسم_الرئيسي']],
+                'sub_category_name'     => ['label_ar' => 'القسم الفرعي', 'label_en' => 'Sub-Category Name', 'required' => false, 'aliases' => ['sub_category_name', 'sub_category', 'subcategory', 'القسم_الفرعي', 'التصنيف_الفرعي']],
                 'brand_name'            => ['label_ar' => 'اسم الماركة / البراند', 'label_en' => 'Brand Name', 'required' => false, 'aliases' => ['brand_name', 'brand', 'الماركة', 'البراند', 'العلامة_التجارية']],
-                'description_ar'        => ['label_ar' => 'الوصف بالعربي', 'label_en' => 'Arabic Description', 'required' => false, 'aliases' => ['description_ar', 'description', 'desc', 'الوصف', 'تفاصيل']],
+                'sensitive_eligible'    => ['label_ar' => 'مناسب للبشرة الحساسة (1 أو 0)', 'label_en' => 'Sensitive Skin Suitable (1 or 0)', 'required' => false, 'aliases' => ['sensitive_eligible', 'sensitive', 'مناسب_للحساسة', 'حساس']],
+                'status'                => ['label_ar' => 'الحالة (active / inactive)', 'label_en' => 'Status (active / inactive)', 'required' => false, 'aliases' => ['status', 'الحالة', 'state']],
+                'description_ar'        => ['label_ar' => 'الوصف بالعربي', 'label_en' => 'Arabic Description', 'required' => false, 'aliases' => ['description_ar', 'description', 'desc', 'الوصف', 'تفاصيل', 'الوصف_بالعربي']],
                 'description_en'        => ['label_ar' => 'الوصف بالإنجليزي', 'label_en' => 'English Description', 'required' => false, 'aliases' => ['description_en', 'desc_en', 'الوصف_بالإنجليزي']],
                 'short_name_ar'         => ['label_ar' => 'الاسم القصير بالعربي', 'label_en' => 'Short Name (AR)', 'required' => false, 'aliases' => ['short_name_ar', 'short_name', 'الاسم_القصير']],
                 'short_name_en'         => ['label_ar' => 'الاسم القصير بالإنجليزي', 'label_en' => 'Short Name (EN)', 'required' => false, 'aliases' => ['short_name_en']],
-                'ingredients_ar'        => ['label_ar' => 'المكونات بالعربي', 'label_en' => 'Ingredients (AR)', 'required' => false, 'aliases' => ['ingredients_ar', 'ingredients', 'المكونات']],
-                'ingredients_en'        => ['label_ar' => 'المكونات بالإنجليزي', 'label_en' => 'Ingredients (EN)', 'required' => false, 'aliases' => ['ingredients_en']],
+                'ingredients_ar'        => ['label_ar' => 'المكونات بالعربي', 'label_en' => 'Ingredients (AR)', 'required' => false, 'aliases' => ['ingredients_ar', 'ingredients', 'المكونات', 'المكونات_بالعربي']],
+                'ingredients_en'        => ['label_ar' => 'المكونات بالإنجليزي', 'label_en' => 'Ingredients (EN)', 'required' => false, 'aliases' => ['ingredients_en', 'المكونات_بالإنجليزي']],
                 'how_to_use_ar'         => ['label_ar' => 'طريقة الاستخدام بالعربي', 'label_en' => 'How to Use (AR)', 'required' => false, 'aliases' => ['how_to_use_ar', 'how_to_use', 'طريقة_الاستخدام']],
                 'how_to_use_en'         => ['label_ar' => 'طريقة الاستخدام بالإنجليزي', 'label_en' => 'How to Use (EN)', 'required' => false, 'aliases' => ['how_to_use_en']],
+                'brief_insight_ar'      => ['label_ar' => 'ملخص المنتج (عربي)', 'label_en' => 'Brief Insight (AR)', 'required' => false, 'aliases' => ['brief_insight_ar', 'brief', 'الملخص']],
+                'brief_insight_en'      => ['label_ar' => 'ملخص المنتج (إنجليزي)', 'label_en' => 'Brief Insight (EN)', 'required' => false, 'aliases' => ['brief_insight_en']],
+                'country_of_origin_ar'  => ['label_ar' => 'بلد المنشأ (عربي)', 'label_en' => 'Country of Origin (AR)', 'required' => false, 'aliases' => ['country_of_origin_ar', 'بلد_المنشأ']],
+                'country_of_origin_en'  => ['label_ar' => 'بلد المنشأ (إنجليزي)', 'label_en' => 'Country of Origin (EN)', 'required' => false, 'aliases' => ['country_of_origin_en']],
+                'role_ar'               => ['label_ar' => 'الدور في الروتين (عربي)', 'label_en' => 'Role (AR)', 'required' => false, 'aliases' => ['role_ar', 'الدور']],
+                'role_en'               => ['label_ar' => 'الدور في الروتين (إنجليزي)', 'label_en' => 'Role (EN)', 'required' => false, 'aliases' => ['role_en']],
                 'final_url_slug'        => ['label_ar' => 'رابط المنتج (SEO Slug)', 'label_en' => 'URL Slug', 'required' => false, 'aliases' => ['final_url_slug', 'slug', 'url_slug', 'الرابط']],
                 'seo_meta_title_ar'     => ['label_ar' => 'عنوان Meta Title (SEO)', 'label_en' => 'Meta Title (AR)', 'required' => false, 'aliases' => ['seo_meta_title_ar', 'meta_title', 'ar_product_title_seo', 'عنوان_السيو']],
+                'seo_meta_title_en'     => ['label_ar' => 'عنوان Meta Title (EN)', 'label_en' => 'Meta Title (EN)', 'required' => false, 'aliases' => ['seo_meta_title_en']],
                 'meta_description_ar'   => ['label_ar' => 'وصف Meta Description بالعربي', 'label_en' => 'Meta Description (AR)', 'required' => false, 'aliases' => ['meta_description_ar', 'meta_desc_ar', 'وصف_السيو']],
                 'meta_description_en'   => ['label_ar' => 'وصف Meta Description بالإنجليزي', 'label_en' => 'Meta Description (EN)', 'required' => false, 'aliases' => ['meta_description_en', 'meta_desc_en']],
                 'primary_keyword_ar'    => ['label_ar' => 'الكلمة المفتاحية الرئيسية', 'label_en' => 'Primary Keyword (AR)', 'required' => false, 'aliases' => ['primary_keyword_ar', 'primary_keyword', 'الكلمة_الرئيسية']],
@@ -120,107 +131,41 @@ class FilamentExportHelper
     }
 
     /**
-     * Extract header column names from CSV file.
+     * Extract header column names from CSV or XLSX file.
      */
     public static function extractFileHeaders(string $filePath): array
     {
-        if (!file_exists($filePath)) {
-            return [];
-        }
-
-        $handle = fopen($filePath, 'r');
-        if ($handle === false) {
-            return [];
-        }
-
-        $bom = fread($handle, 3);
-        if ($bom !== "\xEF\xBB\xBF") {
-            rewind($handle);
-        }
-
-        $firstLine = fgets($handle);
-        rewind($handle);
-        if ($bom === "\xEF\xBB\xBF") {
-            fread($handle, 3);
-        }
-
-        $delimiter = ',';
-        if ($firstLine !== false) {
-            if (substr_count($firstLine, ';') > substr_count($firstLine, ',')) {
-                $delimiter = ';';
-            } elseif (substr_count($firstLine, "\t") > substr_count($firstLine, ',')) {
-                $delimiter = "\t";
-            }
-        }
-
-        $headers = fgetcsv($handle, 0, $delimiter);
-        fclose($handle);
-
-        if (!$headers || !is_array($headers)) {
-            return [];
-        }
-
-        return array_values(array_filter(array_map(function ($h) {
-            return trim(str_replace(['"', "'", "\xEF\xBB\xBF"], '', $h));
-        }, $headers)));
+        return FilamentSpreadsheetReader::extractHeaders($filePath);
     }
 
     /**
-     * Read CSV rows dynamically mapped to database field keys.
+     * Read CSV or XLSX rows dynamically mapped to database field keys.
      */
     public static function readRowsWithMapping(string $filePath, array $mapping, array $resourceFields): array
     {
-        if (!file_exists($filePath)) {
+        $rawRows = FilamentSpreadsheetReader::readRawRows($filePath);
+        if (count($rawRows) < 2) {
             return [];
         }
 
-        $handle = fopen($filePath, 'r');
-        if ($handle === false) {
-            return [];
-        }
-
-        $bom = fread($handle, 3);
-        if ($bom !== "\xEF\xBB\xBF") {
-            rewind($handle);
-        }
-
-        $firstLine = fgets($handle);
-        rewind($handle);
-        if ($bom === "\xEF\xBB\xBF") {
-            fread($handle, 3);
-        }
-
-        $delimiter = ',';
-        if ($firstLine !== false) {
-            if (substr_count($firstLine, ';') > substr_count($firstLine, ',')) {
-                $delimiter = ';';
-            } elseif (substr_count($firstLine, "\t") > substr_count($firstLine, ',')) {
-                $delimiter = "\t";
-            }
-        }
-
-        $rawHeaders = fgetcsv($handle, 0, $delimiter);
-        if (!$rawHeaders) {
-            fclose($handle);
-            return [];
-        }
-
-        $cleanHeaders = array_map(function ($h) {
-            return trim(str_replace(['"', "'", "\xEF\xBB\xBF"], '', $h));
-        }, $rawHeaders);
+        $cleanHeaders = array_map(static function ($h): string {
+            return trim(str_replace(['"', "'", "\xEF\xBB\xBF"], '', (string) $h));
+        }, $rawRows[0]);
 
         // Build lower-case lookup map for exact/clean headers
         $headerIndexMap = [];
         foreach ($cleanHeaders as $idx => $headerName) {
             $keyClean = strtolower(trim(str_replace(['_', ' '], '', $headerName)));
-            $headerIndexMap[$keyClean] = $idx;
+            if ($keyClean !== '') {
+                $headerIndexMap[$keyClean] = $idx;
+            }
         }
 
         // Match target fields to column indices
         $finalMapping = [];
         foreach ($resourceFields as $fieldKey => $fieldDef) {
             $userSpecifiedHeader = trim($mapping[$fieldKey] ?? '');
-            
+
             // 1. Try user specified header name
             if ($userSpecifiedHeader !== '') {
                 $userClean = strtolower(trim(str_replace(['_', ' '], '', $userSpecifiedHeader)));
@@ -251,7 +196,7 @@ class FilamentExportHelper
         }
 
         $rows = [];
-        while (($row = fgetcsv($handle, 0, $delimiter)) !== false) {
+        foreach (array_slice($rawRows, 1) as $row) {
             $mappedRow = [];
             foreach ($finalMapping as $targetFieldKey => $colIdx) {
                 if ($colIdx === null || !isset($row[$colIdx])) {
@@ -263,12 +208,11 @@ class FilamentExportHelper
                 $mappedRow[$targetFieldKey] = is_string($val) ? trim($val) : $val;
             }
 
-            if (array_filter($mappedRow, fn($v) => !is_null($v) && $v !== '')) {
+            if (array_filter($mappedRow, static fn ($v): bool => !is_null($v) && $v !== '')) {
                 $rows[] = $mappedRow;
             }
         }
 
-        fclose($handle);
         return $rows;
     }
 
@@ -346,10 +290,17 @@ class FilamentExportHelper
         $isAr = app()->getLocale() == 'ar';
         $label = $isAr ? 'استيراد من إكسيل / CSV' : 'Import from Excel / CSV';
 
-        $instructionsHtml = '<div style="background-color: #1e1e2e; padding: 14px; border-radius: 8px; border-left: 4px solid #10b981; margin-bottom: 12px; color: #d1d1d6; font-size: 13px;">'
-            . ($isAr 
-                ? 'قم برفع ملف Excel أو CSV. يمكنك ترك أسماء مفاتيح الأعمدة الافتراضية كما هي، أو كتابة أسماء الأعمدة الخاصة بك لتطابق شيت الإكسيل المرفوع.'
-                : 'Upload your Excel or CSV file. You can leave default column keys or customize header names to match your uploaded Excel file.')
+        $instructionsHtml = '<div style="background-color: #1e1e2e; padding: 14px; border-radius: 8px; border-left: 4px solid #10b981; margin-bottom: 12px; color: #d1d1d6; font-size: 13px; line-height: 1.7;">'
+            . ($isAr
+                ? '<strong>إرشادات الاستيراد (يدعم .xlsx و .csv):</strong><br>'
+                    . '• ضع أسماء الأعمدة في <strong>الصف الأول</strong> من ملف الإكسيل (مثلاً: <code>sku</code> = رمز المنتج، <code>name_ar</code> = الاسم عربي، <code>name_en</code> = الاسم إنجليزي، <code>price</code> = السعر، <code>stock</code> = الكمية، <code>size</code> = الحجم، <code>category_name</code> = القسم الرئيسي، <code>brand_name</code> = الماركة).<br>'
+                    . '• <strong>للإضافة الجديدة:</strong> يكفي <code>name_ar</code> و<code>price</code> (وسيتم تعبئة أي حقول مطلوبة ناقصة بأمان تلقائيًا).<br>'
+                    . '• <strong>لتحديث منتج موجود (السعر أو الكمية فقط):</strong> ضع <code>sku</code> مع الأعمدة المراد تحديثها فقط، ولن يتم مسح باقي بيانات المنتج.<br>'
+                    . '• لو ملفك بأسماء أعمدة مختلفة، عدّل أسماء المفاتيح من القسم بالأسفل.'
+                : '<strong>Import Guide (supports .xlsx &amp; .csv):</strong><br>'
+                    . '• Put column headers in <strong>Row 1</strong> (e.g., <code>sku</code>, <code>name_ar</code>, <code>name_en</code>, <code>price</code>, <code>stock</code>, <code>size</code>, <code>category_name</code>, <code>brand_name</code>).<br>'
+                    . '• <strong>New items:</strong> Only <code>name_ar</code> and <code>price</code> are required; missing DB defaults are populated safely.<br>'
+                    . '• <strong>Updating existing SKUs (e.g. price/stock only):</strong> Provide <code>sku</code> + changed columns only; existing fields stay untouched.')
             . '</div>';
 
         $fields = self::getResourceFields($resourceName);
@@ -407,6 +358,16 @@ class FilamentExportHelper
                 $isAr = app()->getLocale() == 'ar';
                 $filePath = Storage::disk('public')->path($data['file']);
                 $mapping = $data['mapping'] ?? [];
+
+                if (FilamentSpreadsheetReader::isLegacyBinaryXls($filePath)) {
+                    Notification::make()
+                        ->title($isAr ? 'صيغة .xls القديمة غير مدعومة' : 'Legacy .xls format is not supported')
+                        ->body($isAr ? 'يرجى حفظ الملف من Excel بصيغة .xlsx أو .csv ثم إعادة المحاولة.' : 'Please save the workbook as .xlsx or .csv and try again.')
+                        ->danger()
+                        ->send();
+                    @unlink($filePath);
+                    return;
+                }
 
                 $rows = self::readRowsWithMapping($filePath, $mapping, $fields);
 

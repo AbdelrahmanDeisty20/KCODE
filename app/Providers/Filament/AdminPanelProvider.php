@@ -2,16 +2,15 @@
 
 namespace App\Providers\Filament;
 
+use App\Filament\Pages\Dashboard;
 use App\Filament\Widgets\LatestOrdersWidget;
 use App\Filament\Widgets\StatsOverviewWidget;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
 use Filament\Http\Middleware\DispatchServingFilamentEvent;
-use App\Filament\Pages\Dashboard;
 use Filament\Panel;
 use Filament\PanelProvider;
-use Filament\Support\Colors\Color;
 use Filament\Widgets\AccountWidget;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
 use Illuminate\Cookie\Middleware\EncryptCookies;
@@ -37,18 +36,18 @@ class AdminPanelProvider extends PanelProvider
             ->profile(\App\Filament\Pages\Auth\EditProfile::class, isSimple: false)
             ->userMenuItems([
                 'profile' => \Filament\Navigation\MenuItem::make()
-                    ->label(fn () => app()->getLocale() === 'en' ? 'Edit Profile' : 'ØªØ¹Ø¯ÙŠÙ„ Ø§Ù„Ø­Ø³Ø§Ø¨ ÙˆØ§Ù„Ù…Ù„Ù Ø§Ù„Ø´Ø®ØµÙŠ')
+                    ->label(fn () => app()->getLocale() === 'en' ? 'Edit Profile' : 'تعديل الحساب والملف الشخصي')
                     ->icon('heroicon-o-user-circle'),
             ])
             ->navigationItems([
-                \Filament\Navigation\NavigationItem::make(fn () => app()->getLocale() === 'en' ? 'View Website' : 'Ø¹Ø±Ø¶ Ø§Ù„Ù…ÙˆÙ‚Ø¹')
+                \Filament\Navigation\NavigationItem::make(fn () => app()->getLocale() === 'en' ? 'View Website' : 'عرض الموقع')
                     ->url('https://kcode-pied.vercel.app/', shouldOpenInNewTab: true)
                     ->icon('heroicon-o-globe-alt')
                     ->sort(-1),
-                \Filament\Navigation\NavigationItem::make(fn () => app()->getLocale() === 'en' ? 'Edit Profile' : 'ØªØ¹Ø¯ÙŠÙ„ Ø§Ù„Ø­Ø³Ø§Ø¨')
+                \Filament\Navigation\NavigationItem::make(fn () => app()->getLocale() === 'en' ? 'Edit Profile' : 'تعديل الحساب')
                     ->url(fn (): string => \App\Filament\Pages\Auth\EditProfile::getUrl())
                     ->icon('heroicon-o-user-circle')
-                    ->group(fn () => app()->getLocale() === 'en' ? 'Users & Permissions' : 'Ø¥Ø¯Ø§Ø±Ø© Ø§Ù„Ù…Ø³ØªØ®Ø¯Ù…ÙŠÙ† ÙˆØ§Ù„ØµÙ„Ø§Ø­ÙŠØ§Øª')
+                    ->group(fn () => app()->getLocale() === 'en' ? 'Users & Permissions' : 'إدارة المستخدمين والصلاحيات')
                     ->isActiveWhen(fn (): bool => request()->is('admin/profile*'))
                     ->sort(1),
             ])
@@ -149,33 +148,33 @@ class AdminPanelProvider extends PanelProvider
             ])
             ->navigationGroups([
                 \Filament\Navigation\NavigationGroup::make()
-                    ->label(fn () => app()->getLocale() === 'en' ? 'Project & System Settings' : 'Ø¹Ù† Ø§Ù„Ù…Ø´Ø±ÙˆØ¹ ÙˆØ¥Ø¹Ø¯Ø§Ø¯Ø§Øª Ø§Ù„Ù†Ø¸Ø§Ù…'),
+                    ->label(fn () => app()->getLocale() === 'en' ? 'Project & System Settings' : 'عن المشروع وإعدادات النظام'),
                 \Filament\Navigation\NavigationGroup::make()
-                    ->label(fn () => app()->getLocale() === 'en' ? 'Products & Catalog' : 'Ø¥Ø¯Ø§Ø±Ø© Ø§Ù„Ù…Ù†ØªØ¬Ø§Øª ÙˆØ§Ù„ÙƒØªØ§Ù„ÙˆØ¬'),
+                    ->label(fn () => app()->getLocale() === 'en' ? 'Products & Catalog' : 'إدارة المنتجات والكتالوج'),
                 \Filament\Navigation\NavigationGroup::make()
-                    ->label(fn () => app()->getLocale() === 'en' ? 'Sales & Orders' : 'Ø¥Ø¯Ø§Ø±Ø© Ø§Ù„Ù…Ø¨ÙŠØ¹Ø§Øª ÙˆØ§Ù„Ø·Ù„Ø¨Ø§Øª'),
+                    ->label(fn () => app()->getLocale() === 'en' ? 'Sales & Orders' : 'إدارة المبيعات والطلبات'),
                 \Filament\Navigation\NavigationGroup::make()
-                    ->label(fn () => app()->getLocale() === 'en' ? 'Skin Quiz & Assessment Engine' : 'Ù…Ø­Ø±Ùƒ Ø§Ù„ØªÙ‚ÙŠÙŠÙ… Ùˆ Quiz Ø§Ù„Ø¨Ø´Ø±Ø©'),
+                    ->label(fn () => app()->getLocale() === 'en' ? 'Skin Quiz & Assessment Engine' : 'محرك التقييم و Quiz البشرة'),
                 \Filament\Navigation\NavigationGroup::make()
-                    ->label(fn () => app()->getLocale() === 'en' ? 'Routine Engine & Quiz' : 'Ø¥Ø¯Ø§Ø±Ø© Ø§Ù„Ø±ÙˆØªÙŠÙ†Ø§Øª ÙˆØ§Ù„Ù€ Quiz'),
+                    ->label(fn () => app()->getLocale() === 'en' ? 'Routine Engine & Quiz' : 'إدارة الروتينات والـ Quiz'),
                 \Filament\Navigation\NavigationGroup::make()
-                    ->label(fn () => app()->getLocale() === 'en' ? 'Loyalty Program & Settings' : 'Ø¨Ø±Ù†Ø§Ù…Ø¬ Ø§Ù„ÙˆÙ„Ø§Ø¡ ÙˆØ§Ù„Ø¥Ø¹Ø¯Ø§Ø¯Ø§Øª'),
+                    ->label(fn () => app()->getLocale() === 'en' ? 'Loyalty Program & Settings' : 'برنامج الولاء والإعدادات'),
                 \Filament\Navigation\NavigationGroup::make()
-                    ->label(fn () => app()->getLocale() === 'en' ? 'Shipping & Locations' : 'Ø¥Ø¯Ø§Ø±Ø© Ø§Ù„Ø´Ø­Ù† ÙˆØ§Ù„Ù…ÙˆØ§Ù‚Ø¹'),
+                    ->label(fn () => app()->getLocale() === 'en' ? 'Shipping & Locations' : 'إدارة الشحن والمواقع'),
                 \Filament\Navigation\NavigationGroup::make()
                     ->label(fn () => __('admin.navigation.blog_group')),
                 \Filament\Navigation\NavigationGroup::make()
-                    ->label(fn () => app()->getLocale() === 'en' ? 'Content & Static Pages' : 'Ø§Ù„Ù…Ø­ØªÙˆÙ‰ ÙˆØ§Ù„ØµÙØ­Ø§Øª Ø§Ù„ØªØ¹Ø±ÙŠÙÙŠØ©'),
+                    ->label(fn () => app()->getLocale() === 'en' ? 'Content & Static Pages' : 'المحتوى والصفحات التعريفية'),
                 \Filament\Navigation\NavigationGroup::make()
-                    ->label(fn () => app()->getLocale() === 'en' ? 'Customer Support' : 'Ø¯Ø¹Ù… Ø§Ù„Ø¹Ù…Ù„Ø§Ø¡ ÙˆØ§Ù„ØªÙˆØ§ØµÙ„'),
+                    ->label(fn () => app()->getLocale() === 'en' ? 'Customer Support' : 'دعم العملاء والتواصل'),
                 \Filament\Navigation\NavigationGroup::make()
-                    ->label(fn () => app()->getLocale() === 'en' ? 'Reports & Exporter' : 'Ø§Ù„ØªÙ‚Ø§Ø±ÙŠØ± ÙˆØªØµØ¯ÙŠØ± Ø§Ù„Ø¨ÙŠØ§Ù†Ø§Øª'),
+                    ->label(fn () => app()->getLocale() === 'en' ? 'Reports & Exporter' : 'التقارير وتصدير البيانات'),
                 \Filament\Navigation\NavigationGroup::make()
-                    ->label(fn () => app()->getLocale() === 'en' ? 'Settings & Policies' : 'Ø¥Ø¯Ø§Ø±Ø© Ø§Ù„Ø¥Ø¹Ø¯Ø§Ø¯Ø§Øª ÙˆØ§Ù„Ø³ÙŠØ§Ø³Ø§Øª'),
+                    ->label(fn () => app()->getLocale() === 'en' ? 'Settings & Policies' : 'إدارة الإعدادات والسياسات'),
                 \Filament\Navigation\NavigationGroup::make()
-                    ->label(fn () => app()->getLocale() === 'en' ? 'Users & Permissions' : 'Ø¥Ø¯Ø§Ø±Ø© Ø§Ù„Ù…Ø³ØªØ®Ø¯Ù…ÙŠÙ† ÙˆØ§Ù„ØµÙ„Ø§Ø­ÙŠØ§Øª'),
+                    ->label(fn () => app()->getLocale() === 'en' ? 'Users & Permissions' : 'إدارة المستخدمين والصلاحيات'),
                 \Filament\Navigation\NavigationGroup::make()
-                    ->label(fn () => app()->getLocale() === 'en' ? 'Notifications & Messages' : 'Ø¥Ø¯Ø§Ø±Ø© Ø§Ù„Ø¥Ø´Ø¹Ø§Ø±Ø§Øª ÙˆØ§Ù„Ø±Ø³Ø§Ø¦Ù„'),
+                    ->label(fn () => app()->getLocale() === 'en' ? 'Notifications & Messages' : 'إدارة الإشعارات والرسائل'),
             ])
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\Filament\Resources')
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\Filament\Pages')

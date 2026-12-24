@@ -429,7 +429,7 @@
         color: rgba(255, 255, 255, 0.6) !important;
     }
 
-    /* Tabs Segment (ØªØ³Ø¬ÙŠÙ„ Ø§Ù„Ø¯Ø®ÙˆÙ„ / Ø¥Ù†Ø´Ø§Ø¡ Ø­Ø³Ø§Ø¨) */
+    /* Tabs Segment (تسجيل الدخول / إنشاء حساب) */
     .kcode-auth-tabs {
         background: #F2ECE7;
         padding: 4px;
