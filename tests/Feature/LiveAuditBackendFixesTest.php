@@ -1206,6 +1206,12 @@ class LiveAuditBackendFixesTest extends TestCase
     {
         $fields = \App\Helpers\FilamentExportHelper::getResourceFields('products');
 
+        $guideAr = \App\Helpers\FilamentExportHelper::buildImportGuideHtml('products', $fields, true);
+        $guideEn = \App\Helpers\FilamentExportHelper::buildImportGuideHtml('products', $fields, false);
+        $this->assertStringContainsString('kcode_products_template.csv', $guideAr);
+        $this->assertStringContainsString('sensitive_eligible', $guideAr);
+        $this->assertStringContainsString('data:text/csv;charset=utf-8;base64,', $guideEn);
+
         // 1. Build a real .xlsx ZIP workbook (sharedStrings + inline numbers + Arabic strings)
         $xlsxPath = sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'kcode_import_test_' . uniqid() . '.xlsx';
         $zip = new \ZipArchive();

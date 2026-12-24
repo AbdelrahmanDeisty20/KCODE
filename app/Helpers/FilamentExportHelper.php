@@ -289,26 +289,14 @@ class FilamentExportHelper
     {
         $isAr = app()->getLocale() == 'ar';
         $label = $isAr ? 'استيراد من إكسيل / CSV' : 'Import from Excel / CSV';
-
-        $instructionsHtml = '<div style="background-color: #1e1e2e; padding: 14px; border-radius: 8px; border-left: 4px solid #10b981; margin-bottom: 12px; color: #d1d1d6; font-size: 13px; line-height: 1.7;">'
-            . ($isAr
-                ? '<strong>إرشادات الاستيراد (يدعم .xlsx و .csv):</strong><br>'
-                    . '• ضع أسماء الأعمدة في <strong>الصف الأول</strong> من ملف الإكسيل (مثلاً: <code>sku</code> = رمز المنتج، <code>name_ar</code> = الاسم عربي، <code>name_en</code> = الاسم إنجليزي، <code>price</code> = السعر، <code>stock</code> = الكمية، <code>size</code> = الحجم، <code>category_name</code> = القسم الرئيسي، <code>brand_name</code> = الماركة).<br>'
-                    . '• <strong>للإضافة الجديدة:</strong> يكفي <code>name_ar</code> و<code>price</code> (وسيتم تعبئة أي حقول مطلوبة ناقصة بأمان تلقائيًا).<br>'
-                    . '• <strong>لتحديث منتج موجود (السعر أو الكمية فقط):</strong> ضع <code>sku</code> مع الأعمدة المراد تحديثها فقط، ولن يتم مسح باقي بيانات المنتج.<br>'
-                    . '• لو ملفك بأسماء أعمدة مختلفة، عدّل أسماء المفاتيح من القسم بالأسفل.'
-                : '<strong>Import Guide (supports .xlsx &amp; .csv):</strong><br>'
-                    . '• Put column headers in <strong>Row 1</strong> (e.g., <code>sku</code>, <code>name_ar</code>, <code>name_en</code>, <code>price</code>, <code>stock</code>, <code>size</code>, <code>category_name</code>, <code>brand_name</code>).<br>'
-                    . '• <strong>New items:</strong> Only <code>name_ar</code> and <code>price</code> are required; missing DB defaults are populated safely.<br>'
-                    . '• <strong>Updating existing SKUs (e.g. price/stock only):</strong> Provide <code>sku</code> + changed columns only; existing fields stay untouched.')
-            . '</div>';
-
         $fields = self::getResourceFields($resourceName);
+        $instructionsHtml = self::buildImportGuideHtml($resourceName, $fields, $isAr);
 
         return Action::make('import_excel')
             ->label($label)
             ->icon('heroicon-o-document-arrow-up')
             ->color('info')
+            ->modalWidth('4xl')
             ->form([
                 Placeholder::make('import_instructions')
                     ->label('')
@@ -403,5 +391,89 @@ class FilamentExportHelper
                     ->success()
                     ->send();
             });
+    }
+
+    /**
+     * Build a clear, resource-specific Excel column guide + downloadable CSV template link for Dashboard users.
+     */
+    public static function buildImportGuideHtml(string $resourceName, array $fields, bool $isAr): string
+    {
+        $templateKeys = $resourceName === 'products'
+            ? ['sku', 'name_ar', 'name_en', 'price', 'stock', 'size', 'category_name', 'sub_category_name', 'brand_name', 'sensitive_eligible', 'status', 'description_ar', 'description_en', 'ingredients_ar', 'how_to_use_ar']
+            : array_keys($fields);
+
+        $sampleValues = [
+            'sku'                => 'KC0999',
+            'name_ar'            => 'كريم مرطب تجريبي',
+            'name_en'            => 'Sample Hydrating Cream',
+            'price'              => '9.500',
+            'stock'              => '25',
+            'size'               => '50ml',
+            'category_name'      => 'Moisturizers',
+            'sub_category_name'  => 'Gel Cream',
+            'brand_name'         => 'COSRX',
+            'sensitive_eligible' => '1',
+            'status'             => 'active',
+            'description_ar'     => 'وصف تجريبي للمنتج',
+            'description_en'     => 'Sample product description',
+            'ingredients_ar'     => 'ماء، غليسرين، بانثينول',
+            'how_to_use_ar'      => 'يوضع صباحًا ومساءً على بشرة نظيفة.',
+        ];
+
+        $csvEscape = static fn (string $v): string => '"' . str_replace('"', '""', $v) . '"';
+        $csvHeaderLine = implode(',', array_map($csvEscape, $templateKeys));
+        $csvSampleLine = implode(',', array_map(static fn (string $k): string => $csvEscape($sampleValues[$k] ?? ''), $templateKeys));
+        $csvPayload = "\xEF\xBB\xBF" . $csvHeaderLine . "\r\n" . $csvSampleLine . "\r\n";
+        $dataUri = 'data:text/csv;charset=utf-8;base64,' . base64_encode($csvPayload);
+        $downloadName = "kcode_{$resourceName}_template.csv";
+
+        $rowsHtml = '';
+        foreach ($fields as $key => $def) {
+            $label = htmlspecialchars($isAr ? ($def['label_ar'] ?? $key) : ($def['label_en'] ?? $key), ENT_QUOTES, 'UTF-8');
+            $aliases = array_slice($def['aliases'] ?? [], 0, 4);
+            $aliasText = htmlspecialchars(implode('، ', $aliases), ENT_QUOTES, 'UTF-8');
+            $reqBadge = !empty($def['required'])
+                ? '<span style="color:#f59e0b;font-weight:700;">' . ($isAr ? 'مطلوب للإضافة' : 'Required') . '</span>'
+                : '<span style="color:#9ca3af;">' . ($isAr ? 'اختياري' : 'Optional') . '</span>';
+
+            $rowsHtml .= '<tr style="border-bottom:1px solid rgba(255,255,255,0.08);">'
+                . '<td style="padding:6px 8px;font-family:monospace;color:#34d399;white-space:nowrap;direction:ltr;">' . htmlspecialchars($key, ENT_QUOTES, 'UTF-8') . '</td>'
+                . '<td style="padding:6px 8px;">' . $label . '</td>'
+                . '<td style="padding:6px 8px;font-size:12px;color:#cbd5e1;">' . $aliasText . '</td>'
+                . '<td style="padding:6px 8px;font-size:12px;white-space:nowrap;">' . $reqBadge . '</td>'
+                . '</tr>';
+        }
+
+        $intro = $isAr
+            ? '<strong>دليل تجهيز ملف الإكسيل (يدعم .xlsx و .csv):</strong><br>'
+                . '• اكتب اسم العمود في <strong>الصف الأول</strong> كما هو موضح بالجدول (أو بأي اسم بديل مثل <code>كود</code> = <code>sku</code>، <code>الاسم</code> = <code>name_ar</code>، <code>السعر</code> = <code>price</code>).<br>'
+                . '• <strong>إضافة منتج جديد:</strong> يكفي على الأقل <code>name_ar</code> و<code>price</code> (و<code>sku</code> لو متوفر)، والباقي اختياري.<br>'
+                . '• <strong>تحديث سعر أو كمية منتج موجود:</strong> ارفع شيت فيه <code>sku</code> + الأعمدة التي تغيرها فقط بدون حذف باقي البيانات.'
+            : '<strong>Excel Setup Guide (supports .xlsx &amp; .csv):</strong><br>'
+                . '• Put column headers in <strong>Row 1</strong> using the key names below (or recognized aliases).<br>'
+                . '• <strong>New items:</strong> Only <code>name_ar</code> and <code>price</code> are required.<br>'
+                . '• <strong>Partial update:</strong> Provide <code>sku</code> + only the fields you want to update.';
+
+        $btnLabel = $isAr ? '⬇ تنزيل ملف نموذجي جاهز (.csv يفتح في Excel)' : '⬇ Download Ready Excel Template (.csv)';
+        $colHeaderKey = $isAr ? 'اسم العمود (الصف 1)' : 'Header Key (Row 1)';
+        $colHeaderMeaning = $isAr ? 'المعنى / الشرح' : 'Meaning';
+        $colHeaderAliases = $isAr ? 'أسماء بديلة مقبولة تلقائياً' : 'Auto-Matched Aliases';
+        $colHeaderReq = $isAr ? 'الحالة' : 'Rule';
+
+        return '<div style="background:#1e1e2e;padding:14px;border-radius:10px;border-left:4px solid #10b981;color:#e2e8f0;font-size:13px;line-height:1.7;">'
+            . '<div style="margin-bottom:10px;">' . $intro . '</div>'
+            . '<div style="margin-bottom:12px;">'
+            . '<a href="' . $dataUri . '" download="' . $downloadName . '" style="display:inline-block;background:#10b981;color:#0f172a;font-weight:700;padding:6px 12px;border-radius:6px;text-decoration:none;font-size:12.5px;">' . $btnLabel . '</a>'
+            . '</div>'
+            . '<div style="max-height:220px;overflow-y:auto;border:1px solid rgba(255,255,255,0.1);border-radius:8px;background:rgba(15,23,42,0.55);">'
+            . '<table style="width:100%;border-collapse:collapse;text-align:' . ($isAr ? 'right' : 'left') . ';font-size:12.5px;">'
+            . '<thead style="position:sticky;top:0;background:#0f172a;color:#94a3b8;"><tr>'
+            . '<th style="padding:7px 8px;">' . $colHeaderKey . '</th>'
+            . '<th style="padding:7px 8px;">' . $colHeaderMeaning . '</th>'
+            . '<th style="padding:7px 8px;">' . $colHeaderAliases . '</th>'
+            . '<th style="padding:7px 8px;">' . $colHeaderReq . '</th>'
+            . '</tr></thead>'
+            . '<tbody>' . $rowsHtml . '</tbody>'
+            . '</table></div></div>';
     }
 }
