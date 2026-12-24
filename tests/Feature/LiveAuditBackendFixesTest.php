@@ -1170,6 +1170,34 @@ class LiveAuditBackendFixesTest extends TestCase
             ->assertSee('estimated_delivery_en');
     }
 
+    public function test_filament_panel_blade_hooks_background_actions_and_products_pages_render_cleanly(): void
+    {
+        $logoHtml = view('filament.hooks.brand_logo')->render();
+        $themeHtml = view('filament.hooks.panel_theme')->render();
+
+        $this->assertStringContainsString('<svg', $logoHtml);
+        $this->assertStringContainsString('<style>', $themeHtml);
+        $this->assertStringContainsString('29LT Zarid Sans AL', $themeHtml);
+
+        $this->assertInstanceOf(\Filament\Actions\Action::class, \App\Helpers\FilamentImageHelper::makeRemoveBackgroundAction());
+        $this->assertInstanceOf(\Filament\Actions\BulkAction::class, \App\Helpers\FilamentImageHelper::makeRemoveBackgroundBulkAction());
+        $this->assertInstanceOf(\Filament\Actions\Action::class, \App\Helpers\FilamentImageHelper::makeBulkRemoveBackgroundHeaderAction(Product::class));
+
+        $this->get('/admin/login')->assertOk()->assertSee('29LT Zarid Sans AL');
+
+        $admin = User::create([
+            'name'     => 'Panel Admin',
+            'email'    => 'panel-admin@kcode.test',
+            'password' => bcrypt('secret123'),
+            'type'     => 'admin',
+            'status'   => 'active',
+        ]);
+
+        $this->actingAs($admin)->get('/admin/products')->assertOk();
+        $this->actingAs($admin)->get('/admin/products/create')->assertOk();
+        $this->actingAs($admin)->get('/admin/skincare-guide-articles')->assertOk();
+    }
+
     private function createProduct(array $overrides): Product
     {
         return Product::create(array_merge([
