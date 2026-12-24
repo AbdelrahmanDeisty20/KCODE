@@ -156,12 +156,20 @@ class SkinService
                 'threshold'        => 68,
                 'confirm_message'  => $activePreset['confirm_message'],
                 'cta_label'        => $activePreset['cta_label'],
-                'sensitivity_hint' => $isAr
-                    ? 'الحساسية صفة تُضاف إلى نوع بشرتك، وليست نوعاً خامساً.'
-                    : 'Sensitivity is a skin characteristic added to your type, not a fifth skin type.',
-                'bridge_line'      => $isAr
-                    ? 'هذه منتجات تناسب نوع بشرتك. وللحصول على روتين كامل مرتّب بخطواته، ابدأ تحليل بشرتك.'
-                    : 'These products suit your skin type. For a complete step-by-step routine, start your skin analysis.',
+                'sensitivity_hint' => Setting::getForLocale(
+                    'skin_recommendation_sensitivity_hint',
+                    $isAr ? 'ar' : 'en',
+                    $isAr
+                        ? 'الحساسية صفة تُضاف إلى نوع بشرتك، وليست نوعاً خامساً.'
+                        : 'Sensitivity is a skin characteristic added to your type, not a fifth skin type.'
+                ),
+                'bridge_line'      => Setting::getForLocale(
+                    'skin_recommendation_bridge_line',
+                    $isAr ? 'ar' : 'en',
+                    $isAr
+                        ? 'هذه منتجات تناسب نوع بشرتك. وللحصول على روتين كامل مرتّب بخطواته، ابدأ تحليل بشرتك.'
+                        : 'These products suit your skin type. For a complete step-by-step routine, start your skin analysis.'
+                ),
                 'products'         => $activePreset['products'],
                 'presets'          => $presets,
             ],

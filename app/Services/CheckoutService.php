@@ -15,6 +15,7 @@ use App\Models\State;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Str;
 
 class CheckoutService
@@ -237,7 +238,7 @@ class CheckoutService
                 $termsVersion = trim((string) ($data['terms_version'] ?? Setting::get('terms_legal_version', '') ?? ''));
                 $termsAcceptedAt = ($termsVersion !== '' || !empty($data['terms_accepted'])) ? now() : null;
 
-                $order = Order::create([
+                $orderPayload = [
                     'order_number'         => $orderNumber,
                     'user_id'              => $userId,
                     'user_name'            => $userName,
@@ -257,7 +258,15 @@ class CheckoutService
                     'notes'                => $notes,
                     'terms_version'        => $termsVersion !== '' ? $termsVersion : null,
                     'terms_accepted_at'    => $termsAcceptedAt,
-                ]);
+                ];
+
+                if (Schema::hasColumn('orders', 'estimated_delivery_ar')) {
+                    $customDelivery = trim((string) ($data['estimated_delivery'] ?? ''));
+                    $orderPayload['estimated_delivery_ar'] = $customDelivery !== '' ? $customDelivery : Order::estimatedDeliveryLabel('ar');
+                    $orderPayload['estimated_delivery_en'] = $customDelivery !== '' ? $customDelivery : Order::estimatedDeliveryLabel('en');
+                }
+
+                $order = Order::create($orderPayload);
 
                 // 9. Create Order Items & Decrement Stock
                 foreach ($orderItemsData as $itemData) {

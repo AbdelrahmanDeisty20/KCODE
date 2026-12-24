@@ -270,6 +270,16 @@ class OrderResource extends Resource
                                     ->label('حماية الشحن المجاني (عند تأهّل الطلب >= 25 ر.ع)')
                                     ->helperText('يُبقي الشحن مجانيًا حتى لو انخفضت قيمة الطلب بعد نفاد منتج قبل الشحن.'),
 
+                                Forms\Components\TextInput::make('estimated_delivery_ar')
+                                    ->label('مدة التوصيل المتوقعة (عربي)')
+                                    ->placeholder(fn () => Order::estimatedDeliveryLabel('ar'))
+                                    ->maxLength(255),
+
+                                Forms\Components\TextInput::make('estimated_delivery_en')
+                                    ->label('مدة التوصيل المتوقعة (إنجليزي)')
+                                    ->placeholder(fn () => Order::estimatedDeliveryLabel('en'))
+                                    ->maxLength(255),
+
                                 Forms\Components\Select::make('stockout_resolution')
                                     ->label('معالجة نفاد منتج قبل الشحن')
                                     ->options([

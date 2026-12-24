@@ -3,12 +3,15 @@
 namespace Tests\Feature;
 
 use App\Models\Brand;
+use App\Models\Cart;
+use App\Models\CartItem;
 use App\Models\Category;
 use App\Models\Concern;
 use App\Models\Country;
 use App\Models\City;
 use App\Models\CouponPolicy;
 use App\Models\Ingredient;
+use App\Models\Order;
 use App\Models\PointsProgramPolicy;
 use App\Models\PresetRoutine;
 use App\Models\Product;
@@ -1069,6 +1072,102 @@ class LiveAuditBackendFixesTest extends TestCase
         $this->actingAs($admin)->get('/admin/skin-types')->assertOk()->assertSee($skinType->name_en);
         $this->actingAs($admin)->get('/admin/skin-types/create')->assertOk();
         $this->actingAs($admin)->get("/admin/skin-types/{$skinType->id}/edit")->assertOk();
+    }
+
+    public function test_checkout_and_dashboard_manage_estimated_delivery_and_skin_copy_safely(): void
+    {
+        $this->seed(SettingSeeder::class);
+
+        $country = Country::create(['name_ar' => 'سلطنة عُمان', 'name_en' => 'Oman', 'is_active' => true]);
+        $state = State::create(['country_id' => $country->id, 'name_ar' => 'مسقط', 'name_en' => 'Muscat', 'is_active' => true]);
+        $city = City::create(['country_id' => $country->id, 'state_id' => $state->id, 'name_ar' => 'السيب', 'name_en' => 'Seeb', 'shipping_fee' => 1.85, 'is_active' => true]);
+
+        $brand = Brand::create(['name_en' => 'COSRX', 'name_ar' => 'كوسركس']);
+        $cat = Category::create(['name_en' => 'Cleansers', 'name_ar' => 'غسول']);
+        $sub = SubCategory::create(['name_en' => 'Gel', 'name_ar' => 'جل', 'category_id' => $cat->id]);
+        $product = $this->createProduct([
+            'sku'             => 'DLV001',
+            'name_en'         => 'Gentle Gel',
+            'name_ar'         => 'غسول لطيف',
+            'price'           => 9.0,
+            'category_id'     => $cat->id,
+            'sub_category_id' => $sub->id,
+            'brand_id'        => $brand->id,
+        ]);
+
+        // 1. Checkout succeeds without sending estimated_delivery and snapshots Settings defaults
+        $cart = Cart::create(['session_id' => 'sess-delivery-default']);
+        CartItem::create([
+            'cart_id' => $cart->id, 'product_id' => $product->id,
+            'quantity' => 1, 'unit_price' => 9.0, 'discount_amount' => 0, 'total_price' => 9.0,
+        ]);
+
+        $res = $this->withHeaders(['Accept-Language' => 'en'])
+            ->postJson('/api/checkout', [
+                'session_id'     => 'sess-delivery-default',
+                'user_name'      => 'Noor',
+                'user_phone'     => '91234567',
+                'user_email'     => 'noor@example.com',
+                'country_id'     => $country->id,
+                'state_id'       => $state->id,
+                'city_id'        => $city->id,
+                'address'        => 'Seeb Street',
+                'payment_method' => 'cash',
+                'terms_accepted' => true,
+            ])
+            ->assertCreated();
+
+        $res->assertJsonPath('data.estimated_delivery', '24–48 hours after order confirmation');
+        $order = Order::findOrFail($res->json('data.id'));
+        $this->assertSame('24–48 ساعة بعد تأكيد الطلب', $order->estimated_delivery_ar);
+        $this->assertSame('24–48 hours after order confirmation', $order->estimated_delivery_en);
+
+        // 2. Updating Settings in Dashboard updates Order::estimatedDeliveryLabel() and Skin Recommendation copy
+        Setting::where('key_en', 'estimated_delivery_window')->firstOrFail()->update([
+            'value_ar' => '1–3 أيام عمل',
+            'value_en' => '1–3 business days',
+        ]);
+        Setting::where('key_en', 'skin_recommendation_sensitivity_hint')->firstOrFail()->update([
+            'value_ar' => 'توضيح حساسية مخصص من الداشبورد',
+            'value_en' => 'Custom sensitivity hint from Dashboard',
+        ]);
+        Setting::where('key_en', 'skin_recommendation_bridge_line')->firstOrFail()->update([
+            'value_ar' => 'رسالة انتقال مخصصة من الداشبورد',
+            'value_en' => 'Custom bridge line from Dashboard',
+        ]);
+
+        $this->assertSame('1–3 أيام عمل', Order::estimatedDeliveryLabel('ar'));
+        $this->assertSame('1–3 business days', Order::estimatedDeliveryLabel('en'));
+
+        $recEn = $this->withHeaders(['Accept-Language' => 'en'])
+            ->getJson('/api/skin-types/recommendations')
+            ->assertOk()
+            ->json('data');
+        $this->assertSame('Custom sensitivity hint from Dashboard', $recEn['sensitivity_hint']);
+        $this->assertSame('Custom bridge line from Dashboard', $recEn['bridge_line']);
+
+        // 3. Per-order override in Dashboard Order edit page & Filament rendering
+        $order->update([
+            'estimated_delivery_ar' => 'توصيل خاص خلال 48 ساعة',
+            'estimated_delivery_en' => 'Custom delivery within 48 hours',
+        ]);
+
+        $this->assertSame('توصيل خاص خلال 48 ساعة', $order->fresh()->resolveEstimatedDelivery('ar'));
+        $this->assertSame('Custom delivery within 48 hours', $order->fresh()->resolveEstimatedDelivery('en'));
+
+        $admin = User::create([
+            'name'     => 'Order Admin',
+            'email'    => 'order-admin@kcode.test',
+            'password' => bcrypt('secret123'),
+            'type'     => 'admin',
+            'status'   => 'active',
+        ]);
+
+        $this->actingAs($admin)
+            ->get("/admin/orders/{$order->id}/edit")
+            ->assertOk()
+            ->assertSee('estimated_delivery_ar')
+            ->assertSee('estimated_delivery_en');
     }
 
     private function createProduct(array $overrides): Product

@@ -21,6 +21,8 @@ class Order extends Model
         'discount_amount',
         'shipping_fee',
         'free_shipping_locked',
+        'estimated_delivery_ar',
+        'estimated_delivery_en',
         'stockout_resolution',
         'total',
         'coupon_code',
@@ -76,14 +78,30 @@ class Order extends Model
     }
 
     /**
+     * Resolve localized estimated delivery window for this order (order override -> Dashboard Setting -> default).
+     */
+    public function resolveEstimatedDelivery(?string $locale = null): string
+    {
+        $isAr = str_starts_with(strtolower($locale ?: app()->getLocale()), 'ar');
+        $orderValue = trim((string) ($isAr ? ($this->estimated_delivery_ar ?? '') : ($this->estimated_delivery_en ?? '')));
+
+        if ($orderValue !== '') {
+            return $orderValue;
+        }
+
+        return self::estimatedDeliveryLabel($locale);
+    }
+
+    /**
      * Localized estimated delivery window for order confirmation and invoice responses.
      */
     public static function estimatedDeliveryLabel(?string $locale = null): string
     {
-        $isAr = str_starts_with(strtolower($locale ?: app()->getLocale()), 'ar');
-
-        return $isAr
+        $resolvedLocale = str_starts_with(strtolower($locale ?: app()->getLocale()), 'ar') ? 'ar' : 'en';
+        $default = $resolvedLocale === 'ar'
             ? '24–48 ساعة بعد تأكيد الطلب'
             : '24–48 hours after order confirmation';
+
+        return Setting::getForLocale('estimated_delivery_window', $resolvedLocale, $default);
     }
 }

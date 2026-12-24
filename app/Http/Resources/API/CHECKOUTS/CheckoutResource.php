@@ -31,7 +31,7 @@ class CheckoutResource extends JsonResource
             'discount_amount'      => (float) $this->discount_amount,
             'shipping_fee'         => (float) $this->shipping_fee,
             'free_shipping_locked' => (bool) $this->free_shipping_locked,
-            'estimated_delivery'   => \App\Models\Order::estimatedDeliveryLabel(),
+            'estimated_delivery'   => $this->resolveEstimatedDelivery(),
             'stockout_resolution'  => $this->stockout_resolution,
             'total'                => (float) $this->total,
             'coupon_code'          => $this->coupon_code,

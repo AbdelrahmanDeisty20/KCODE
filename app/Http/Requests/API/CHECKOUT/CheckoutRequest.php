@@ -70,9 +70,10 @@ class CheckoutRequest extends FormRequest
             'session_id'     => ['nullable', 'string'],
             'coupon_code'    => ['nullable', 'string'],
             'notes'          => ['nullable', 'string', 'max:1000'],
-            'terms_version'  => ['nullable', 'string', 'max:64'],
-            'terms_accepted' => ['nullable', 'boolean'],
-            'payment_method' => ['required', 'string', 'in:cash'],
+            'terms_version'      => ['nullable', 'string', 'max:64'],
+            'terms_accepted'     => ['nullable', 'boolean'],
+            'estimated_delivery' => ['nullable', 'string', 'max:255'],
+            'payment_method'     => ['required', 'string', 'in:cash'],
         ];
     }
 

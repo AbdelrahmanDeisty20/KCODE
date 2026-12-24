@@ -436,6 +436,24 @@ class SettingSeeder extends Seeder
                     ['key' => 'over_13', 'min' => 13, 'max' => null, 'label_ar' => 'أكثر من 13 ر.ع', 'label_en' => 'Over 13 OMR'],
                 ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES),
             ],
+            [
+                'key_ar' => 'مدة التوصيل المتوقعة للطلبات',
+                'key_en' => 'estimated_delivery_window',
+                'value_ar' => '24–48 ساعة بعد تأكيد الطلب',
+                'value_en' => '24–48 hours after order confirmation',
+            ],
+            [
+                'key_ar' => 'توضيح الحساسية في ترشيحات الرئيسية',
+                'key_en' => 'skin_recommendation_sensitivity_hint',
+                'value_ar' => 'الحساسية صفة تُضاف إلى نوع بشرتك، وليست نوعاً خامساً.',
+                'value_en' => 'Sensitivity is a skin characteristic added to your type, not a fifth skin type.',
+            ],
+            [
+                'key_ar' => 'جملة الانتقال لتحليل البشرة في الرئيسية',
+                'key_en' => 'skin_recommendation_bridge_line',
+                'value_ar' => 'هذه منتجات تناسب نوع بشرتك. وللحصول على روتين كامل مرتّب بخطواته، ابدأ تحليل بشرتك.',
+                'value_en' => 'These products suit your skin type. For a complete step-by-step routine, start your skin analysis.',
+            ],
         ];
     }
 }
