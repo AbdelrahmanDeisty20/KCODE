@@ -49,7 +49,6 @@ return [
 | `app/Models/` & `app/Traits/` | Eloquent models and shared presentation/localization traits (`HasProductLocalization`, `HasProductPresentation`, `HasProductUsagePresentation`, `PreservesPolicyContentMetadata`, `ApiResponse`). |
 | `app/Observers/` & `app/Support/` | Automatic cache invalidation observers (`StaticCacheObserver`, model observers) and shared utilities (`StaticCache`, `BilingualText`, `ImageDownloader`, `OrderMailHelper`). |
 | `database/seeders/` | Master seeders and data-sync seeders (uses `exicel/kcode_products.json` for catalog sync). |
-| `KCODE.postman_collection.json` | Postman API collection & local environment (`KCODE_Local.postman_environment.json`). |
 
 ---
 
