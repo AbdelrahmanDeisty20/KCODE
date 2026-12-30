@@ -52,7 +52,7 @@ class ReviewSeeder extends Seeder
 
         // Remove legacy dummy test users (including spaced variants like 'S aeed') and their reviews
         $dummyUsers = User::whereIn('email', ['user1@example.com', 'user2@example.com', 'user3@example.com'])
-            ->orWhereIn('name', ['John Doe', 'Saeed', 'S aeed', 'فريق KCODE', 'Abdelrahman Eldeisty Hamed'])
+            ->orWhereIn('name', ['John Doe', 'Saeed', 'S aeed', 'فريق KCODE', 'Demo Reviewer'])
             ->orWhereRaw("LOWER(REPLACE(COALESCE(name, ''), ' ', '')) = ?", ['saeed'])
             ->get();
 
