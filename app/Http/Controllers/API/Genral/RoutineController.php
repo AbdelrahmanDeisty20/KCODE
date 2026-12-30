@@ -3,11 +3,15 @@
 namespace App\Http\Controllers\API\Genral;
 
 use App\Http\Controllers\Controller;
-use App\Services\RoutineService;
-use App\Http\Resources\API\QUIZ\FinalRoutineResource;
-use App\Http\Resources\API\QUIZ\RoutineResource;
+use App\Http\Requests\API\ROUTINES\ConfirmRoutineRequest;
+use App\Http\Requests\API\ROUTINES\DeleteRoutineRequest;
+use App\Http\Requests\API\ROUTINES\RemoveProductRequest;
+use App\Http\Requests\API\ROUTINES\SelectAlternativeRequest;
 use App\Http\Resources\API\PRODUCT\ProductListResource;
+use App\Http\Resources\API\QUIZ\RoutineResource;
+use App\Services\RoutineService;
 use App\Traits\ApiResponse;
+use Illuminate\Http\Request;
 
 class RoutineController extends Controller
 {
@@ -23,7 +27,7 @@ class RoutineController extends Controller
     /**
      * Get user's saved routine.
      */
-    public function getRoutine(\Illuminate\Http\Request $request)
+    public function getRoutine(Request $request)
     {
         $routineId = $request->query('routine_id') ?? $request->input('routine_id');
         $result = $this->routineService->getUserRoutine($routineId ? (int) $routineId : null);
@@ -51,7 +55,7 @@ class RoutineController extends Controller
     /**
      * Save/finalize routine to user account by routine_id.
      */
-    public function saveFinalRoutine(\App\Http\Requests\API\ROUTINES\ConfirmRoutineRequest $request)
+    public function saveFinalRoutine(ConfirmRoutineRequest $request)
     {
         $result = $this->routineService->saveFinalRoutine((int) $request->routine_id);
 
@@ -66,7 +70,7 @@ class RoutineController extends Controller
     /**
      * Select/replace product in routine with an alternative.
      */
-    public function selectAlternative(\App\Http\Requests\API\ROUTINES\SelectAlternativeRequest $request)
+    public function selectAlternative(SelectAlternativeRequest $request)
     {
         $result = $this->routineService->selectAlternativeProduct(
             $request->routine_step_id,
@@ -102,7 +106,7 @@ class RoutineController extends Controller
     /**
      * Delete/reset routine by routine_id.
      */
-    public function deleteRoutine(\App\Http\Requests\API\ROUTINES\DeleteRoutineRequest $request)
+    public function deleteRoutine(DeleteRoutineRequest $request)
     {
         $result = $this->routineService->deleteRoutine((int) $request->routine_id);
 
@@ -117,7 +121,7 @@ class RoutineController extends Controller
     /**
      * Remove a single product from the specified routine by routine_id.
      */
-    public function removeProduct(\App\Http\Requests\API\ROUTINES\RemoveProductRequest $request)
+    public function removeProduct(RemoveProductRequest $request)
     {
         $result = $this->routineService->removeProduct(
             (int) $request->product_id,

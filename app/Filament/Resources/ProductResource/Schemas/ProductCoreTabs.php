@@ -3,11 +3,8 @@
 namespace App\Filament\Resources\ProductResource\Schemas;
 
 use App\Models\Product;
-use Filament\Actions;
 use Filament\Forms;
 use Filament\Schemas\Components;
-use Filament\Tables;
-use Filament\Tables\Table;
 class ProductCoreTabs
 {
     /**

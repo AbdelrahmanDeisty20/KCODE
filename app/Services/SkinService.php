@@ -2,7 +2,6 @@
 
 namespace App\Services;
 
-use App\Http\Resources\API\CATEGORY\SkinTypeResource;
 use App\Models\Product;
 use App\Models\Setting;
 use App\Models\SkinType;

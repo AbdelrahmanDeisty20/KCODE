@@ -4,9 +4,7 @@ namespace App\Http\Controllers\API\Genral;
 
 use App\Http\Controllers\Controller;
 use App\Services\GoalService;
-use App\Services\RoutineService;
 use App\Traits\ApiResponse;
-use Illuminate\Http\Request;
 
 class RoutineGoalController extends Controller
 {

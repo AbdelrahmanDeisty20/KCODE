@@ -6,10 +6,6 @@ use App\Models\Product;
 use App\Services\Quiz\R479DatasetLoader;
 use App\Services\Quiz\R479ScheduleBuilder;
 use App\Services\Quiz\R479SupplementSelector;
-use App\Models\ProductRecommendationRule;
-use App\Models\QuizEngineConfig;
-use App\Models\Setting;
-use App\Support\StaticCache;
 
 class R479EngineService
 {

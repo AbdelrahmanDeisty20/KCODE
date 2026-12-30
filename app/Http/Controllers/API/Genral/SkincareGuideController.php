@@ -6,7 +6,6 @@ use App\Http\Controllers\Controller;
 use App\Http\Resources\API\SkincareGuide\SkincareGuideArticleDetailsResource;
 use App\Http\Resources\API\SkincareGuide\SkincareGuideArticleListResource;
 use App\Http\Resources\API\SkincareGuide\SkincareGuideSettingResource;
-use App\Models\SkincareGuideArticle;
 use App\Services\SkincareGuideService;
 use App\Traits\ApiResponse;
 use Illuminate\Http\JsonResponse;
@@ -38,34 +37,18 @@ class SkincareGuideController extends Controller
 
         $payload = $result['data'];
         $settings = $payload['settings'];
-        $articles = $payload['articles'];
-        $allArticles = $payload['all_articles'];
-
-        $grouped = [
-            'highlights'    => SkincareGuideArticleListResource::collection(
-                $allArticles->where('home_section', 'highlights')->values()
-            ),
-            'labels'        => SkincareGuideArticleListResource::collection(
-                $allArticles->where('home_section', 'labels')->values()
-            ),
-            'daily_routine' => SkincareGuideArticleListResource::collection(
-                $allArticles->where('home_section', 'daily_routine')->values()
-            ),
-        ];
-
-        $hasOtherSection = $allArticles->filter(
-            fn (SkincareGuideArticle $a) => !in_array($a->home_section, ['featured', 'highlights', 'labels', 'daily_routine'], true)
+        $sections = $this->guideService->groupHomeSections($payload['all_articles']);
+        $grouped = array_map(
+            fn ($collection) => SkincareGuideArticleListResource::collection($collection),
+            $sections
         );
-        if ($hasOtherSection->isNotEmpty()) {
-            $grouped['more'] = SkincareGuideArticleListResource::collection($hasOtherSection->values());
-        }
 
         return $this->success([
             'guide'        => $settings ? new SkincareGuideSettingResource($settings) : null,
             'active_topic' => $payload['active_topic'],
             'featured'     => $payload['featured'] ? new SkincareGuideArticleListResource($payload['featured']) : null,
             'sections'     => $grouped,
-            'articles'     => SkincareGuideArticleListResource::collection($articles),
+            'articles'     => SkincareGuideArticleListResource::collection($payload['articles']),
         ], $result['message']);
     }
 

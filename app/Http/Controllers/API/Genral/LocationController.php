@@ -3,9 +3,6 @@
 namespace App\Http\Controllers\API\Genral;
 
 use App\Http\Controllers\Controller;
-use App\Http\Resources\API\LOCATION\CountryResource;
-use App\Http\Resources\API\LOCATION\StateResource;
-use App\Http\Resources\API\LOCATION\CityResource;
 use App\Services\LocationService;
 use App\Traits\ApiResponse;
 

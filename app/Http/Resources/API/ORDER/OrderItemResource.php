@@ -2,7 +2,6 @@
 
 namespace App\Http\Resources\API\ORDER;
 
-use App\Http\Resources\API\ADDRESS\AddressResource;
 use App\Http\Resources\API\PRODUCT\ProductListResource;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;

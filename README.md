@@ -1,58 +1,85 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# KCODE Backend & Admin Platform
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Laravel 13 + Filament v5 backend powering the **KCODE** Korean skincare storefront API, R479 skin-quiz & routine recommendation engine, Oman COD checkout & loyalty system, Skincare Guide, Blog, AI Chatbot, and Admin Dashboard.
 
-## About Laravel
+---
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Architecture Overview
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+The API follows a clean, thin-controller service pattern (as exemplified by `BrandController` + `BrandService`):
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
-
-## Learning Laravel
-
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
-
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
-
-```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+```text
+routes/api.php
+  └─▶ Middleware (SetLang, rate limiters, Sanctum / CheckBlogAuthor)
+        └─▶ FormRequest (app/Http/Requests/API/*)
+              └─▶ Thin Controller (app/Http/Controllers/API/* + ApiResponse trait)
+                    └─▶ Service (app/Services/*)
+                          ├─▶ Eloquent Models + Observers (StaticCache invalidation)
+                          └─▶ JsonResource (app/Http/Resources/API/*)
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+### Standard Service Response Contract
+Services typically return an associative envelope consumed by controllers via `App\Traits\ApiResponse`:
 
-## Contributing
+```php
+return [
+    'status'  => true|false,
+    'message' => __('messages....'),
+    'data'    => $payload,
+    'code'    => 200|4xx, // optional HTTP error code
+];
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+---
 
-## Code of Conduct
+## Folder Map (`app/` & Root)
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+| Path | Purpose |
+|---|---|
+| `app/Http/Controllers/API/` | Storefront REST controllers grouped into `AUHT/`, `Blog/`, and `Genral/` *(note: legacy folder spellings `AUHT` and `Genral` are intentionally kept to avoid breaking route/PSR-4 references)*. |
+| `app/Http/Controllers/Admin/` | Admin-specific HTTP endpoints (e.g., `AdminFcmTokenController` for FCM web push). |
+| `app/Http/Requests/API/` | Request validation classes (`CART/`, `CHECKOUT/`, `QUIZ/`, `ROUTINES/`, `Blog/`, etc.). |
+| `app/Http/Resources/API/` | API response transformers mirroring frontend contracts. |
+| `app/Services/` | Domain business logic (`ProductService`, `CartService`, `CheckoutService`, `OrderService`, `BlogService`, `SkincareGuideService`, `LoyaltyService`, `GroqChatService`, etc.). |
+| `app/Services/Quiz/` | R479 recommendation submodules (`QuizAnswerResolver`, `QuizDiagnosisService`, `R479DatasetLoader`, `R479ScheduleBuilder`, `R479SupplementSelector`) orchestrated by `R479EngineService` and `QuizService`. |
+| `app/Services/Routine/` | Preset routine builders & usage localization (`PresetRoutineService`, `PresetRoutineUsageLocalizer`). |
+| `app/Services/Product/` | Search query builder helpers (`ProductSearchBuilder`). |
+| `app/Filament/` | Filament v5 admin panel (`AdminPanelProvider`, Resources, Pages, Widgets). Large form/table definitions are split into modular classes under `app/Filament/Resources/*/Schemas/` (e.g., `ProductResource/Schemas/*`, `SkincareGuideArticleResource/Schemas/*`). |
+| `app/Helpers/` | Filament Excel import/export, background-remover actions, spreadsheet reader, and image helpers. |
+| `app/Models/` & `app/Traits/` | Eloquent models and shared presentation/localization traits (`HasProductLocalization`, `HasProductPresentation`, `HasProductUsagePresentation`, `PreservesPolicyContentMetadata`, `ApiResponse`). |
+| `app/Observers/` & `app/Support/` | Automatic cache invalidation observers (`StaticCacheObserver`, model observers) and shared utilities (`StaticCache`, `BilingualText`, `ImageDownloader`, `OrderMailHelper`). |
+| `database/seeders/` | Master seeders and data-sync seeders (uses `exicel/kcode_products.json` for catalog sync). |
+| `KCODE.postman_collection.json` | Postman API collection & local environment (`KCODE_Local.postman_environment.json`). |
 
-## Security Vulnerabilities
+---
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## Core Conventions
 
-## License
+1. **Bilingual Localization (`ar` / `en`)**:
+   - `App\Http\Middleware\SetLang` resolves locale from `Accept-Language`, `lang` header, or `?lang=` query param.
+   - Product & guide text helpers live in `App\Support\BilingualText` and `App\Traits\HasProductLocalization`.
+2. **Caching (`StaticCache`)**:
+   - Read-heavy catalog, settings, quiz questions, and guide endpoints cache via `App\Support\StaticCache`.
+   - Model changes in Filament or services flush affected caches through registered observers (`app/Observers/`).
+3. **Authentication & Guest Sessions**:
+   - Authenticated routes use Laravel Sanctum (`auth:sanctum`).
+   - Guest cart, quiz, checkout, and cookie consent endpoints accept an optional `session_id` and merge guest carts automatically on user login/add.
+4. **Scheduled Tasks (`routes/console.php`)**:
+   - Runs queue worker (`everyMinute`), clears expired password resets/Sanctum tokens, and runs `kcode:check-expired-offers` hourly.
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+---
+
+## Local Development & Verification
+
+```bash
+# Install dependencies & run migrations
+composer setup
+
+# Run the full test suite (SQLite in-memory via phpunit.xml)
+php artisan test
+
+# Clear caches after config/route changes
+php artisan optimize:clear
+```
+
+> **Note:** `exicel/` contains `kcode_products.json` required by catalog seeders (`ProductSeeder`, `ConcernSeeder`, `KcodePdpFieldsSeeder`) and performance tests—do not remove it.

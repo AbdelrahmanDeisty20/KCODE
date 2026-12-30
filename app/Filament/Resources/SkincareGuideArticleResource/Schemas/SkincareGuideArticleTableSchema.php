@@ -2,12 +2,9 @@
 
 namespace App\Filament\Resources\SkincareGuideArticleResource\Schemas;
 
-use App\Models\Product;
 use App\Models\SkincareGuideArticle;
 use App\Models\User;
 use Filament\Actions;
-use Filament\Forms;
-use Filament\Schemas\Components;
 use Filament\Tables;
 use Filament\Tables\Table;
 class SkincareGuideArticleTableSchema

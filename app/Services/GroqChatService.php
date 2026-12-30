@@ -3,7 +3,6 @@
 namespace App\Services;
 
 use App\Http\Resources\API\PRODUCT\ProductListResource;
-use App\Models\Category;
 use App\Models\ChatbotMessage;
 use App\Models\Concern;
 use App\Models\Product;

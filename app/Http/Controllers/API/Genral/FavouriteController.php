@@ -4,10 +4,8 @@ namespace App\Http\Controllers\API\Genral;
 
 use App\Http\Controllers\Controller;
 use App\Http\Resources\API\FAVOURITE\FavouriteResource;
-use App\Http\Resources\API\PRODUCT\ProductListResource;
 use App\Services\FavouriteService;
 use App\Traits\ApiResponse;
-use Illuminate\Http\Request;
 
 class FavouriteController extends Controller
 {

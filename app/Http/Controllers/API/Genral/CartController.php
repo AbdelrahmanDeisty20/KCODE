@@ -8,11 +8,10 @@ use App\Http\Requests\API\CART\AddSingleCartRequest;
 use App\Http\Requests\API\CART\GetCartRequest;
 use App\Http\Requests\API\CART\UpdateCartQuantityRequest;
 use App\Http\Requests\API\CART\RemoveCartItemRequest;
-use App\Http\Resources\API\AUHT\UserResource;
-use App\Http\Resources\API\CART\CartItemResource;
 use App\Http\Resources\API\CART\CartResource;
 use App\Services\CartService;
 use App\Traits\ApiResponse;
+use Illuminate\Http\Request;
 
 class CartController extends Controller
 {
@@ -139,7 +138,7 @@ class CartController extends Controller
     /**
      * Clear all items from the cart.
      */
-    public function clearCart(\Illuminate\Http\Request $request)
+    public function clearCart(Request $request)
     {
         $sessionId = $request->query('session_id') ?? $request->input('session_id');
         $result = $this->cartService->clearCart($sessionId);

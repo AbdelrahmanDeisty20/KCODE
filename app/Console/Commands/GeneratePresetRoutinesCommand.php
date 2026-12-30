@@ -6,7 +6,6 @@ use Illuminate\Console\Command;
 use App\Models\PresetRoutine;
 use App\Models\PresetRoutineProduct;
 use App\Models\Product;
-use Illuminate\Support\Facades\Schema;
 
 class GeneratePresetRoutinesCommand extends Command
 {

@@ -4,7 +4,6 @@ namespace App\Services;
 
 use App\Models\User;
 use App\Models\LoyaltyLevel;
-use App\Support\StaticCache;
 
 class LoyaltyService
 {

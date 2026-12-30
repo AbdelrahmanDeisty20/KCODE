@@ -3,11 +3,9 @@
 namespace App\Http\Controllers\API\Genral;
 
 use App\Http\Controllers\Controller;
-use App\Http\Resources\API\ORDER\OrderItemResource;
 use App\Http\Resources\API\ORDER\OrderResource;
 use App\Services\OrderService;
 use App\Traits\ApiResponse;
-use Illuminate\Http\Request;
 
 class OrderController extends Controller
 {

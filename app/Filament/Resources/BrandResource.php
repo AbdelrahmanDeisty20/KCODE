@@ -12,7 +12,6 @@ use Filament\Actions;
 use Filament\Forms;
 use Filament\Tables;
 use BackedEnum;
-use UnitEnum;
 
 class BrandResource extends Resource
 {

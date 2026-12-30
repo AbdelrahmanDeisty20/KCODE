@@ -5,7 +5,6 @@ namespace App\Http\Controllers\API\Genral;
 use App\Http\Controllers\Controller;
 use App\Services\ConcernService;
 use App\Traits\ApiResponse;
-use Illuminate\Http\Request;
 
 class ConcernController extends Controller
 {

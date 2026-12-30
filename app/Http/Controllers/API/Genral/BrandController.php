@@ -6,7 +6,6 @@ use App\Http\Controllers\Controller;
 use App\Http\Resources\API\BRAND\BrandResource;
 use App\Services\BrandService;
 use App\Traits\ApiResponse;
-use Illuminate\Http\Request;
 
 class BrandController extends Controller
 {

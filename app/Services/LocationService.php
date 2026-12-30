@@ -5,7 +5,6 @@ namespace App\Services;
 use App\Http\Resources\API\LOCATION\CityResource;
 use App\Http\Resources\API\LOCATION\CountryResource;
 use App\Http\Resources\API\LOCATION\StateResource;
-use App\Models\Address;
 use App\Models\Country;
 use App\Models\State;
 use App\Models\City;

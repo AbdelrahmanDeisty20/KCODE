@@ -3,8 +3,6 @@
 namespace App\Http\Controllers\API\Genral;
 
 use App\Http\Controllers\Controller;
-use App\Models\QuizQuestion;
-use App\Http\Resources\API\QUIZ\QuizQuestionResource;
 use App\Http\Resources\API\QUIZ\QuizResource;
 use App\Http\Requests\API\QUIZ\EvaluateQuizRequest;
 use App\Services\QuizService;

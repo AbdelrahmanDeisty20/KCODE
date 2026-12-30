@@ -40,6 +40,34 @@ class SkincareGuideService
     ];
 
     /**
+     * Group all active articles into home page sections cleanly for the API resource layer.
+     *
+     * @return array<string, Collection<int, SkincareGuideArticle>>
+     */
+    public function groupHomeSections(Collection $allArticles): array
+    {
+        $grouped = [
+            'highlights'    => $allArticles->where('home_section', 'highlights')->values(),
+            'labels'        => $allArticles->where('home_section', 'labels')->values(),
+            'daily_routine' => $allArticles->where('home_section', 'daily_routine')->values(),
+        ];
+
+        $otherSections = $allArticles->filter(
+            fn (SkincareGuideArticle $article) => !in_array(
+                $article->home_section,
+                ['featured', 'highlights', 'labels', 'daily_routine'],
+                true
+            )
+        );
+
+        if ($otherSections->isNotEmpty()) {
+            $grouped['more'] = $otherSections->values();
+        }
+
+        return $grouped;
+    }
+
+    /**
      * Get the complete Skincare Guide index payload (cached in StaticCache for fast delivery).
      */
     public function getIndex(?string $topic = null, ?string $section = null): array

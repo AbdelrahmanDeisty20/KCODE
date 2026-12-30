@@ -4,8 +4,6 @@ namespace App\Helpers;
 
 use Filament\Actions\Action;
 use Filament\Actions\BulkAction;
-use Filament\Forms\Components\Checkbox;
-use Filament\Forms\Components\CheckboxList;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Placeholder;
 use Filament\Forms\Components\Repeater;
@@ -17,12 +15,8 @@ use Filament\Notifications\Notification;
 use Filament\Tables\Columns\TextColumn;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Schema;
-use Illuminate\Support\HtmlString;
 use Illuminate\Support\Str;
 use App\Support\ImageDownloader;
-use App\Models\Product;
-use App\Models\ProductImage;
-use App\Models\Category;
 
 class FilamentImageHelper
 {

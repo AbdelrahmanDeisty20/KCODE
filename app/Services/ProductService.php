@@ -7,7 +7,6 @@ use App\Models\Setting;
 use App\Services\ActivityLogger;
 use App\Support\StaticCache;
 use App\Services\Product\ProductSearchBuilder;
-use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\Cache;
 
 class ProductService

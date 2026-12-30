@@ -31,77 +31,14 @@ class CartService
         $userId = auth('sanctum')->id();
 
         return DB::transaction(function () use ($productIds, $sessionId, $routineId, $userId, $addQuantity) {
-            // 1. Get or create Cart
-            $cart = null;
-            if ($userId) {
-                $guestCart = !empty($sessionId) ? Cart::where('session_id', $sessionId)->whereNull('user_id')->first() : null;
-                $userCart  = Cart::where('user_id', $userId)->first();
+            $cart = $this->resolveOrMergeCartForAddition($userId, $sessionId);
 
-                if ($guestCart && !$userCart) {
-                    $guestCart->update(['user_id' => $userId]);
-                    $cart = $guestCart;
-                } elseif ($guestCart && $userCart && $guestCart->id !== $userCart->id) {
-                    foreach ($guestCart->items as $gItem) {
-                        $existing = CartItem::where('cart_id', $userCart->id)->where('product_id', $gItem->product_id)->first();
-                        if ($existing) {
-                            $existing->update(['quantity' => $existing->quantity + $gItem->quantity]);
-                        } else {
-                            $gItem->update(['cart_id' => $userCart->id]);
-                        }
-                    }
-                    $guestCart->delete();
-                    $cart = $userCart;
-                } else {
-                    $cart = $userCart ?? Cart::create([
-                        'user_id'    => $userId,
-                        'session_id' => !empty($sessionId) ? $sessionId : (string) \Illuminate\Support\Str::uuid()
-                    ]);
-                }
-
-                if (empty($cart->session_id)) {
-                    $cart->update(['session_id' => !empty($sessionId) ? $sessionId : (string) \Illuminate\Support\Str::uuid()]);
-                } elseif (!empty($sessionId) && $cart->session_id !== $sessionId) {
-                    $cart->update(['session_id' => $sessionId]);
-                }
-            } elseif (!empty($sessionId)) {
-                $cart = Cart::firstOrCreate(['session_id' => $sessionId]);
-            } else {
-                $sessionId = (string) \Illuminate\Support\Str::uuid();
-                $cart = Cart::create(['session_id' => $sessionId]);
+            $resolvedIds = $this->resolveTargetProductIds($productIds, $routineId, $userId);
+            if (!$resolvedIds['status']) {
+                return $resolvedIds;
             }
 
-            $hasExplicitProductIds = !empty($productIds);
-
-            // 2. Resolve products from routine_id only when caller did not specify product_ids
-            if (!$hasExplicitProductIds && !empty($routineId)) {
-                $routineResult = $this->getRoutineProductIds($routineId, $userId);
-
-                if (!$routineResult['status']) {
-                    return [
-                        'status'  => false,
-                        'message' => $routineResult['message'],
-                        'data'    => [],
-                    ];
-                }
-
-                $routineProductIds = $routineResult['ids'];
-
-                if (empty($routineProductIds)) {
-                    return [
-                        'status'  => false,
-                        'message' => __('messages.no_routine_found'),
-                        'data'    => [],
-                    ];
-                }
-
-                // F07: Idempotent routine handling - clicking add routine again does not fail or duplicate
-                $uniqueRoutineProductIds = array_unique($routineProductIds);
-                $productIds = array_values($uniqueRoutineProductIds);
-            } elseif ($hasExplicitProductIds) {
-                $productIds = array_values(array_unique(array_map('intval', $productIds)));
-            }
-
-            // 3. Validate product IDs exist
+            $productIds = $resolvedIds['ids'];
             if (empty($productIds)) {
                 return [
                     'status'  => false,
@@ -115,110 +52,228 @@ class CartService
 
             if ($products->isEmpty()) {
                 return [
-                    'status' => false,
+                    'status'  => false,
                     'message' => __('messages.no_valid_products_found'),
-                    'data' => [],
+                    'data'    => [],
                 ];
             }
 
-            // 4. Check stock & Race Condition and add products in bulk with discount calculations
-            foreach ($products as $product) {
-                $productName = $lang === 'ar' ? $product->name_ar : $product->name_en;
-
-                if ($product->stock <= 0) {
-                    return [
-                        'status' => false,
-                        'message' => __('messages.product_out_of_stock', ['name' => $productName]),
-                        'data' => [],
-                    ];
-                }
-
-                $existingItem = CartItem::where('cart_id', $cart->id)->where('product_id', $product->id)->first();
-                $currentCartQuantity = $existingItem ? (int)$existingItem->quantity : 0;
-                // F07: Idempotent addition for routines and bulk sets (R479 spec: Math.max(existing, 1))
-                $targetQuantity = $currentCartQuantity > 0 ? max($currentCartQuantity, $addQuantity) : $addQuantity;
-
-                if ($targetQuantity > $product->stock) {
-                    return [
-                        'status' => false,
-                        'message' => __('messages.product_stock_insufficient', [
-                            'name' => $productName,
-                            'stock' => $product->stock
-                        ]),
-                        'data' => [],
-                    ];
-                }
-
-                $unitPrice = (float) $product->price;
-
-                // Calculate active offer discount if exists
-                $activeOffer = $product->offers ? $product->offers->first(function ($offer) {
-                    return $offer->isActive();
-                }) : null;
-
-                $discountPercentage = 0.00;
-                $discountAmount = 0.00;
-                $priceAfterDiscount = 0.00;
-
-                if ($activeOffer) {
-                    $discountPercentage = (float) $activeOffer->discount_percentage;
-                    $discountAmount = round($unitPrice * ($discountPercentage / 100), 2);
-                    $priceAfterDiscount = max(0, round($unitPrice - $discountAmount, 2));
-                }
-
-                $effectivePrice = $priceAfterDiscount > 0 ? $priceAfterDiscount : $unitPrice;
-                $totalPrice = round($effectivePrice * $targetQuantity, 2);
-
-                $itemType = !empty($routineId) ? 'routine' : 'single';
-
-                CartItem::updateOrCreate(
-                    ['cart_id' => $cart->id, 'product_id' => $product->id],
-                    [
-                        'item_type'            => $itemType,
-                        'routine_id'           => $routineId ?: null,
-                        'quantity'             => $targetQuantity,
-                        'unit_price'           => $unitPrice,
-                        'discount_amount'      => $discountAmount,
-                        'discount_percentage'  => $discountPercentage,
-                        'price_after_discount' => $priceAfterDiscount,
-                        'total_price'          => $totalPrice,
-                    ]
-                );
+            if ($error = $this->upsertCartProducts($cart, $products, $addQuantity, $routineId, $lang)) {
+                return $error;
             }
 
-            $user = auth('sanctum')->user() ?? auth()->user();
-            $clientName = $user?->name ?? 'زائر المتجر';
-            if (!empty($routineId)) {
-                $count = count($productIds);
-                ActivityLogger::log(
-                    event: 'cart_added',
-                    description: "قام العميل/الزائر [{$clientName}] بإضافة روتين كامل ({$count} منتجات) إلى سلة التسوق",
-                    subjectType: 'Cart',
-                    subjectId: $cart->id,
-                    newValues: ['routine_id' => $routineId, 'items_count' => $count],
-                    userId: $user?->id,
-                    userName: $clientName
-                );
-            } else {
-                $firstProd = Product::find($productIds[0] ?? null);
-                $pName = $firstProd?->name_ar ?: ($firstProd?->name_en ?: 'منتج');
-                ActivityLogger::log(
-                    event: 'cart_added',
-                    description: "قام العميل/الزائر [{$clientName}] بإضافة المنتج [{$pName}] (كمية: {$addQuantity}) إلى سلة التسوق",
-                    subjectType: 'Cart',
-                    subjectId: $cart->id,
-                    newValues: ['product_id' => $firstProd?->id, 'sku' => $firstProd?->sku, 'quantity' => $addQuantity],
-                    userId: $user?->id,
-                    userName: $clientName
-                );
-            }
+            $this->logCartAddition($cart, $products, $productIds, $routineId, $addQuantity);
 
             return [
-                'status' => true,
+                'status'  => true,
                 'message' => __('messages.products_added_to_cart_successfully'),
-                'data' => $cart->fresh(['items.product.brand', 'items.product.offers', 'items.routine', 'user']),
+                'data'    => $cart->fresh(['items.product.brand', 'items.product.offers', 'items.routine', 'user']),
             ];
         });
+    }
+
+    /**
+     * Resolve the active user/guest cart and merge guest items into the authenticated user's cart if needed.
+     */
+    private function resolveOrMergeCartForAddition(?int $userId, ?string $sessionId): Cart
+    {
+        if (!$userId) {
+            return !empty($sessionId)
+                ? Cart::firstOrCreate(['session_id' => $sessionId])
+                : Cart::create(['session_id' => (string) \Illuminate\Support\Str::uuid()]);
+        }
+
+        $guestCart = !empty($sessionId)
+            ? Cart::where('session_id', $sessionId)->whereNull('user_id')->first()
+            : null;
+        $userCart = Cart::where('user_id', $userId)->first();
+
+        if ($guestCart && !$userCart) {
+            $guestCart->update(['user_id' => $userId]);
+            $cart = $guestCart;
+        } elseif ($guestCart && $userCart && $guestCart->id !== $userCart->id) {
+            foreach ($guestCart->items as $gItem) {
+                $existing = CartItem::where('cart_id', $userCart->id)
+                    ->where('product_id', $gItem->product_id)
+                    ->first();
+
+                if ($existing) {
+                    $existing->update(['quantity' => $existing->quantity + $gItem->quantity]);
+                } else {
+                    $gItem->update(['cart_id' => $userCart->id]);
+                }
+            }
+            $guestCart->delete();
+            $cart = $userCart;
+        } else {
+            $cart = $userCart ?? Cart::create([
+                'user_id'    => $userId,
+                'session_id' => !empty($sessionId) ? $sessionId : (string) \Illuminate\Support\Str::uuid(),
+            ]);
+        }
+
+        if (empty($cart->session_id)) {
+            $cart->update(['session_id' => !empty($sessionId) ? $sessionId : (string) \Illuminate\Support\Str::uuid()]);
+        } elseif (!empty($sessionId) && $cart->session_id !== $sessionId) {
+            $cart->update(['session_id' => $sessionId]);
+        }
+
+        return $cart;
+    }
+
+    /**
+     * Normalize explicit product IDs or resolve them from the target routine.
+     */
+    private function resolveTargetProductIds(array $productIds, ?int $routineId, ?int $userId): array
+    {
+        if (!empty($productIds)) {
+            return [
+                'status' => true,
+                'ids'    => array_values(array_unique(array_map('intval', $productIds))),
+            ];
+        }
+
+        if (empty($routineId)) {
+            return ['status' => true, 'ids' => []];
+        }
+
+        $routineResult = $this->getRoutineProductIds($routineId, $userId);
+        if (!$routineResult['status']) {
+            return [
+                'status'  => false,
+                'message' => $routineResult['message'],
+                'data'    => [],
+            ];
+        }
+
+        $routineProductIds = $routineResult['ids'];
+        if (empty($routineProductIds)) {
+            return [
+                'status'  => false,
+                'message' => __('messages.no_routine_found'),
+                'data'    => [],
+            ];
+        }
+
+        return [
+            'status' => true,
+            'ids'    => array_values(array_unique($routineProductIds)),
+        ];
+    }
+
+    /**
+     * Validate stock and upsert cart items with active offer pricing. Returns error array on failure.
+     */
+    private function upsertCartProducts(
+        Cart $cart,
+        \Illuminate\Support\Collection $products,
+        int $addQuantity,
+        ?int $routineId,
+        string $lang
+    ): ?array {
+        $itemType = !empty($routineId) ? 'routine' : 'single';
+
+        foreach ($products as $product) {
+            $productName = $lang === 'ar' ? $product->name_ar : $product->name_en;
+
+            if ($product->stock <= 0) {
+                return [
+                    'status'  => false,
+                    'message' => __('messages.product_out_of_stock', ['name' => $productName]),
+                    'data'    => [],
+                ];
+            }
+
+            $existingItem = CartItem::where('cart_id', $cart->id)->where('product_id', $product->id)->first();
+            $currentCartQuantity = $existingItem ? (int) $existingItem->quantity : 0;
+            // F07: Idempotent addition for routines and bulk sets (R479 spec: Math.max(existing, 1))
+            $targetQuantity = $currentCartQuantity > 0 ? max($currentCartQuantity, $addQuantity) : $addQuantity;
+
+            if ($targetQuantity > $product->stock) {
+                return [
+                    'status'  => false,
+                    'message' => __('messages.product_stock_insufficient', [
+                        'name'  => $productName,
+                        'stock' => $product->stock,
+                    ]),
+                    'data'    => [],
+                ];
+            }
+
+            $unitPrice = (float) $product->price;
+            $activeOffer = $product->offers
+                ? $product->offers->first(fn ($offer) => $offer->isActive())
+                : null;
+
+            $discountPercentage = 0.00;
+            $discountAmount = 0.00;
+            $priceAfterDiscount = 0.00;
+
+            if ($activeOffer) {
+                $discountPercentage = (float) $activeOffer->discount_percentage;
+                $discountAmount = round($unitPrice * ($discountPercentage / 100), 2);
+                $priceAfterDiscount = max(0, round($unitPrice - $discountAmount, 2));
+            }
+
+            $effectivePrice = $priceAfterDiscount > 0 ? $priceAfterDiscount : $unitPrice;
+
+            CartItem::updateOrCreate(
+                ['cart_id' => $cart->id, 'product_id' => $product->id],
+                [
+                    'item_type'            => $itemType,
+                    'routine_id'           => $routineId ?: null,
+                    'quantity'             => $targetQuantity,
+                    'unit_price'           => $unitPrice,
+                    'discount_amount'      => $discountAmount,
+                    'discount_percentage'  => $discountPercentage,
+                    'price_after_discount' => $priceAfterDiscount,
+                    'total_price'          => round($effectivePrice * $targetQuantity, 2),
+                ]
+            );
+        }
+
+        return null;
+    }
+
+    /**
+     * Record cart addition in the activity log.
+     */
+    private function logCartAddition(
+        Cart $cart,
+        \Illuminate\Support\Collection $products,
+        array $productIds,
+        ?int $routineId,
+        int $addQuantity
+    ): void {
+        $user = auth('sanctum')->user() ?? auth()->user();
+        $clientName = $user?->name ?? 'زائر المتجر';
+
+        if (!empty($routineId)) {
+            $count = count($productIds);
+            ActivityLogger::log(
+                event: 'cart_added',
+                description: "قام العميل/الزائر [{$clientName}] بإضافة روتين كامل ({$count} منتجات) إلى سلة التسوق",
+                subjectType: 'Cart',
+                subjectId: $cart->id,
+                newValues: ['routine_id' => $routineId, 'items_count' => $count],
+                userId: $user?->id,
+                userName: $clientName
+            );
+
+            return;
+        }
+
+        $firstProd = $products->firstWhere('id', $productIds[0] ?? null) ?? $products->first();
+        $pName = $firstProd?->name_ar ?: ($firstProd?->name_en ?: 'منتج');
+        ActivityLogger::log(
+            event: 'cart_added',
+            description: "قام العميل/الزائر [{$clientName}] بإضافة المنتج [{$pName}] (كمية: {$addQuantity}) إلى سلة التسوق",
+            subjectType: 'Cart',
+            subjectId: $cart->id,
+            newValues: ['product_id' => $firstProd?->id, 'sku' => $firstProd?->sku, 'quantity' => $addQuantity],
+            userId: $user?->id,
+            userName: $clientName
+        );
     }
 
     /**

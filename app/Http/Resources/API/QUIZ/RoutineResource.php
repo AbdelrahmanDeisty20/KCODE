@@ -5,7 +5,6 @@ namespace App\Http\Resources\API\QUIZ;
 use App\Http\Resources\API\PRODUCT\ProductListResource;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
-use App\Http\Resources\API\PRODUCT\ProductResource;
 
 class RoutineResource extends JsonResource
 {

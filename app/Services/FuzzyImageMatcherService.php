@@ -4,9 +4,7 @@ namespace App\Services;
 
 use App\Models\Brand;
 use App\Models\Category;
-use App\Models\Concern;
 use App\Models\Product;
-use App\Models\SkinType;
 use App\Models\SubCategory;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;

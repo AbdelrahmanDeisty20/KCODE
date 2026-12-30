@@ -4,7 +4,6 @@ namespace App\Console\Commands;
 
 use App\Models\Offer;
 use App\Models\Coupon;
-use App\Services\ActivityLogger;
 use Illuminate\Console\Command;
 
 class CheckExpiredOffersCommand extends Command

@@ -4,7 +4,6 @@ namespace App\Filament\Resources;
 
 use App\Filament\Resources\AssessmentResource\Pages;
 use App\Models\Assessment;
-use App\Models\Product;
 use BackedEnum;
 use Filament\Actions;
 use Filament\Forms;

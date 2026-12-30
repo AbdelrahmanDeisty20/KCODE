@@ -2,9 +2,7 @@
 
 namespace App\Http\Resources\API\CHECKOUTS;
 
-use App\Http\Resources\API\ADDRESS\AddressResource;
 use App\Http\Resources\API\ORDER\OrderItemResource;
-use App\Models\Setting;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 

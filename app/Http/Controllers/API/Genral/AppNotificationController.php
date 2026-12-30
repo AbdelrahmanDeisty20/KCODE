@@ -3,7 +3,6 @@
 namespace App\Http\Controllers\API\Genral;
 
 use App\Http\Controllers\Controller;
-use App\Http\Requests\API\DeleteGeneralNotificationRequest;
 use App\Http\Requests\API\GeneralNotificationRequest;
 use App\Http\Resources\API\NOTIFICATION\AppNotificationResource;
 use App\Services\AppNotificationService;
